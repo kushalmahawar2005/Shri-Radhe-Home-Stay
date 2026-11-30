@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getBrand, getRooms } from "@/lib/content-store";
 import { siteConfig } from "@/lib/site-config";
 import { priceNumber } from "@/lib/seo";
-import { SectionHeading } from "@/components/section-heading";
+import { HomeHeading } from "@/components/home/home-heading";
 import { Reveal } from "@/components/reveal";
 
 /**
@@ -23,16 +23,14 @@ export async function SeoIntro() {
     : null;
 
   return (
-    <section className="heritage-wash relative isolate overflow-hidden bg-cream py-5 sm:py-14 md:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-cream/75" aria-hidden="true" />
-      <div className="container relative z-10">
-        <SectionHeading
-          eyebrow="Nathdwara, Rajasthan"
-          title="A Home Stay in Nathdwara, Near Shrinathji Temple"
-          highlight="Home Stay"
+    <section aria-labelledby="seo-heading" className="bg-cream-light py-16 sm:py-24">
+      <div className="container">
+        <HomeHeading
+          id="seo-heading"
+          title="A home stay in Nathdwara, near Shrinathji Temple"
         />
 
-        <div className="mx-auto mt-5 sm:mt-10 flex max-w-3xl flex-col gap-5 leading-relaxed text-ink/75">
+        <div className="mx-auto mt-10 flex max-w-[42rem] flex-col gap-5 text-[1.02rem] leading-8 text-ink/80">
           <Reveal>
             <p>
               {brand.name} is a family-run home stay in Nathdwara, the temple

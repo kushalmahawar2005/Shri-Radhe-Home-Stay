@@ -27,6 +27,11 @@ export function Navbar({
     return path === "/" ? current === "/" : current.startsWith(path);
   };
 
+  // Home page only: while the reader is at the very top, the header sits
+  // transparent over the full-bleed hero photograph. Every other page, and
+  // the home page once scrolled or with the menu open, keeps the cream bar.
+  const overHero = pathname === "/" && !scrolled && !open;
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -45,10 +50,12 @@ export function Navbar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b backdrop-blur-md transition-[background-color,box-shadow,border-color] duration-300",
-        scrolled
-          ? "border-gold/25 bg-cream/95 shadow-nav"
-          : "border-transparent bg-cream/80"
+        "sticky top-0 z-50 w-full border-b transition-[background-color,box-shadow,border-color] duration-300",
+        overHero
+          ? "border-transparent bg-transparent"
+          : scrolled
+            ? "border-gold/25 bg-cream/95 shadow-nav backdrop-blur-md"
+            : "border-transparent bg-cream/80 backdrop-blur-md"
       )}
     >
       <nav
@@ -56,7 +63,7 @@ export function Navbar({
         aria-label="Primary"
       >
         <Link href="/#home" aria-label={`${brand.name} — home`}>
-          <Logo name={brand.name} shortName={brand.shortName} logo={brand.logo} />
+          <Logo name={brand.name} shortName={brand.shortName} logo={brand.logo} invert={overHero} />
         </Link>
 
         {/* Desktop links */}
@@ -69,9 +76,13 @@ export function Navbar({
                 className={cn(
                   "relative py-1 text-[0.95rem] font-medium transition-colors hover:text-emerald",
                   "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:rounded-full after:bg-gold after:transition-transform after:duration-300",
-                  isActive(item.href)
-                    ? "text-emerald after:scale-x-100"
-                    : "text-ink/75 after:scale-x-0 hover:after:scale-x-100"
+                  overHero
+                    ? isActive(item.href)
+                      ? "text-white after:scale-x-100 hover:text-white"
+                      : "text-cream-light/90 after:scale-x-0 hover:text-white hover:after:scale-x-100"
+                    : isActive(item.href)
+                      ? "text-emerald after:scale-x-100"
+                      : "text-ink/75 after:scale-x-0 hover:after:scale-x-100"
                 )}
               >
                 {item.label}
@@ -81,7 +92,7 @@ export function Navbar({
         </ul>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant={overHero ? "outlineLight" : "outline"} size="sm">
             <a href={whatsappPrimary} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-4 w-4" />
               WhatsApp
@@ -98,7 +109,10 @@ export function Navbar({
         {/* Mobile hamburger */}
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md p-2 text-emerald lg:hidden"
+          className={cn(
+            "inline-flex items-center justify-center rounded-md p-2 transition-colors lg:hidden",
+            overHero ? "text-cream-light" : "text-emerald"
+          )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}

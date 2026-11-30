@@ -1,72 +1,74 @@
-import { Hero } from "@/components/hero";
-import { QuickFacts } from "@/components/quick-facts";
-import { About } from "@/components/about";
-import { Rooms } from "@/components/rooms";
-import { GreenBand } from "@/components/green-band";
-import { DivineEnergy } from "@/components/divine-energy";
-import { Facilities } from "@/components/facilities";
-import { Nearby } from "@/components/nearby";
-import { Testimonials } from "@/components/testimonials";
-import { FindUs } from "@/components/find-us";
-import { CtaBand } from "@/components/cta-band";
+import { HomeHero } from "@/components/home/home-hero";
+import { Welcome } from "@/components/home/welcome";
+import { Comforts } from "@/components/home/comforts";
+import { HomeRooms } from "@/components/home/home-rooms";
+import { Nathdwara } from "@/components/home/nathdwara";
+import { GuestWords } from "@/components/home/guest-words";
+import { ClosingCta, FindUs } from "@/components/home/closing";
+import { MobileBookingBar } from "@/components/home/mobile-bar";
+import { DarshanWalk } from "@/components/home/darshan-walk";
+import { HomeStyles } from "@/components/home/home-styles";
+import { HomeHeading } from "@/components/home/home-heading";
 import { SeoIntro } from "@/components/seo-intro";
 import { FaqAccordion } from "@/components/faq-accordion";
-import { SectionHeading } from "@/components/section-heading";
 import { Schema } from "@/components/json-ld";
-import { faqSchema } from "@/lib/seo";
-import { getRooms, getTestimonials, getFaqs } from "@/lib/content-store";
+import { faqSchema, priceNumber } from "@/lib/seo";
+import { getRooms, getTestimonials, getFaqs, getContact, getBrand } from "@/lib/content-store";
 
 // Rendered on the server with rooms from the DB; refreshed hourly and
 // on-demand whenever the admin saves a room.
 export const revalidate = 3600;
 
+/** Section backgrounds, so torn-paper edges can match their neighbours. */
+const CREAM_LIGHT = "#FBF6EA";
+const CREAM_ALT = "#EFE6D0";
+
 export default async function HomePage() {
-  const [rooms, testimonials, faqs] = await Promise.all([
+  const [rooms, testimonials, faqs, contact, brand] = await Promise.all([
     getRooms(),
     getTestimonials(),
     getFaqs(),
+    getContact(),
+    getBrand(),
   ]);
+
+  // Quote the real lowest nightly rate rather than a number baked into copy.
+  const fromRate = rooms.length
+    ? rooms.reduce((min, r) =>
+        Number(priceNumber(r.priceNight)) < Number(priceNumber(min.priceNight)) ? r : min
+      ).priceNight
+    : null;
+
   return (
     <>
       {/* The FAQ section below is visible on this page, so the rich result
           is eligible here. */}
       {faqs.length ? <Schema data={faqSchema(faqs)} /> : null}
 
-      <Hero />
-      <QuickFacts />
-      <About />
-      <Rooms rooms={rooms} />
-      <GreenBand />
-      <DivineEnergy />
-
-      {/* Facilities · Nearby Attractions · Guest reviews — three-column row */}
-      <section className="heritage-wash relative isolate overflow-hidden bg-cream-alt py-5 sm:py-16 md:py-24">
-        <div className="pointer-events-none absolute inset-0 bg-cream-alt/70" aria-hidden="true" />
-        <div className="container relative z-10 grid grid-cols-1 gap-x-10 gap-y-6 sm:gap-y-14 lg:grid-cols-3 lg:items-start">
-          <Facilities compact />
-          <Nearby compact />
-          <Testimonials compact items={testimonials} />
-        </div>
-      </section>
-
+      <HomeStyles />
+      <HomeHero fromRate={fromRate} roomCount={rooms.length} />
+      <Welcome />
+      <DarshanWalk />
+      <Comforts above={CREAM_ALT} below={CREAM_LIGHT} />
+      <HomeRooms rooms={rooms} />
+      <Nathdwara />
+      <GuestWords items={testimonials} />
       <SeoIntro />
 
       {faqs.length ? (
-        <section className="heritage-wash relative isolate overflow-hidden bg-cream-alt py-5 sm:py-14 md:py-20">
-          <div className="pointer-events-none absolute inset-0 bg-cream-alt/65" aria-hidden="true" />
-          <div className="container relative z-10">
-            <SectionHeading
-              eyebrow="Before You Book"
-              title="Frequently Asked Questions"
-              highlight="Questions"
-            />
-            <FaqAccordion faqs={faqs} />
+        <section aria-labelledby="faq-heading" className="bg-cream py-16 sm:py-24">
+          <div className="container">
+            <HomeHeading id="faq-heading" hindi="प्रश्न" title="Before you book" />
+            <div className="mt-10">
+              <FaqAccordion faqs={faqs} />
+            </div>
           </div>
         </section>
       ) : null}
 
-      <FindUs />
-      <CtaBand />
+      <FindUs brandName={brand.name} contact={contact} />
+      <ClosingCta contact={contact} above={CREAM_LIGHT} />
+      <MobileBookingBar whatsappHref={contact.links.whatsappPrimary} telHref={contact.phones.telPrimary} />
     </>
   );
 }
