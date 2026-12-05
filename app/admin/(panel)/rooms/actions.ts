@@ -15,7 +15,14 @@ import {
 } from "@/lib/db/queries";
 import { slugOf } from "@/lib/content-store";
 
-export type RoomFormState = { error?: string };
+export type RoomFormState = {
+  error?: string;
+  /** The room was changed elsewhere after this form was opened. */
+  stale?: boolean;
+};
+
+const STALE_MESSAGE =
+  "This room was changed from another screen (another phone, tab or computer) after you opened it. Reload to see the latest details, then make your change again. Nothing was saved.";
 
 const schema = z.object({
   name: z.string().min(1, "Add a room name to continue."),
@@ -88,7 +95,12 @@ export async function saveRoomAction(
   try {
     if (id) {
       const before = await getRoomById(id);
-      const renamed = before && before.name !== data.name ? before.name : null;
+      if (!before) return { error: "This room no longer exists. Go back to Rooms and refresh." };
+      // Refuse to save over a newer version: an old open page would otherwise
+      // quietly put back the old name, price or photos.
+      const version = String(formData.get("version") ?? "");
+      if (version && version !== before.updatedAt.toISOString()) return { error: STALE_MESSAGE, stale: true };
+      const renamed = before.name !== data.name ? before.name : null;
       // The photo description usually names the room; follow the new name.
       if (renamed && data.alt.includes(renamed)) data.alt = data.alt.split(renamed).join(data.name);
       await updateRoom(id, data);

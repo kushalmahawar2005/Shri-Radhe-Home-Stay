@@ -1,9 +1,28 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { setContent } from "@/lib/db/queries";
+import { getContentVersion, setContent } from "@/lib/db/queries";
 
-export type ContentState = { error?: string; ok?: boolean };
+export type ContentState = {
+  error?: string;
+  ok?: boolean;
+  /** Content was changed elsewhere after the form was opened. */
+  stale?: boolean;
+  /** The saved version, so the same form can be saved again. */
+  version?: string;
+};
+
+const STALE: ContentState = {
+  error:
+    "These details were changed from another screen (another phone, tab or computer) after you opened this page. Reload to see the latest, then make your change again. Nothing was saved.",
+  stale: true,
+};
+
+/** True when the form was opened before the latest save of these blocks. */
+async function isStale(formData: FormData, keys: string[]) {
+  const sent = String(formData.get("version") ?? "");
+  return Boolean(sent) && sent !== (await getContentVersion(keys));
+}
 
 function revalidateAll() {
   // Content shows across the whole public site.
@@ -55,13 +74,14 @@ export async function saveBasicsAction(
   };
 
   try {
+    if (await isStale(formData, ["brand", "contact"])) return STALE;
     await setContent("brand", brand);
     await setContent("contact", contact);
+    revalidateAll();
+    return { ok: true, version: await getContentVersion(["brand", "contact"]) };
   } catch {
     return { error: "Your changes could not be saved. Please try again." };
   }
-  revalidateAll();
-  return { ok: true };
 }
 
 function jsonOf<T>(formData: FormData, key: string): T[] {
@@ -81,12 +101,13 @@ export async function saveFaqsAction(
     (f) => f.q?.trim()
   );
   try {
+    if (await isStale(formData, ["faqs"])) return STALE;
     await setContent("faqs", faqs);
+    revalidateAll();
+    return { ok: true, version: await getContentVersion(["faqs"]) };
   } catch {
     return { error: "FAQs could not be saved. Please try again." };
   }
-  revalidateAll();
-  return { ok: true };
 }
 
 export async function saveTestimonialsAction(
@@ -100,10 +121,11 @@ export async function saveTestimonialsAction(
     rating: number;
   }>(formData, "testimonials").filter((t) => t.quote?.trim());
   try {
+    if (await isStale(formData, ["testimonials"])) return STALE;
     await setContent("testimonials", items);
+    revalidateAll();
+    return { ok: true, version: await getContentVersion(["testimonials"]) };
   } catch {
     return { error: "Reviews could not be saved. Please try again." };
   }
-  revalidateAll();
-  return { ok: true };
 }
