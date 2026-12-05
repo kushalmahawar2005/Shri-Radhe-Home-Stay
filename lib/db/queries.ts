@@ -317,6 +317,20 @@ export async function getContentRow<T = unknown>(key: string): Promise<T | null>
   return row ? (row.value as T) : null;
 }
 
+/**
+ * When these content blocks were last saved, as one string. A form sends back
+ * the version it was opened with, so a save from an old open page can be
+ * refused instead of quietly undoing a newer change.
+ */
+export async function getContentVersion(keys: string[]): Promise<string> {
+  const rows = await db
+    .select({ key: siteContent.key, updatedAt: siteContent.updatedAt })
+    .from(siteContent)
+    .where(inArray(siteContent.key, keys));
+  const at = new Map(rows.map((r) => [r.key, r.updatedAt.toISOString()]));
+  return keys.map((k) => at.get(k) ?? "none").join("|");
+}
+
 export async function setContent(key: string, value: unknown) {
   await db
     .insert(siteContent)

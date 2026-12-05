@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { Loader2, Save, Plus, Trash2 } from "lucide-react";
 import { saveFaqsAction, type ContentState } from "@/app/admin/(panel)/content/actions";
+import { FormAlert } from "@/components/admin/form-alert";
 
 type Faq = { q: string; a: string };
 const field = "w-full rounded-xl border border-gold/40 bg-white px-3 py-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
@@ -13,8 +14,9 @@ function SaveButton() {
   return <button type="submit" disabled={pending} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald px-5 text-sm font-semibold text-white disabled:opacity-60 sm:w-fit">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{pending ? "Saving…" : "Save FAQs"}</button>;
 }
 
-export function FaqEditor({ initial }: { initial: Faq[] }) {
+export function FaqEditor({ initial, version }: { initial: Faq[]; version?: string }) {
   const [state, formAction] = useFormState<ContentState, FormData>(saveFaqsAction, {});
+  const [openedVersion] = useState(version);
   const [items, setItems] = useState<Faq[]>(initial);
   function update(index: number, key: keyof Faq, value: string) {
     setItems((current) => current.map((item, itemIndex) => itemIndex === index ? { ...item, [key]: value } : item));
@@ -23,6 +25,7 @@ export function FaqEditor({ initial }: { initial: Faq[] }) {
   return (
     <form action={formAction} className="flex flex-col gap-3">
       <input type="hidden" name="faqs" value={JSON.stringify(items)} />
+      <input type="hidden" name="version" value={state.version ?? openedVersion ?? ""} />
       {items.length === 0 ? <p className="rounded-xl bg-cream-light p-4 text-sm text-ink/75">No FAQs added yet. Add a question guests often ask.</p> : null}
       {items.map((item, index) => (
         <div key={index} className="rounded-xl border border-gold/20 bg-cream-light p-3 sm:p-4">
@@ -37,7 +40,7 @@ export function FaqEditor({ initial }: { initial: Faq[] }) {
         </div>
       ))}
       <button type="button" onClick={() => setItems((current) => [...current, { q: "", a: "" }])} className="inline-flex min-h-11 w-fit items-center gap-1 rounded-lg border border-emerald/40 px-3 text-sm font-medium text-emerald hover:bg-emerald/10"><Plus className="h-4 w-4" />Add a question</button>
-      {state.error ? <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{state.error}</p> : null}
+      <FormAlert error={state.error} stale={state.stale} />
       {state.ok ? <p role="status" className="rounded-lg bg-emerald/10 px-4 py-3 text-sm text-emerald">FAQs saved. Your website is updated.</p> : null}
       <SaveButton />
     </form>

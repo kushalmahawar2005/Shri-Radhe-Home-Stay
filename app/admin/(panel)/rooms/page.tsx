@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Plus, Pencil, Trash2, EyeOff, BedDouble, Users, IndianRupee } from "lucide-react";
 import { listRooms } from "@/lib/db/queries";
@@ -34,10 +35,10 @@ export default async function RoomsPage({ searchParams }: { searchParams: { save
           {rooms.map((room) => (
             <li key={room.id} className="overflow-hidden rounded-2xl border border-gold/25 bg-cream-light shadow-soft">
               <div className="flex gap-3 p-3 sm:gap-4 sm:p-4">
-                <div className="h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-gold/20 bg-cream sm:h-28 sm:w-36">
+                <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-gold/20 bg-cream sm:h-28 sm:w-36">
+                  {/* A small optimised thumbnail, not the full photo: quick on a phone. */}
                   {room.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={room.image} alt={room.alt || room.name} className="h-full w-full object-cover" />
+                    <Image src={room.image} alt={room.name} fill sizes="144px" className="object-cover" />
                   ) : <div className="flex h-full items-center justify-center text-ink/35"><BedDouble className="h-7 w-7" /></div>}
                 </div>
                 <div className="min-w-0 flex-1">

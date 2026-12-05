@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getContentRow } from "@/lib/db/queries";
+import { getContentRow, getContentVersion } from "@/lib/db/queries";
 import { siteConfig, faqs as defaultFaqs } from "@/lib/site-config";
 import { BasicsForm, type BasicsData } from "@/components/admin/basics-form";
 import { FaqEditor } from "@/components/admin/faq-editor";
@@ -16,11 +16,14 @@ const tabs = [
 
 export default async function ContentPage({ searchParams }: { searchParams: { section?: string } }) {
   const section = tabs.some((tab) => tab.id === searchParams.section) ? searchParams.section! : "business";
-  const [brand, contact, faqs, testimonials] = await Promise.all([
+  const [brand, contact, faqs, testimonials, basicsVersion, faqsVersion, reviewsVersion] = await Promise.all([
     getContentRow<BasicsData["brand"]>("brand"),
     getContentRow<BasicsData["contact"]>("contact"),
     getContentRow<Faq[]>("faqs"),
     getContentRow<Testimonial[]>("testimonials"),
+    getContentVersion(["brand", "contact"]),
+    getContentVersion(["faqs"]),
+    getContentVersion(["testimonials"]),
   ]);
 
   const basics: BasicsData = {
@@ -55,9 +58,9 @@ export default async function ContentPage({ searchParams }: { searchParams: { se
       </nav>
 
       <div className="mt-5">
-        {section === "business" ? <BasicsForm data={basics} /> : null}
-        {section === "faqs" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Frequently asked questions</h2><p className="mb-4 text-sm text-ink/75">Add or edit the answers guests see on your website.</p><FaqEditor initial={faqs ?? defaultFaqs} /></section> : null}
-        {section === "reviews" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Guest reviews</h2><p className="mb-4 text-sm text-ink/75">Manage the reviews shown on your website.</p><TestimonialEditor initial={testimonials ?? [...siteConfig.testimonials]} /></section> : null}
+        {section === "business" ? <BasicsForm data={basics} version={basicsVersion} /> : null}
+        {section === "faqs" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Frequently asked questions</h2><p className="mb-4 text-sm text-ink/75">Add or edit the answers guests see on your website.</p><FaqEditor initial={faqs ?? defaultFaqs} version={faqsVersion} /></section> : null}
+        {section === "reviews" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Guest reviews</h2><p className="mb-4 text-sm text-ink/75">Manage the reviews shown on your website.</p><TestimonialEditor initial={testimonials ?? [...siteConfig.testimonials]} version={reviewsVersion} /></section> : null}
       </div>
     </div>
   );

@@ -22,6 +22,12 @@ const nextConfig = {
   // Cleaner URLs (/rooms/ instead of /rooms.html).
   trailingSlash: true,
 
+  experimental: {
+    // Never reuse a remembered copy of a dynamic page (the admin panel) when
+    // navigating: a room renamed on another screen must show its new name.
+    staleTimes: { dynamic: 0 },
+  },
+
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,

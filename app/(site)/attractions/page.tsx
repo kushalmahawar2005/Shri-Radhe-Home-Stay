@@ -8,6 +8,7 @@ import { Schema } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 import { InvitationBand } from "@/components/heritage";
 import { AttractionsList } from "@/components/attractions-list";
+import { HeroArt } from "@/components/hero-art";
 
 export const revalidate = 3600;
 
@@ -65,14 +66,28 @@ export default async function AttractionsPage() {
         ])}
       />
 
-      <section className="bg-cream-gradient pb-3 pt-5 sm:pb-6 sm:pt-10 md:pt-12">
+      <section className="relative bg-cream-gradient pb-3 pt-5 sm:pb-6 sm:pt-10 md:pt-12">
+        {/* The temple town on the left, the Mewar countryside on the right.
+            Wide screens show them in the list's bottom corners instead. */}
+        <HeroArt
+          className="z-10 hidden lg:block min-[1440px]:hidden"
+          left={{ src: "/images/illustrations/places-temple.webp", width: 586, height: 600, className: "bottom-0 left-0 h-40 w-auto xl:-bottom-16 xl:h-56" }}
+          right={{ src: "/images/illustrations/places-horse.webp", width: 565, height: 600, className: "bottom-0 right-0 h-40 w-auto xl:-bottom-16 xl:h-56" }}
+        />
         <div className="container text-center">
           <h1 className="font-serif text-[2.5rem] font-bold leading-[1.05] tracking-[-0.01em] text-emerald sm:text-[3.25rem] lg:text-[3.75rem]">Places to Visit</h1>
           <p className="mt-2 text-base leading-6 text-ink/75 sm:mt-3 sm:text-lg">Temples, heritage and day trips near Nathdwara.</p>
         </div>
       </section>
 
-      <section className="bg-cream pb-10 pt-1 sm:pb-14 sm:pt-4 md:pb-20">
+      <section className="relative bg-cream pb-10 pt-1 sm:pb-14 sm:pt-4 md:pb-20">
+        {/* Bottom corners, in the space beside the list: as wide as that space
+            (up to 300px), so they never cover the cards or the photo credits. */}
+        <HeroArt
+          className="hidden min-[1440px]:block"
+          left={{ src: "/images/illustrations/places-temple.webp", width: 586, height: 600, className: "bottom-4 left-0 h-auto w-[calc((100vw_-_1220px)/2)] max-w-[300px]", sizes: "300px" }}
+          right={{ src: "/images/illustrations/places-horse.webp", width: 565, height: 600, className: "bottom-4 right-0 h-auto w-[calc((100vw_-_1220px)/2)] max-w-[300px]", sizes: "300px" }}
+        />
         <div className="container">
           <AttractionsList />
           <p className="mt-5 text-xs leading-5 text-ink/75">

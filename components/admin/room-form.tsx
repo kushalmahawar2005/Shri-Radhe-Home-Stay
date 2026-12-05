@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useFormState, useFormStatus } from "react-dom";
-import { Check, Loader2, Minus, Plus, Save, Snowflake, Fan } from "lucide-react";
+import { Check, Loader2, Minus, Plus, RefreshCw, Save, Snowflake, Fan } from "lucide-react";
 import { saveRoomAction, type RoomFormState } from "@/app/admin/(panel)/rooms/actions";
 import { ImageField, GalleryField } from "@/components/admin/uploader";
 import { ListInput } from "@/components/admin/list-input";
@@ -28,6 +28,8 @@ export type RoomFormData = {
   highlights: string[];
   gallery: string[];
   published: boolean;
+  /** When the room was last saved; guards against saving over a newer version. */
+  version?: string;
 };
 
 const empty: RoomFormData = {
@@ -97,6 +99,11 @@ function Stepper({ label, value, min, onChange }: { label: string; value: number
 export function RoomForm({ initial }: { initial?: RoomFormData }) {
   const data = initial ?? empty;
   const [state, formAction] = useFormState<RoomFormState, FormData>(saveRoomAction, {});
+  // Save sits at the bottom of a long form; bring any problem into view.
+  const alertRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (state.error) alertRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [state]);
   const [image, setImage] = useState(data.image);
   const [gallery, setGallery] = useState<string[]>(data.gallery);
   const [highlights, setHighlights] = useState<string[]>(data.highlights);
@@ -129,6 +136,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
   return (
     <form action={formAction} className="flex flex-col gap-4 sm:gap-6">
       {data.id ? <input type="hidden" name="id" value={data.id} /> : null}
+      {data.version ? <input type="hidden" name="version" value={data.version} /> : null}
       <input type="hidden" name="image" value={image} />
       <input type="hidden" name="gallery" value={JSON.stringify(gallery)} />
       <input type="hidden" name="features" value={JSON.stringify(features)} />
@@ -140,7 +148,16 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
       <input type="hidden" name="bed" value={bed} />
       <input type="hidden" name="price" value={data.price || "On Request"} />
 
-      {state.error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{state.error}</p> : null}
+      {state.error ? (
+        <div ref={alertRef} role="alert" className="flex flex-col gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between">
+          <p>{state.error}</p>
+          {state.stale ? (
+            <button type="button" onClick={() => window.location.reload()} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-red-700 px-4 font-semibold text-white">
+              <RefreshCw className="h-4 w-4" /> Reload latest
+            </button>
+          ) : null}
+        </div>
+      ) : null}
 
       {/* 1 ── Basics */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">

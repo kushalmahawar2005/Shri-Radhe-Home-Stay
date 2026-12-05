@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Trash2, Images, Pencil, Star, EyeOff } from "lucide-react";
 import { listGallery, listRooms } from "@/lib/db/queries";
@@ -88,8 +89,8 @@ export default async function GalleryPage() {
               {photos.map(({ src, main }) => (
                 <figure key={src} className="overflow-hidden rounded-2xl border border-gold/25 bg-cream-light">
                   <div className="relative aspect-[4/3] overflow-hidden bg-cream">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`${room.name} photo`} loading="lazy" className="h-full w-full object-cover" />
+                    {/* Small optimised thumbnails: a room can have many photos. */}
+                    <Image src={src} alt={`${room.name} photo`} fill sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" className="object-cover" />
                     {main ? (
                       <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-emerald px-2 py-0.5 text-xs font-semibold text-white">
                         <Star className="h-3 w-3" /> Main photo
@@ -128,9 +129,8 @@ export default async function GalleryPage() {
           <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {others.map((image) => (
               <figure key={image.id} className="overflow-hidden rounded-2xl border border-gold/25 bg-cream-light">
-                <div className="aspect-[4/3] overflow-hidden bg-cream">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={image.src} alt={image.alt || image.category} loading="lazy" className="h-full w-full object-cover" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-cream">
+                  <Image src={image.src} alt={image.alt || image.category} fill sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 240px" className="object-cover" />
                 </div>
                 <figcaption className="flex min-h-12 items-center justify-between gap-2 px-2.5 py-1.5">
                   <span className="min-w-0 truncate text-xs font-medium text-ink/75">{image.category}</span>

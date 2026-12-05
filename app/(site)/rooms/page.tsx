@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Facilities } from "@/components/facilities";
 import { Reveal } from "@/components/reveal";
 import { BLUR_DATA_URL } from "@/lib/utils";
+import { HeroArt } from "@/components/hero-art";
 
 export const revalidate = 3600;
 
@@ -42,7 +43,13 @@ export default async function RoomsPage() {
       />
 
       {/* page header */}
-      <section className="bg-cream-gradient pb-3 pt-5 sm:pb-5 sm:pt-7 lg:pt-14">
+      <section className="relative bg-cream-gradient pb-3 pt-5 sm:pb-5 sm:pt-7 lg:pt-14">
+        {/* A tall lamp and garlands hanging from the top-left corner, behind the
+            first room card; a peacock on the right. */}
+        <HeroArt
+          left={{ src: "/images/illustrations/rooms-lamp.webp", width: 490, height: 1200, className: "left-0 top-0 h-[calc(165%+2rem)] w-auto", sizes: "260px" }}
+          right={{ src: "/images/illustrations/rooms-peacock.webp", width: 373, height: 840, className: "-bottom-6 right-0 h-[calc(100%-0.5rem)] w-auto" }}
+        />
         <div className="container text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-cream-light/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-dark">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" /> Stay near Shrinathji
@@ -68,7 +75,7 @@ export default async function RoomsPage() {
           {rooms.map((room, i) => (
             <Reveal
               key={room.slug}
-              className={`group/card flex h-full min-w-0 flex-col overflow-hidden rounded-[1rem] border border-gold/30 bg-cream-light shadow-soft md:grid md:grid-cols-2 md:items-stretch md:gap-8 md:rounded-[2rem] md:border-gold/25 md:bg-white/75 md:p-4 md:shadow-soft md:backdrop-blur md:transition-all md:duration-500 md:hover:-translate-y-1 md:hover:border-gold/50 md:hover:shadow-card ${
+              className={`group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1rem] border border-gold/30 bg-cream-light shadow-soft md:grid md:grid-cols-2 md:items-stretch md:gap-8 md:rounded-[2rem] md:border-gold/25 md:bg-white/75 md:p-4 md:shadow-soft md:backdrop-blur md:transition-all md:duration-500 md:hover:-translate-y-1 md:hover:border-gold/50 md:hover:shadow-card ${
                 i % 2 === 1 ? "md:[&>figure]:order-2" : ""
               }`}
             >

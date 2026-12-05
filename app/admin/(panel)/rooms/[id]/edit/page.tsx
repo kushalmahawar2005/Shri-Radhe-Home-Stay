@@ -34,6 +34,7 @@ export default async function EditRoomPage({
     highlights: room.highlights ?? [],
     gallery: room.gallery ?? [],
     published: room.published,
+    version: room.updatedAt.toISOString(),
   };
 
   return (
@@ -46,7 +47,8 @@ export default async function EditRoomPage({
       </Link>
       <h1 className="mb-1 font-serif text-2xl font-bold text-ink">Edit {room.name}</h1>
       <p className="mb-5 text-sm text-ink/75">Update the room details shown on your website.</p>
-      <RoomForm initial={initial} />
+      {/* Keyed by version: when the room changes elsewhere, a refresh shows the new details. */}
+      <RoomForm key={initial.version} initial={initial} />
     </div>
   );
 }
