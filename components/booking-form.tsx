@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, MessageCircle, Check, Images } from "lucide-react";
 import { PhotoViewer } from "@/components/photo-viewer";
+import { GuestSelect, parseParty } from "@/components/ui/guest-select";
 import { siteConfig, guestOptions, type Room } from "@/lib/site-config";
 import {
   DateRangePicker,
@@ -12,6 +13,18 @@ import {
 } from "@/components/ui/date-range-picker";
 import { BLUR_DATA_URL, cn } from "@/lib/utils";
 import { checkRoomAvailability, submitBookingRequest } from "@/app/(site)/booking/actions";
+import { submitLead } from "@/app/(site)/lead-actions";
+
+/** The site's guest choices that fit a room: no more adults, and no more people, than it sleeps. */
+function guestsFor(capacity: string) {
+  const cap = parseParty(capacity);
+  if (!cap.adults) return guestOptions;
+  const fits = guestOptions.filter((o) => {
+    const p = parseParty(o);
+    return p.adults <= cap.adults && p.adults + p.children <= cap.adults + cap.children;
+  });
+  return fits.length ? fits : guestOptions;
+}
 
 function overlaps(from: string, to: string, blocked: BlockedRange[]) {
   if (!from || !to) return false;
@@ -45,6 +58,26 @@ export function BookingForm({
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [paymentMode, setPaymentMode] = useState("pay_at_homestay");
+
+  // A guest who types their number and then leaves is still worth a call:
+  // file it as an unfinished booking once, when they leave the field.
+  const leadSent = useRef("");
+  function saveUnfinished() {
+    const digits = phone.replace(/\D/g, "").slice(-10);
+    if (digits.length !== 10 || leadSent.current === digits) return;
+    leadSent.current = digits;
+    void submitLead({
+      name,
+      phone,
+      email,
+      source: "booking_incomplete",
+      roomSlug: room,
+      checkIn,
+      checkOut,
+      guests,
+      page: "/booking",
+    }).catch(() => {});
+  }
 
   const selectedRoom =
     rooms.find((r) => r.slug === room) ?? rooms[0];
@@ -317,13 +350,10 @@ export function BookingForm({
                 }}
               />
             </div>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
-              Guests
-              <select value={guests} onChange={(e) => setGuests(e.target.value)} className={inputCls}>
-                {(guestOptions as readonly string[]).includes(guests) ? null : <option>{guests}</option>}
-                {guestOptions.map((g) => <option key={g}>{g}</option>)}
-              </select>
-            </label>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-sm font-medium text-ink">Guests</span>
+              <GuestSelect appearance="field" value={guests} options={guestsFor(selectedRoom.guests)} onChange={setGuests} />
+            </div>
           </div>
           {dateError ? (
             <p role="alert" className="mt-3 flex items-start gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{dateError}</p>
@@ -416,6 +446,7 @@ export function BookingForm({
                   setPhone(e.target.value);
                   setPhoneError("");
                 }}
+                onBlur={saveUnfinished}
                 aria-invalid={phoneError ? true : undefined}
                 className={cn(inputCls, phoneError && "border-red-400 ring-1 ring-red-300")}
                 placeholder="10-digit number"

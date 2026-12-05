@@ -26,16 +26,16 @@ export async function Footer() {
 
   return (
     <footer className="bg-emerald-dark text-cream/80">
-      <div className="container grid gap-10 pb-12 pt-16 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.25fr] lg:gap-12">
+      <div className="container grid grid-cols-2 gap-x-6 gap-y-8 pb-8 pt-10 sm:gap-10 sm:pb-12 sm:pt-16 lg:grid-cols-[1.25fr_1fr_1fr_1.25fr] lg:gap-12">
         {/* brand */}
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <Logo
             invert
             name={brand.name}
             shortName={brand.shortName}
             logo={brand.logo}
           />
-          <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-cream/80">
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-cream/80 sm:mt-5 sm:text-[0.95rem]">
             {brand.tagline}. A peaceful villa near Shrinathji Temple,
             Nathdwara.
           </p>
@@ -43,10 +43,10 @@ export async function Footer() {
 
         {/* quick links */}
         <nav aria-label="Quick links">
-          <h3 className="font-serif text-[1.4rem] font-semibold leading-none text-cream-light">
+          <h3 className="font-serif text-[1.2rem] font-semibold leading-none text-cream-light sm:text-[1.4rem]">
             Quick Links
           </h3>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
+          <ul className="mt-3 space-y-2 text-sm sm:mt-5 sm:space-y-2.5 sm:text-[0.95rem]">
             {[...nav, ...GUIDE_LINKS].map((item) => (
               <li key={item.href}>
                 <Link
@@ -62,10 +62,10 @@ export async function Footer() {
 
         {/* rooms */}
         <nav aria-label="Our rooms">
-          <h3 className="font-serif text-[1.4rem] font-semibold leading-none text-cream-light">
+          <h3 className="font-serif text-[1.2rem] font-semibold leading-none text-cream-light sm:text-[1.4rem]">
             Our Rooms
           </h3>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
+          <ul className="mt-3 space-y-2 text-sm sm:mt-5 sm:space-y-2.5 sm:text-[0.95rem]">
             {rooms.map((room) => (
               <li key={room.slug}>
                 <Link
@@ -80,11 +80,11 @@ export async function Footer() {
         </nav>
 
         {/* contact + social */}
-        <div>
-          <h3 className="font-serif text-[1.4rem] font-semibold leading-none text-cream-light">
+        <div className="col-span-2 sm:col-span-1">
+          <h3 className="font-serif text-[1.2rem] font-semibold leading-none text-cream-light sm:text-[1.4rem]">
             Contact Us
           </h3>
-          <ul className="mt-5 space-y-3 text-[0.95rem]">
+          <ul className="mt-3 space-y-2.5 text-sm sm:mt-5 sm:space-y-3 sm:text-[0.95rem]">
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
               <span>{address.full}</span>
@@ -101,7 +101,7 @@ export async function Footer() {
             </li>
           </ul>
 
-          <h3 className="mt-7 font-serif text-[1.15rem] font-semibold leading-none text-cream-light">
+          <h3 className="mt-5 font-serif sm:mt-7 text-[1.15rem] font-semibold leading-none text-cream-light">
             Follow Us
           </h3>
           <div className="-ml-2 mt-3 flex gap-1">

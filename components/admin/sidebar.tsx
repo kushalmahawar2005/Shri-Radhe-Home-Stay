@@ -10,6 +10,8 @@ import {
   Inbox,
   Images,
   FileText,
+  BarChart3,
+  Contact,
   LogOut,
   ExternalLink,
   Menu,
@@ -24,6 +26,8 @@ const NAV = [
   { href: "/admin/rooms", label: "Rooms", icon: BedDouble },
   { href: "/admin/availability", label: "Availability", icon: CalendarRange },
   { href: "/admin/bookings", label: "Bookings & messages", icon: Inbox },
+  { href: "/admin/leads", label: "Leads", icon: Contact },
+  { href: "/admin/visitors", label: "Visitors", icon: BarChart3 },
   { href: "/admin/gallery", label: "Photos", icon: Images },
   { href: "/admin/content", label: "Website content", icon: FileText },
 ];

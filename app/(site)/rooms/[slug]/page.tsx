@@ -25,6 +25,7 @@ import { ShareSave } from "@/components/room/share-save";
 import { AmenitiesSection } from "@/components/room/amenities-section";
 import { ReviewsSection } from "@/components/room/reviews-section";
 import { MobileBookBar } from "@/components/room/mobile-book-bar";
+import { CallbackBox } from "@/components/lead-form";
 import { summarizeReviews, formatRating } from "@/components/room/review-summary";
 import { DistanceLadder, MoreRoomCard } from "@/components/room/room-story";
 
@@ -42,10 +43,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const room = await getRoomBySlug(params.slug);
   if (!room) return { title: "Room Not Found", robots: { index: false } };
-  const title = `${room.name} in Nathdwara — ${room.priceNight}/Night`;
+  const title = `${room.name} Room, ${room.priceNight}/Night`;
   const isNonAc = room.features.some((f) => /non[\s-]?ac/i.test(f));
   const facts = [isNonAc ? "Non-AC" : "AC", room.guests, room.bed, room.size].filter(Boolean).join(", ");
-  const description = `${room.name} at ${siteConfig.name}, Nathdwara — ${room.blurb} ${facts}. From ${room.priceNight} per night incl. tea & coffee, an ${siteConfig.templeWalkTime} from Shrinathji Temple.`;
+  // Facts first so they survive Google's ~155 character cut.
+  const description = `${room.name}: ${facts}. From ${room.priceNight} a night with tea & coffee, an ${siteConfig.templeWalkTime} from Shrinathji Temple, Nathdwara.`;
   return {
     title,
     description,
@@ -61,7 +63,7 @@ export async function generateMetadata({
       title,
       description,
       url: absoluteUrl(`/rooms/${room.slug}`),
-      images: [{ url: room.image, alt: room.alt }],
+      images: [{ url: room.image, alt: room.alt }, { url: "/images/villa-exterior-og.jpg", width: 1200, height: 630, alt: siteConfig.name }],
     },
   };
 }
@@ -71,14 +73,14 @@ const TABS = [
   { id: "amenities", label: "Amenities" },
   { id: "reviews", label: "Reviews" },
   { id: "location", label: "Location" },
-  { id: "rules", label: "House rules" },
+  { id: "rules", label: "Rules" },
 ];
 
 /** Facilities already covered by every room's own amenity list. */
 const IN_ROOM = /\b(ac|non-ac)\b|water|bath|wi-?fi|parking|tea|coffee|mineral/i;
 
-const SECTION = "border-t border-ui-hair py-10 lg:py-12";
-const H2 = "font-serif text-[1.75rem] font-semibold leading-tight text-ink sm:text-[2rem]";
+const SECTION = "border-t border-ui-hair py-7 sm:py-10 lg:py-12";
+const H2 = "font-serif text-[1.5rem] font-semibold leading-tight text-ink sm:text-[2rem]";
 
 export default async function RoomDetailPage({
   params,
@@ -193,14 +195,14 @@ export default async function RoomDetailPage({
           </div>
 
           {/* Phones: details sheet that overlaps the bottom of the photo */}
-          <div className="relative z-10 -mx-5 -mt-7 rounded-t-[24px] bg-cream px-6 pt-7 text-center md:hidden">
-            <h1 className="font-serif text-[2.4rem] font-semibold leading-[1.05] text-ink">
+          <div className="relative z-10 -mx-5 -mt-6 rounded-t-[22px] bg-cream px-5 pb-1 pt-5 text-center md:hidden">
+            <h1 className="font-serif text-[1.9rem] font-semibold leading-[1.05] text-ink">
               {room.name}
               {room.tagline ? (
-                <span className="mt-1 block font-sans text-base font-normal text-ink/70">{room.tagline}</span>
+                <span className="mt-1 block font-sans text-sm font-normal text-ink/70">{room.tagline}</span>
               ) : null}
             </h1>
-            <p className="mt-3 text-sm text-ui-muted">{facts.join(", ")}</p>
+            <p className="mt-2 text-[13px] text-ui-muted">{facts.join(", ")}</p>
           </div>
         </div>
       </section>
@@ -211,13 +213,13 @@ export default async function RoomDetailPage({
       <section className="pb-12 lg:pb-16">
         <div className="container grid gap-x-[7%] lg:grid-cols-[minmax(0,1fr)_372px]">
           {/* Overview */}
-          <div id="overview" className="min-w-0 pt-6 md:pt-8 lg:col-start-1 lg:row-start-1">
+          <div id="overview" className="min-w-0 pt-4 md:pt-8 lg:col-start-1 lg:row-start-1">
             <div className="hidden md:block">
               <h2 className={H2}>{kind}</h2>
               <p className="mt-1.5 text-base text-ink/75">{facts.join(", ")}</p>
             </div>
             {summary.count ? (
-              <a href="#reviews" className="mt-3 inline-flex items-center gap-1.5 text-base text-ink hover:underline">
+              <a href="#reviews" className="inline-flex items-center gap-1.5 text-[15px] text-ink hover:underline md:mt-3 md:text-base">
                 <Star className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
                 <span className="font-semibold">{formatRating(summary.average)}</span>
                 <span className="text-ink/60">
@@ -227,23 +229,23 @@ export default async function RoomDetailPage({
             ) : null}
 
             {/* The three things guests ask first. */}
-            <ul className="mt-7 divide-y divide-ui-hair border-y border-ui-hair">
+            <ul className="mt-4 divide-y divide-ui-hair border-y border-ui-hair md:mt-7">
               {[
                 { icon: Footprints, title: `${brand.templeWalkTime.replace(/^./, (c) => c.toUpperCase())} to Shrinathji Temple`, sub: "1.2 km through the old town, easy for Mangla darshan" },
                 { icon: Clock, title: `Check-in from ${siteConfig.checkInTime}`, sub: `Check-out by ${siteConfig.checkOutTime}` },
                 { icon: UserRound, title: "Hosted by a local Nathdwara family", sub: "We live here and look after every guest ourselves" },
               ].map((h) => (
-                <li key={h.title} className="flex items-start gap-4 py-4">
-                  <h.icon className="mt-0.5 h-6 w-6 shrink-0 text-ink/70" aria-hidden="true" />
+                <li key={h.title} className="flex items-start gap-3.5 py-3 md:gap-4 md:py-4">
+                  <h.icon className="mt-0.5 h-5 w-5 shrink-0 text-ink/70 md:h-6 md:w-6" aria-hidden="true" />
                   <div>
-                    <p className="text-base font-semibold text-ink">{h.title}</p>
+                    <p className="text-[15px] font-semibold text-ink md:text-base">{h.title}</p>
                     <p className="text-sm text-ink/65">{h.sub}</p>
                   </div>
                 </li>
               ))}
             </ul>
 
-            <p className="py-7 text-[1.05rem] leading-8 text-ink/85">{room.blurb}</p>
+            <p className="py-5 text-[15px] leading-7 text-ink/85 md:py-7 md:text-[1.05rem] md:leading-8">{room.blurb}</p>
           </div>
 
           {/* Booking card: beside everything on desktop, after the overview on phones. */}
@@ -257,6 +259,7 @@ export default async function RoomDetailPage({
               brandName={brand.name}
               whatsappNumber={contact.phones.e164Primary.replace("+", "")}
             />
+            <CallbackBox roomSlug={room.slug} />
             <a
               href={contact.phones.telPrimary}
               className="mt-6 flex items-center justify-center gap-2 text-sm text-ui-muted hover:text-ui"
@@ -348,7 +351,7 @@ export default async function RoomDetailPage({
       </section>
 
       {/* ── More rooms ─────────────────────────────────────────────── */}
-      <section className="border-t border-ui-hair bg-cream-alt py-12 lg:py-16">
+      <section className="border-t border-ui-hair bg-cream-alt py-9 sm:py-12 lg:py-16">
         <div className="container">
           <div className="flex items-end justify-between gap-4">
             <h2 className={H2}>More rooms at {brand.shortName}</h2>

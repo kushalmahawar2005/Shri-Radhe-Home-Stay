@@ -29,9 +29,9 @@ import { BLUR_DATA_URL } from "@/lib/utils";
 
 export const revalidate = 3600;
 
-const TITLE = "Stay Near Shrinathji Temple, Nathdwara — 8 Minute Walk";
+const TITLE = "Stay Near Shrinathji Temple";
 const DESCRIPTION =
-  "Looking for a stay near Shrinathji Temple in Nathdwara? Shri Radha Villa Stay is an 8 minute walk from the temple — clean AC & non-AC rooms with attached bathrooms, 24x7 hot water, free tea & coffee, WiFi and private parking. Book direct on call or WhatsApp for the best rate.";
+  "Stay an 8 minute walk from Shrinathji Temple, Nathdwara. Clean rooms, attached bathrooms, hot water, Wi-Fi and parking. Book direct for the best rate.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: absoluteUrl("/stay-near-shrinathji-temple"),
-    images: [{ url: "/images/building.jpg", alt: "Shri Radha Villa Stay, Nathdwara" }],
+    images: [{ url: "/images/villa-exterior-og.jpg", width: 1200, height: 630, alt: "Shri Radha Villa Stay, Nathdwara" }],
   },
 };
 

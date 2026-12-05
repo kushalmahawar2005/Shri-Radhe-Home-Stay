@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CalendarRange, Trash2, BedDouble } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import { PageHeader } from "@/components/admin/ui";
 import { listRooms, getRoomBlocks } from "@/lib/db/queries";
 import { AvailabilityManager } from "@/components/admin/availability-manager";
 import { RoomPicker } from "@/components/admin/room-picker";
@@ -40,24 +41,11 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
   const upcoming = blocks.filter((block) => block.checkOut > todayKey);
 
   return (
-    <div>
-      <p className="text-sm font-semibold text-ink">Room calendar</p>
-      <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Availability</h1>
-      <p className="mt-1 text-sm text-ink/75">Stop online bookings for days when a room is already full, under repair or used by family.</p>
+    <div className="space-y-4">
+      <PageHeader title="Availability" description="Close a room for dates when it is full, under repair or used by family." />
+      <RoomPicker rooms={rooms.map(({ id, name }) => ({ id, name }))} selectedId={selected.id} />
 
-      <div className="mt-5">
-        <p className="mb-1.5 text-sm font-semibold text-ink/75" aria-hidden="true">Choose a room</p>
-        <RoomPicker rooms={rooms.map(({ id, name }) => ({ id, name }))} selectedId={selected.id} />
-        <div className="hidden flex-wrap gap-2 sm:flex">
-          {rooms.map((room) => (
-            <Link key={room.id} href={`/admin/availability?room=${room.id}`} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition ${room.id === selected.id ? "bg-emerald text-white" : "border border-gold/30 text-ink/80 hover:border-emerald/40 hover:text-ink"}`}>
-              <BedDouble className="h-4 w-4" />{room.name}
-            </Link>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-5">
+      <div>
         <AvailabilityManager
           key={selected.id}
           roomId={selected.id}
@@ -66,29 +54,31 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
         />
       </div>
 
-      <section className="mt-6 rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="font-serif text-lg font-semibold text-ink">Upcoming dates for {selected.name}</h2>
+      <section className="rounded-2xl border border-ink/[0.08] bg-white p-4 sm:p-5">
+        <h2 className="font-sans text-[15px] font-semibold text-ink">Coming up for {selected.name}</h2>
         {upcoming.length === 0 ? (
-          <p className="mt-3 rounded-xl bg-cream p-3 text-sm text-ink/75">Nothing booked or blocked yet — the room is free on all dates.</p>
+          <p className="mt-3 rounded-xl bg-cream/70 px-3.5 py-4 text-sm text-ink/60">Nothing booked or closed. The room is free on all dates.</p>
         ) : (
-          <ul className="mt-3 flex flex-col gap-2">
+          <ul className="mt-2 divide-y divide-ink/[0.07]">
             {upcoming.map((block) => (
-              <li key={block.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gold/20 bg-cream px-3 py-3 text-sm">
-                <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-ink/75">
-                  <CalendarRange className={`h-4 w-4 ${block.kind === "block" ? "text-red-500" : "text-amber-600"}`} />
-                  <span className="font-medium">{stayLabel(block.checkIn, block.checkOut)}</span>
-                  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${block.kind === "block" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800"}`}>
-                    {block.kind === "block" ? block.notes && block.notes !== "Blocked" ? `Not available · ${block.notes}` : "Not available" : `Guest: ${block.guestName || "booking"}`}
-                  </span>
-                </span>
+              <li key={block.id} className="flex items-center justify-between gap-3 py-2.5">
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${block.kind === "block" ? "bg-[#C2412F]" : "bg-amber-400"}`} aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-ink">{stayLabel(block.checkIn, block.checkOut)}</p>
+                    <p className="truncate text-xs text-ink/60">
+                      {block.kind === "block" ? (block.notes && block.notes !== "Blocked" && block.notes !== "Not available" ? `Closed · ${block.notes}` : "Closed") : `Guest: ${block.guestName || "booking"}`}
+                    </p>
+                  </div>
+                </div>
                 {block.kind === "block" ? (
                   <form action={deleteBlockAction}>
                     <input type="hidden" name="id" value={block.id} />
-                    <ConfirmButton message={`Make ${selected.name} available again for ${stayLabel(block.checkIn, block.checkOut)}?`} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-ink hover:bg-emerald/10">
-                      <Trash2 className="h-4 w-4" />Make available
+                    <ConfirmButton message={`Open ${selected.name} again for ${stayLabel(block.checkIn, block.checkOut)}?`} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink hover:bg-cream">
+                      <Trash2 className="h-4 w-4" /><span className="hidden sm:inline">Open again</span>
                     </ConfirmButton>
                   </form>
-                ) : <Link href="/admin/bookings?status=upcoming" className="min-h-10 inline-flex items-center text-xs font-semibold text-ink hover:underline">View booking</Link>}
+                ) : <Link href="/admin/bookings?status=upcoming" className="inline-flex h-9 items-center rounded-full px-3 text-sm font-semibold text-ink hover:bg-cream">View</Link>}
               </li>
             ))}
           </ul>

@@ -2,13 +2,14 @@
 
 import { MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { submitContactMessage } from "@/app/(site)/contact/actions";
 
 /** Opens the guest's enquiry directly in WhatsApp for review and sending. */
 export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
   const inputCls =
     "w-full min-w-0 rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink/45 transition-colors focus-visible:border-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/15";
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const field = (key: string) => String(data.get(key) ?? "").trim();
@@ -20,6 +21,18 @@ export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
       "",
       field("message"),
     ].join("\n");
+
+    // Keep a copy in the admin inbox and leads before handing over to WhatsApp;
+    // never hold the guest up for more than a moment.
+    await Promise.race([
+      submitContactMessage({
+        name: field("name"),
+        phone: field("phone"),
+        email: field("email"),
+        message: field("message"),
+      }).catch(() => null),
+      new Promise((r) => setTimeout(r, 1500)),
+    ]);
 
     window.location.assign(
       `https://wa.me/${whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(message)}`
@@ -38,7 +51,7 @@ export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
         </label>
         <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-ink">
           Phone
-          <input name="phone" type="tel" autoComplete="tel" className={inputCls} placeholder="Mobile number" />
+          <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required minLength={10} className={inputCls} placeholder="Mobile number" />
         </label>
       </div>
       <label className="mt-3 flex flex-col gap-1 text-xs font-medium text-ink/80 sm:mt-4 sm:text-sm">

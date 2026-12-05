@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  ArrowUpDown,
   BedDouble,
   CalendarCheck,
   Check,
@@ -60,13 +59,13 @@ export function HomeRooms({
   page?: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
-  const [sort, setSort] = useState<Sort>("high");
+  const sort: Sort = "high";
   const acCount = rooms.filter(isAc).length;
 
   const shown = useMemo(() => {
     const list = rooms.filter((r) => (filter === "all" ? true : filter === "ac" ? isAc(r) : !isAc(r)));
     return [...list].sort((a, b) => (sort === "high" ? priceOf(b) - priceOf(a) : priceOf(a) - priceOf(b)));
-  }, [rooms, filter, sort]);
+  }, [rooms, filter]);
 
   const tabs: { id: Filter; label: string; n: number }[] = [
     { id: "all", label: "All rooms", n: rooms.length },
@@ -76,7 +75,7 @@ export function HomeRooms({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="rooms" aria-labelledby="rooms-heading" className="relative isolate overflow-x-clip bg-cream-light py-14 lg:py-16">
+      <section id="rooms" aria-labelledby="rooms-heading" className="relative isolate overflow-x-clip bg-cream-light py-7 sm:py-14 lg:py-16">
 
         <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
           <InView>
@@ -86,13 +85,10 @@ export function HomeRooms({
               as={page ? "h1" : "h2"}
               hindi="राधे राधे · आपका स्वागत है"
               title={<RiseWords text={page ? "Rooms near Shrinathji Temple" : "Radha Krishna’s home"} />}
-              titleClassName="text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[4rem]"
+              titleClassName="text-[1.75rem] font-bold leading-[1.15] sm:text-[3.4rem] lg:text-[4rem]"
               dividerOnTop
               subtitle={
                 <>
-                <span className="whitespace-nowrap text-[15px] sm:hidden">
-                  Geyser bath · Free WiFi · Free tea &amp; coffee
-                </span>
                 <span className="hidden sm:inline lg:whitespace-nowrap">
                   Every room has an attached bathroom with geyser, free WiFi, mineral
                   water and complimentary tea, coffee and milk.
@@ -102,18 +98,18 @@ export function HomeRooms({
             />
           </InView>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] xl:gap-10">
+          <div className="mt-5 grid gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_19rem] xl:gap-10">
             {/* ── The list ── */}
             <div>
               {/* Toolbar: title and count, filter and sort. */}
-              <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-gold/25 pb-4">
-                <div>
-                  <p className="font-serif text-[1.9rem] font-bold leading-tight text-ink">Rooms in Nathdwara</p>
+              <Reveal className="flex flex-col items-center gap-3 border-b border-gold/25 pb-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between sm:gap-4">
+                <div className="text-center sm:text-left">
+                  <p className="hidden font-serif text-[1.9rem] font-bold leading-tight text-ink sm:block">Rooms in Nathdwara</p>
                   <p className="mt-0.5 text-sm font-medium text-ink/80" aria-live="polite">
                     {shown.length} {shown.length === 1 ? "room" : "rooms"} found · {walkTime} to Shrinathji
                   </p>
                 </div>
-                <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:flex-wrap sm:justify-start sm:gap-2.5">
+                <div className="flex w-full justify-center sm:w-auto">
                   <div className="inline-flex shrink-0 rounded-full border border-ink/10 bg-white p-1" role="group" aria-label="Filter rooms">
                     {tabs.map((t) => {
                       const on = filter === t.id;
@@ -124,7 +120,7 @@ export function HomeRooms({
                           onClick={() => setFilter(t.id)}
                           aria-pressed={on}
                           className={cn(
-                            "relative rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4 sm:text-sm",
+                            "relative rounded-full px-5 py-2 text-[15px] font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-5 sm:text-[15px]",
                             on ? "text-cream-light" : "text-ink/75 hover:text-ink"
                           )}
                         >
@@ -137,35 +133,13 @@ export function HomeRooms({
                             />
                           ) : null}
                           <span className="relative">
-                            {t.id === "all" ? (
-                              <>
-                                <span className="sm:hidden">All</span>
-                                <span className="hidden sm:inline">{t.label}</span>
-                              </>
-                            ) : (
-                              t.label
-                            )}{" "}
+                            {t.id === "all" ? "All" : t.label}{" "}
                             <span className={cn("tabular-nums", on ? "text-cream-light/70" : "text-ink/50")}>{t.n}</span>
                           </span>
                         </button>
                       );
                     })}
                   </div>
-                  {/* The select is invisible over its label, so phones can show a shorter one. */}
-                  <label className="relative inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white py-2 pl-3 pr-3.5 text-[13px] font-semibold text-ink/80 transition-colors focus-within:ring-2 focus-within:ring-gold hover:border-ink/25 sm:pr-4 sm:text-sm">
-                    <ArrowUpDown className="pointer-events-none h-3.5 w-3.5 text-ink/60" aria-hidden="true" />
-                    <span aria-hidden="true" className="sm:hidden">Price {sort === "high" ? "↓" : "↑"}</span>
-                    <span aria-hidden="true" className="hidden sm:inline">{sort === "high" ? "Price: High to Low" : "Price: Low to High"}</span>
-                    <span className="sr-only">Sort rooms</span>
-                    <select
-                      value={sort}
-                      onChange={(e) => setSort(e.target.value as Sort)}
-                      className="absolute inset-0 cursor-pointer appearance-none rounded-full opacity-0 focus-visible:outline-none"
-                    >
-                      <option value="high">Price: High to Low</option>
-                      <option value="low">Price: Low to High</option>
-                    </select>
-                  </label>
                 </div>
               </Reveal>
 
@@ -185,7 +159,7 @@ export function HomeRooms({
                       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <Reveal delay={Math.min(i, 3) * 90} duration={1000} className={page ? "h-full" : undefined}>
-                        <RoomRow room={room} priority={i === 0} order={i} stacked={page && !wide} />
+                        <RoomRow room={room} priority={page && i === 0} order={i} stacked={page && !wide} />
                       </Reveal>
                     </motion.li>
                     );
@@ -295,7 +269,23 @@ function RoomRow({
       query.removeEventListener("change", sync);
     };
   }, []);
-  const paused = photos.length < 2 || !onScreen || hovered || reducedMotion || swipe.dragging;
+  // Autoplay waits for the visitor's first scroll, tap or key press: until then
+  // the page holds still, so the first photo is the one the browser measures.
+  const engaged = useEngaged();
+  const paused = photos.length < 2 || !engaged || !onScreen || hovered || reducedMotion || swipe.dragging;
+
+  // Only the photo on show and its neighbours are fetched; the rest load as
+  // the card gets to them, not all at once with the page.
+  const [seen, setSeen] = useState<Set<number>>(() => new Set([0, 1, photos.length - 1]));
+  useEffect(() => {
+    setSeen((prev) => {
+      const want = [photo, (photo + 1) % photos.length, (photo - 1 + photos.length) % photos.length];
+      if (want.every((i) => prev.has(i))) return prev;
+      const next = new Set(prev);
+      want.forEach((i) => next.add(i));
+      return next;
+    });
+  }, [photo, photos.length]);
   useEffect(() => {
     if (paused) return;
     const delay = PHOTO_INTERVAL_MS + (photo === 0 ? (order % 4) * 700 : 0);
@@ -340,6 +330,7 @@ function RoomRow({
         {...(photos.length > 1 ? swipe.handlers : {})}
       >
         {photos.map((src, i) => {
+          if (!seen.has(i)) return null;
           const peeking = swipe.isPeeking(i);
           return (
             <motion.div
@@ -470,4 +461,22 @@ function RoomRow({
       </div>
     </article>
   );
+}
+
+/** True once the visitor has scrolled, tapped, clicked or pressed a key. Shared by every card. */
+let engagedOnce = false;
+function useEngaged() {
+  const [engaged, setEngaged] = useState(engagedOnce);
+  useEffect(() => {
+    if (engagedOnce) return setEngaged(true);
+    const events = ["scroll", "pointerdown", "keydown", "touchstart"] as const;
+    const on = () => {
+      engagedOnce = true;
+      setEngaged(true);
+      events.forEach((e) => window.removeEventListener(e, on));
+    };
+    events.forEach((e) => window.addEventListener(e, on, { passive: true, once: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, on));
+  }, []);
+  return engaged;
 }

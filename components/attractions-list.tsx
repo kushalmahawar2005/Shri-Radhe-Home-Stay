@@ -25,7 +25,7 @@ export function AttractionsList({ header }: { header?: React.ReactNode }) {
 
   return (
     <div className="min-w-0">
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between">
         {header}
         <div
           role="group"
@@ -54,7 +54,7 @@ export function AttractionsList({ header }: { header?: React.ReactNode }) {
         </div>
       </div>
 
-      <motion.ul layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.ul layout className="mt-5 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         <AnimatePresence initial={false} mode="popLayout">
           {list.map((a, i) => (
             <motion.li
@@ -67,7 +67,7 @@ export function AttractionsList({ header }: { header?: React.ReactNode }) {
               className="flex min-w-0"
             >
               <article className="flex w-full min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-white">
-                <figure className="relative aspect-[3/2] shrink-0 bg-cream-alt">
+                <figure className="relative aspect-[16/9] shrink-0 bg-cream-alt sm:aspect-[3/2]">
                   <Image
                     src={a.image}
                     alt={a.alt}
@@ -84,12 +84,12 @@ export function AttractionsList({ header }: { header?: React.ReactNode }) {
                   </span>
                 </figure>
 
-                <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-                  <h2 className="font-serif text-[1.6rem] font-semibold leading-tight text-ink">{a.name}</h2>
-                  <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink/80">{a.blurb}</p>
+                <div className="flex flex-1 flex-col px-4 pb-4 pt-3 sm:px-5 sm:pb-5 sm:pt-4">
+                  <h2 className="font-serif text-[1.35rem] font-semibold leading-tight text-ink sm:text-[1.6rem]">{a.name}</h2>
+                  <p className="mt-1 text-sm leading-relaxed text-ink/80 sm:mt-1.5 sm:text-[0.95rem]">{a.blurb}</p>
 
                   {/* How far it is from the villa. */}
-                  <dl className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-ink/[0.07] pt-3.5 text-sm text-ink">
+                  <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 border-t border-ink/[0.07] pt-3 text-sm text-ink sm:mt-4 sm:pt-3.5">
                     <div className="flex items-center gap-1.5">
                       <dt className="sr-only">By road</dt>
                       <Car className="h-4 w-4 shrink-0 text-ink/60" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function AttractionsList({ header }: { header?: React.ReactNode }) {
                     href={a.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-emerald/70 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    className="mt-3 inline-flex min-h-10 items-center sm:mt-4 justify-center gap-1.5 rounded-full border border-emerald/70 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                   >
                     <MapPin className="h-4 w-4" aria-hidden="true" /> Open in Google Maps
                   </a>

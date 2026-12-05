@@ -3,6 +3,8 @@
 import { z } from "zod";
 import { isDbConfigured } from "@/lib/db";
 import { notifyAdminsQuickly, shortDate } from "@/lib/push";
+import { sendBookingEmails } from "@/lib/mail";
+import { saveLeadSafely } from "@/lib/leads";
 import {
   createBooking,
   getRoomById,
@@ -66,12 +68,42 @@ export async function submitBookingRequest(
       paymentMode: data.paymentMode,
     });
     const room = roomId ? await getRoomById(roomId).catch(() => null) : null;
-    await notifyAdminsQuickly({
-      title: available ? "🛎️ New booking request" : "⚠️ Booking request — dates look taken",
-      body: `${data.name || "A guest"} · ${room?.name ?? data.roomSlug} · ${shortDate(data.checkIn)} → ${shortDate(data.checkOut)} · ${data.guests || "guests not set"} · Pay at villa`,
-      url: "/admin/bookings/",
-      tag: `booking-${result.id}`,
-    });
+    // Push to the owner's phone, email the owner and the guest, and file the lead, together.
+    await Promise.all([
+      saveLeadSafely({
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        source: "booking",
+        roomSlug: data.roomSlug,
+        checkIn: data.checkIn,
+        checkOut: data.checkOut,
+        guests: data.guests,
+        message: data.notes,
+        page: "/booking",
+        bookingId: result.id,
+      }),
+      notifyAdminsQuickly({
+        title: available ? "🛎️ New booking request" : "⚠️ Booking request — dates look taken",
+        body: `${data.name || "A guest"} · ${room?.name ?? data.roomSlug} · ${shortDate(data.checkIn)} → ${shortDate(data.checkOut)} · ${data.guests || "guests not set"} · Pay at villa`,
+        url: "/admin/bookings/",
+        tag: `booking-${result.id}`,
+      }),
+      sendBookingEmails({
+        id: result.id,
+        roomName: room?.name ?? data.roomSlug,
+        checkIn: data.checkIn,
+        checkOut: data.checkOut,
+        guests: data.guests,
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        notes: data.notes,
+        priceNight: room?.priceNight ?? "",
+        payment: "villa",
+        clash: !available,
+      }),
+    ]);
     return { ok: true, available, bookingId: result.id };
   } catch {
     return { ok: false, error: "save-failed" };

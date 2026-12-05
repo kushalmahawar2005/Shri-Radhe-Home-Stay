@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Figtree, Mukta } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
-import { getBrand } from "@/lib/content-store";
+import { getBrand, getContact, getRooms } from "@/lib/content-store";
 import { ALL_KEYWORDS } from "@/lib/seo";
 import { JsonLd } from "@/components/json-ld";
 import "./globals.css";
@@ -9,7 +9,9 @@ import "./globals.css";
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+  // No italic files: the site no longer sets serif text in italic, and each
+  // style doubles the downloads that compete with the first photo.
+  style: ["normal"],
   variable: "--font-cormorant",
   display: "swap",
 });
@@ -28,6 +30,9 @@ const mukta = Mukta({
   weight: ["400", "500", "600", "700"],
   variable: "--font-mukta",
   display: "swap",
+  // Only Hindi text falls back to Mukta, and there is little of it: fetch it
+  // when a page needs it instead of preloading it on every page.
+  preload: false,
 });
 
 /**
@@ -36,9 +41,22 @@ const mukta = Mukta({
  * renames every page title.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const brand = await getBrand();
-  /** Keyword-forward default title — the phrase people actually search for. */
-  const DEFAULT_TITLE = `Stay in Nathdwara Near Shrinathji Temple | ${brand.name}`;
+  const [brand, rooms, contact] = await Promise.all([getBrand(), getRooms(), getContact()]);
+  /** Brand first (people search the name), then the main phrase; fits Google's ~60 characters. */
+  const DEFAULT_TITLE = `${brand.name} | Homestay near Shrinathji, Nathdwara`;
+  const from = rooms
+    .map((r) => Number(String(r.priceNight).replace(/[^\d]/g, "")))
+    .filter((n) => n > 0)
+    .sort((a, b) => a - b)[0];
+  /** Built from live room data so it never goes stale; kept under ~155 characters. */
+  const DESCRIPTION = [
+    `Homestay in Nathdwara, an 8 minute walk from Shrinathji Temple.`,
+    `${rooms.length} clean rooms${from ? ` from ₹${from.toLocaleString("en-IN")}` : ""}, hot water, Wi-Fi, parking.`,
+    contact.phones.primary ? `Call ${contact.phones.primary}.` : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const OG_IMAGE = { url: "/images/villa-exterior-og.jpg", width: 1200, height: 630, alt: `${brand.name}, a red Rajasthani haveli-style villa in Nathdwara` };
   return {
     metadataBase: new URL(siteConfig.url),
     title: {
@@ -47,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
       // does not truncate the keyword out of the SERP.
       template: `%s | ${brand.name}`,
     },
-    description: brand.description,
+    description: DESCRIPTION,
     keywords: ALL_KEYWORDS,
     authors: [{ name: brand.name }],
     creator: brand.name,
@@ -66,21 +84,14 @@ export async function generateMetadata(): Promise<Metadata> {
       url: siteConfig.url,
       siteName: brand.name,
       title: DEFAULT_TITLE,
-      description: brand.description,
-      images: [
-        {
-          url: "/images/og-image.jpg",
-          width: 1200,
-          height: 630,
-          alt: `Guest room at ${brand.name} in Nathdwara`,
-        },
-      ],
+      description: DESCRIPTION,
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: DEFAULT_TITLE,
-      description: brand.description,
-      images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: `Guest room at ${brand.name} in Nathdwara` }],
+      description: DESCRIPTION,
+      images: [OG_IMAGE],
     },
     robots: {
       index: true,

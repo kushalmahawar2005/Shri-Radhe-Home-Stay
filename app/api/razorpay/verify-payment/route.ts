@@ -6,8 +6,10 @@ import {
   markBookingPaidByOrderId,
   markBookingPaymentFailedByOrderId,
   getBookingById,
+  getRoomById,
 } from "@/lib/db/queries";
 import { notifyAdminsQuickly, shortDate } from "@/lib/push";
+import { sendBookingEmails } from "@/lib/mail";
 
 const schema = z.object({
   razorpay_order_id: z.string().min(1),
@@ -66,7 +68,8 @@ export async function POST(req: NextRequest) {
     revalidatePath("/rooms/[slug]", "page");
 
     const full = await getBookingById(booking.id).catch(() => null);
-    await notifyAdminsQuickly({
+    const room = full?.booking.roomId ? await getRoomById(full.booking.roomId).catch(() => null) : null;
+    const pushed = notifyAdminsQuickly({
       title: booking.clash
         ? "⚠️ Advance paid but dates are already taken — call the guest"
         : "✅ New booking — advance paid",
@@ -76,6 +79,23 @@ export async function POST(req: NextRequest) {
       url: "/admin/bookings/",
       tag: `booking-${booking.id}`,
     });
+    const mailed = full
+      ? sendBookingEmails({
+          id: booking.id,
+          roomName: full.roomName ?? "Room",
+          checkIn: full.booking.checkIn,
+          checkOut: full.booking.checkOut,
+          guests: full.booking.guests,
+          name: full.booking.guestName,
+          phone: full.booking.phone,
+          email: full.booking.email,
+          notes: full.booking.notes,
+          priceNight: room?.priceNight ?? "",
+          payment: "paid",
+          clash: booking.clash,
+        })
+      : Promise.resolve();
+    await Promise.all([pushed, mailed]);
 
     return NextResponse.json({ ok: true, bookingId: booking.id, clash: booking.clash });
   } catch (err) {

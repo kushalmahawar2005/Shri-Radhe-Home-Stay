@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth/session";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { LiveRefresh } from "@/components/admin/live-refresh";
+import { Toaster } from "sonner";
 
 export const metadata: Metadata = {
   title: "Admin",
@@ -25,9 +26,10 @@ export default async function PanelLayout({
   return (
     <div className="flex min-h-screen flex-col bg-cream font-sans text-ink md:flex-row">
       <LiveRefresh />
+      <Toaster position="top-center" richColors closeButton />
       <AdminSidebar email={session.email} />
       <div className="flex-1 overflow-x-hidden">
-        <main className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6 sm:py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-8">{children}</main>
       </div>
     </div>
   );

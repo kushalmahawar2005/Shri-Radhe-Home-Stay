@@ -11,9 +11,9 @@ export const revalidate = 3600;
 export async function generateMetadata(): Promise<Metadata> {
   const rooms = await getRooms();
   return {
-    title: "AC & Non-AC Rooms in Nathdwara Near Shrinathji Temple",
+    title: "Rooms & Prices in Nathdwara",
     description:
-      `${rooms.length} AC and non-AC rooms at Shri Radha Villa Stay, Nathdwara — attached bathrooms with geyser, free tea & coffee, 24x7 hot water, free WiFi and free parking, an 8 minute walk from Shrinathji Temple. See per-night rates and book direct.`,
+      `${rooms.length} rooms with attached bathrooms, hot water, Wi-Fi and parking, an 8 minute walk from Shrinathji Temple. See photos and per-night prices and book direct.`,
     keywords: [
       "AC rooms in Nathdwara",
       "rooms near Shrinathji Temple",

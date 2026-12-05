@@ -109,7 +109,7 @@ export function GalleryGrid({
       {groups.length > 1 ? (
         <nav
           aria-label="Rooms"
-          className="sticky top-[72px] z-20 -mx-5 mb-6 mt-4 flex justify-center bg-cream/95 px-5 py-2.5 backdrop-blur sm:-mx-8 sm:px-8"
+          className="sticky top-[64px] z-20 -mx-5 mb-5 mt-3 flex justify-start bg-cream/95 px-5 py-2 backdrop-blur sm:top-[72px] sm:-mx-8 sm:mb-6 sm:mt-4 sm:justify-center sm:px-8 sm:py-2.5"
         >
           <ul className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-ink/10 bg-white p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {groups.map((group) => {
@@ -134,7 +134,7 @@ export function GalleryGrid({
         </nav>
       ) : null}
 
-      <div className="flex flex-col gap-12 sm:gap-14">
+      <div className="flex flex-col gap-9 sm:gap-14">
         {groups.map((group, g) => {
           const room = rooms.find((r) => r.name === group.name);
           const visible = group.images.slice(0, VISIBLE);
@@ -145,30 +145,38 @@ export function GalleryGrid({
               key={group.name}
               id={anchor(group.name)}
               aria-labelledby={`gallery-${anchor(group.name)}`}
-              className="scroll-mt-40"
+              className="scroll-mt-32 sm:scroll-mt-40"
             >
               {/* Room name on the left; price and a link to the room on the right. */}
-              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <div className="flex items-end justify-between gap-x-4 gap-y-2 sm:flex-wrap sm:gap-x-6">
                 <div>
                   <h2
                     id={`gallery-${anchor(group.name)}`}
-                    className="font-serif text-[2rem] font-semibold leading-none text-ink sm:text-[2.4rem]"
+                    className="font-serif text-[1.55rem] font-semibold leading-none text-ink sm:text-[2.4rem]"
                   >
                     {group.name}
                   </h2>
-                  <p className="mt-2 text-sm text-ui-muted">
-                    {room ? `${room.ac ? "AC" : "Non-AC"} · Up to ${room.guests} · ` : ""}
+                  <p className="mt-1.5 text-[13px] text-ui-muted sm:mt-2 sm:text-sm">
+                    {room ? (
+                      <>
+                        <span className="font-semibold text-sindoor sm:hidden">{room.priceNight}</span>
+                        <span className="sm:hidden"> / night · </span>
+                        {room.ac ? "AC" : "Non-AC"}
+                        <span className="hidden sm:inline"> · Up to {room.guests}</span>
+                        {" · "}
+                      </>
+                    ) : null}
                     {group.images.length} photo{group.images.length === 1 ? "" : "s"}
                   </p>
                 </div>
                 {room ? (
-                  <div className="flex items-center gap-4">
-                    <p className="text-sm text-ui-muted">
+                  <div className="flex shrink-0 items-center gap-4">
+                    <p className="hidden text-sm text-ui-muted sm:block">
                       <span className="text-xl font-bold text-sindoor">{room.priceNight}</span> / night
                     </p>
                     <Link
                       href={`/rooms/${room.slug}`}
-                      className="inline-flex items-center gap-1 rounded-full border border-emerald/70 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald/70 px-3.5 py-1.5 text-[13px] font-semibold text-ink transition-colors sm:px-4 sm:py-2 sm:text-sm hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                     >
                       View room <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
@@ -178,7 +186,7 @@ export function GalleryGrid({
 
               {/* One large photo and up to four small ones; the last small one
                   says how many more there are. */}
-              <div className="mt-5 grid auto-rows-[7.5rem] grid-cols-2 gap-2 sm:auto-rows-[10rem] sm:grid-cols-4 sm:gap-3 lg:auto-rows-[12.5rem]">
+              <div className="mt-3 grid auto-rows-[6.5rem] grid-cols-2 gap-1.5 sm:mt-5 sm:auto-rows-[10rem] sm:grid-cols-4 sm:gap-3 lg:auto-rows-[12.5rem]">
                 {visible.map((img, i) => {
                   const eager = shown++ < 5;
                   const more = rest > 0 && i === visible.length - 1;
@@ -206,7 +214,7 @@ export function GalleryGrid({
                         className="object-cover"
                       />
                       {more ? (
-                        <span className="absolute inset-0 flex items-center justify-center bg-[#1A0D0B]/55 text-lg font-semibold text-cream-light">
+                        <span className="absolute inset-0 flex items-center justify-center bg-[#1A0D0B]/55 text-base font-semibold text-cream-light sm:text-lg">
                           +{rest} photos
                         </span>
                       ) : null}

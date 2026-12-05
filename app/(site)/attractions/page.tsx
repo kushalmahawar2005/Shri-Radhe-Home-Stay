@@ -11,9 +11,9 @@ import { AttractionsList } from "@/components/attractions-list";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Places to Visit in Nathdwara & Nearby",
+  title: "Places to Visit Near Nathdwara",
   description:
-    "Tourist places near Nathdwara with real distances and travel times — Shrinathji Temple (8 min walk), Statue of Belief, Haldighati, Kumbhalgarh Fort, Eklingji Temple and Udaipur.",
+    "Places to visit near Nathdwara with real distances: Shrinathji Temple, Statue of Belief, Haldighati, Kumbhalgarh Fort, Eklingji and Udaipur.",
   keywords: [
     "places to visit in Nathdwara",
     "Nathdwara tourist places",
@@ -64,15 +64,15 @@ export default async function AttractionsPage() {
         ])}
       />
 
-      <section className="bg-cream pb-16 pt-6 sm:pt-8 lg:pb-20">
+      <section className="bg-cream pb-10 pt-5 sm:pb-16 sm:pt-8 lg:pb-20">
         <div className="container">
           <AttractionsList
             header={
               <header className="max-w-2xl">
-                <h1 className="font-serif text-[2.2rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">
+                <h1 className="font-serif text-[1.85rem] font-semibold leading-[1.08] text-ink sm:text-[2.8rem]">
                   Places to visit near Nathdwara
                 </h1>
-                <p className="mt-1.5 text-base text-ink/75">
+                <p className="mt-1 text-sm text-ink/75 sm:mt-1.5 sm:text-base">
                   Temples, forts and day trips, nearest first. Distances are from the villa.
                 </p>
               </header>

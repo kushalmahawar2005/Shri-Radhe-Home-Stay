@@ -16,9 +16,13 @@ import { BLUR_DATA_URL } from "@/lib/utils";
 
 export const revalidate = 3600;
 
-const TITLE = "Nathdwara Guide — Darshan Timings & How to Reach";
+const TITLE = "Nathdwara Guide & Darshan Timings";
 const DESCRIPTION =
-  "A practical guide to Nathdwara: Shrinathji darshan timings, how to reach by air, train and road, the best time to visit, places to see nearby and where to stay near the temple.";
+  "Shrinathji darshan timings, how to reach Nathdwara by air, train and road, the best time to visit, nearby places and where to stay near the temple.";
+
+/** Change UPDATED whenever timings or travel facts on this page are checked again. */
+const PUBLISHED = "2026-10-27";
+const UPDATED = "2026-12-06";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -139,6 +143,8 @@ export default async function NathdwaraGuidePage() {
     description: DESCRIPTION,
     image: `${SITE_URL}/images/temple.jpg`,
     inLanguage: "en-IN",
+    datePublished: PUBLISHED,
+    dateModified: UPDATED,
     mainEntityOfPage: absoluteUrl("/nathdwara-guide"),
     author: { "@type": "Organization", name: brand.name, url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
@@ -175,6 +181,13 @@ export default async function NathdwaraGuidePage() {
             </h1>
             <p className="max-w-xl text-lg font-semibold leading-8 text-ink/85">
               Darshan timings, how to reach, what to see and where to stay.
+            </p>
+            <p className="text-sm text-ink/60">
+              By the {brand.name} family in Nathdwara. Updated{" "}
+              <time dateTime={UPDATED}>
+                {new Date(`${UPDATED}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}
+              </time>
+              .
             </p>
           </Reveal>
 

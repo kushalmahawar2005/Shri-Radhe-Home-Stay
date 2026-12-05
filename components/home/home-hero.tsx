@@ -210,10 +210,11 @@ export function HomeHero({ fromRate, roomCount }: { fromRate: string | null; roo
                     className="font-serif text-[2.1rem] font-semibold leading-[1.05] [text-shadow:0_2px_18px_rgba(20,10,8,0.55)] sm:text-[3.4rem]"
                   >
                     Walk to Mangla darshan in 8 minutes.
+                    {/* Part of the h1 so the heading also names the place and what it is (search). */}
+                    <span className="mt-2 block font-sans text-base font-normal leading-normal text-white/90 [text-shadow:0_1px_8px_rgba(20,10,8,0.6)] sm:text-lg">
+                      Shri Radha Villa Stay, a homestay in Nathdwara near Shrinathji Temple. {roomCount} family rooms.
+                    </span>
                   </h1>
-                  <p className="mt-2 text-base text-white/90 [text-shadow:0_1px_8px_rgba(20,10,8,0.6)] sm:text-lg">
-                    Shri Radha Villa Stay, Nathdwara. {roomCount} family rooms, AC and non-AC.
-                  </p>
                 </div>
                 <div className="mt-4 flex items-center gap-5">
                   <Link

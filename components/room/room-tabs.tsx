@@ -97,7 +97,7 @@ export function RoomTabs({ tabs }: { tabs: { id: string; label: string }[] }) {
                 }}
                 aria-current={active === t.id ? "location" : undefined}
                 className={cn(
-                  "relative block whitespace-nowrap px-2.5 py-4 font-serif text-[1.12rem] font-bold leading-7 tracking-[0.005em] transition-colors sm:px-3.5 sm:text-[1.3rem]",
+                  "relative block whitespace-nowrap px-2.5 py-3 text-[0.9rem] font-semibold leading-6 transition-colors sm:px-3.5 sm:py-4 sm:font-serif sm:text-[1.3rem] sm:font-bold sm:leading-7",
                   active === t.id ? "text-ink" : "text-ink/70 hover:text-ink"
                 )}
               >

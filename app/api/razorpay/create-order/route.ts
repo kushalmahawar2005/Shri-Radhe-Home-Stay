@@ -1,3 +1,4 @@
+import { saveLeadSafely } from "@/lib/leads";
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { z } from "zod";
@@ -87,6 +88,21 @@ export async function POST(req: NextRequest) {
       paymentMode: "online",
       paymentStatus: "pending",
       amount,
+    });
+
+    // Everyone who reaches payment is a lead, even if they never finish paying.
+    await saveLeadSafely({
+      name: data.name,
+      phone: data.phone,
+      email: data.email,
+      source: "booking",
+      roomSlug: data.roomSlug,
+      checkIn: data.checkIn,
+      checkOut: data.checkOut,
+      guests: data.guests,
+      message: data.notes,
+      page: "/booking",
+      bookingId: booking.id,
     });
 
     // Create Razorpay order

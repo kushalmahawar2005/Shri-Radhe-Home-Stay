@@ -51,12 +51,14 @@ export async function JsonLd() {
     (u) => u && !/^https:\/\/(www\.)?facebook\.com\/?$/.test(u)
   );
 
+  // The villa's front first, in 1:1, 4:3 and 16:9 (Google picks the ratio it needs),
+  // so search results show the building rather than the logo.
   const photos = [
-    "/images/og-image.jpg",
+    "/images/villa-exterior-1x1.jpg",
+    "/images/villa-exterior-4x3.jpg",
+    "/images/villa-exterior-16x9.jpg",
     "/images/rooms/makhan-chor/01.webp",
-    "/images/room-family-enhanced.webp",
     "/images/room-premium-enhanced.webp",
-    "/images/building.jpg",
   ].map((p) => `${SITE_URL}${p}`);
 
   const hotel = {
@@ -189,6 +191,8 @@ export async function JsonLd() {
     "@id": siteId,
     url: SITE_URL,
     name,
+    // The name Google shows above the result instead of the bare domain.
+    alternateName: [brand.shortName, "Shri Radha Villa Stay Nathdwara", "Shree Radhe Homestay"],
     description,
     inLanguage: "en-IN",
     publisher: { "@id": orgId },
@@ -198,14 +202,14 @@ export async function JsonLd() {
     "@type": "WebPage",
     "@id": `${SITE_URL}/#webpage`,
     url: SITE_URL,
-    name: `Stay in Nathdwara Near Shrinathji Temple | ${name}`,
+    name: `${name} | Homestay near Shrinathji, Nathdwara`,
     isPartOf: { "@id": siteId },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      contentUrl: `${SITE_URL}/images/og-image.jpg`,
+      contentUrl: `${SITE_URL}/images/villa-exterior-4x3.jpg`,
       width: 1200,
-      height: 630,
-      caption: `Guest room at ${name} in Nathdwara`,
+      height: 900,
+      caption: `${name}, a red Rajasthani haveli-style villa in Nathdwara`,
     },
   };
 

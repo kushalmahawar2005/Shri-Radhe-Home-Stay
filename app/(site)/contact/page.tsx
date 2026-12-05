@@ -9,9 +9,9 @@ import { ContactForm } from "@/components/contact-form";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Contact & Location — Home Stay in Nathdwara",
+  title: "Contact & Location in Nathdwara",
   description:
-    "Contact Shri Radha Villa Stay, Nathdwara. Call or WhatsApp 8619301401 / 9799496789 for room availability and the best price. Haldighati Road, Nathdwara — an 8 minute walk from Shrinathji Temple.",
+    "Call or WhatsApp 8619301401 for rooms and the best price. Haldighati Road, Nathdwara, an 8 minute walk from Shrinathji Temple. Map and directions inside.",
   keywords: [
     "Nathdwara home stay contact number",
     "hotel booking number Nathdwara",
@@ -68,14 +68,14 @@ export default async function ContactPage() {
         ])}
       />
 
-      <section className="bg-cream pb-14 pt-6 sm:pt-8 lg:pb-20">
+      <section className="bg-cream pb-10 pt-5 sm:pb-14 sm:pt-8 lg:pb-20">
         <div className="container">
           <header className="mx-auto max-w-2xl text-center">
-            <h1 className="font-serif text-[2.2rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">Contact us</h1>
-            <p className="mt-1.5 text-base text-ink/75">Ask about rooms, dates or your Nathdwara visit. We reply in minutes.</p>
+            <h1 className="font-serif text-[1.9rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">Contact us</h1>
+            <p className="mt-1 text-sm text-ink/75 sm:mt-1.5 sm:text-base">Ask about rooms, dates or your Nathdwara visit. We reply in minutes.</p>
           </header>
 
-          <div className="mt-8 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="mt-5 grid min-w-0 gap-4 sm:mt-8 sm:gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
             {/* Ways to reach us, then the address. */}
             <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-white">
               <ul className="flex flex-1 flex-col divide-y divide-ink/[0.07]">
@@ -84,21 +84,21 @@ export default async function ContactPage() {
                     <a
                       href={w.href}
                       {...(w.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="flex w-full items-center gap-4 px-5 py-4 transition-colors hover:bg-[#FBF3F1] focus-visible:bg-[#FBF3F1] focus-visible:outline-none sm:px-6 sm:py-5"
+                      className="flex w-full items-center gap-3.5 px-4 py-3 transition-colors hover:bg-[#FBF3F1] focus-visible:bg-[#FBF3F1] focus-visible:outline-none sm:px-6 sm:py-5"
                     >
-                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald text-cream-light">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-emerald text-cream-light sm:h-11 sm:w-11">
                         <w.icon className="h-5 w-5" aria-hidden="true" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block text-sm text-ink/60">{w.label}</span>
-                        <span className="block truncate text-[1.05rem] font-semibold text-ink">{w.value}</span>
+                        <span className="block text-xs text-ink/60 sm:text-sm">{w.label}</span>
+                        <span className="block truncate text-[0.95rem] font-semibold text-ink sm:text-[1.05rem]">{w.value}</span>
                       </span>
                       <span className="hidden shrink-0 text-sm text-ink/60 sm:block">{w.note}</span>
                     </a>
                   </li>
                 ))}
               </ul>
-              <dl className="grid gap-4 border-t border-ink/[0.07] bg-cream/50 px-5 py-5 text-[0.95rem] text-ink sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6 sm:px-6">
+              <dl className="grid gap-3 border-t border-ink/[0.07] bg-cream/50 px-4 py-4 text-sm text-ink sm:gap-4 sm:py-5 sm:text-[0.95rem] sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6 sm:px-6">
                 <div className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-ink/60" aria-hidden="true" />
                   <div>
@@ -126,18 +126,18 @@ export default async function ContactPage() {
             </div>
 
             {/* Enquiry form: opens WhatsApp with the message filled in. */}
-            <div className="min-w-0 rounded-[1.25rem] border border-ink/[0.08] bg-white p-5 sm:p-7">
-              <h2 className="font-serif text-[1.75rem] font-semibold leading-tight text-ink">Send an enquiry</h2>
+            <div className="min-w-0 rounded-[1.25rem] border border-ink/[0.08] bg-white p-4 sm:p-7">
+              <h2 className="font-serif text-[1.45rem] font-semibold leading-tight text-ink sm:text-[1.75rem]">Send an enquiry</h2>
               <p className="mt-1 text-sm text-ink/65">WhatsApp opens with your message ready to send.</p>
               <ContactForm whatsappNumber={phones.e164Primary.replace("+", "")} />
             </div>
           </div>
 
-          <div className="mt-5 overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-cream-alt">
+          <div className="mt-4 overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-cream-alt sm:mt-5">
             <iframe
               title={`Map showing ${brand.name} in Nathdwara`}
               src={links.mapsEmbed}
-              className="block h-[260px] w-full sm:h-[360px]"
+              className="block h-[220px] w-full sm:h-[360px]"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
@@ -148,11 +148,11 @@ export default async function ContactPage() {
 
       {/* FAQ: heading on the left, answers on the right. */}
       {faqs.length ? (
-        <section className="bg-cream-alt py-14 lg:py-20">
-          <div className="container grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-14">
+        <section className="bg-cream-alt py-10 sm:py-14 lg:py-20">
+          <div className="container grid gap-5 sm:gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-14">
             <div>
-              <h2 className="font-serif text-[2rem] font-semibold leading-tight text-ink sm:text-[2.4rem]">Questions guests ask</h2>
-              <p className="mt-2 text-base text-ink/75">
+              <h2 className="font-serif text-[1.6rem] font-semibold leading-tight text-ink sm:text-[2.4rem]">Questions guests ask</h2>
+              <p className="mt-1.5 text-sm text-ink/75 sm:mt-2 sm:text-base">
                 Something else?{" "}
                 <a href={links.whatsappPrimary} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">
                   Ask us on WhatsApp
@@ -160,7 +160,7 @@ export default async function ContactPage() {
                 .
               </p>
             </div>
-            <div className="divide-y divide-ink/[0.08] rounded-[1.25rem] border border-ink/[0.08] bg-white px-5 sm:px-7">
+            <div className="divide-y divide-ink/[0.08] rounded-[1.25rem] border border-ink/[0.08] bg-white px-4 sm:px-7">
               {faqs.map((faq) => (
                 <details key={faq.q} className="group py-1 [&_summary]:list-none [&_summary::-webkit-details-marker]:hidden">
                   <summary className="flex cursor-pointer items-center justify-between gap-4 py-4 text-[1.02rem] font-semibold leading-snug text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">

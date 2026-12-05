@@ -36,6 +36,14 @@ const nextConfig = {
     // Old/likely-typed URLs → the canonical page, so no link equity is lost
     // and visitors never hit a 404.
     return [
+      // One address for the whole site: www sends people (and Google) to the
+      // bare domain, so the two copies are never indexed separately.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.shreeradhehomestay.in" }],
+        destination: "https://shreeradhehomestay.in/:path*",
+        permanent: true,
+      },
       // Rooms were renamed in Nov 2026 (Deluxe → Makhan Chor, Family → Bal
       // Gopal, Premium → Radha Rani).
       { source: "/rooms/deluxe", destination: "/rooms/makhan-chor/", permanent: true },

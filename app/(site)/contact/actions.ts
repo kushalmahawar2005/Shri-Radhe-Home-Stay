@@ -4,6 +4,8 @@ import { z } from "zod";
 import { isDbConfigured } from "@/lib/db";
 import { createMessage } from "@/lib/db/queries";
 import { notifyAdminsQuickly } from "@/lib/push";
+import { sendEnquiryEmail } from "@/lib/mail";
+import { isValidPhone, saveLeadSafely } from "@/lib/leads";
 
 export type ContactResult = { ok: boolean; error?: string };
 
@@ -24,12 +26,18 @@ export async function submitContactMessage(
   try {
     const row = await createMessage(parsed.data);
     const preview = parsed.data.message.replace(/\s+/g, " ").slice(0, 120);
-    await notifyAdminsQuickly({
-      title: `💬 New message from ${parsed.data.name || "a visitor"}`,
-      body: preview,
-      url: "/admin/bookings/?view=messages",
-      tag: `message-${row.id}`,
-    });
+    await Promise.all([
+      notifyAdminsQuickly({
+        title: `💬 New message from ${parsed.data.name || "a visitor"}`,
+        body: preview,
+        url: "/admin/bookings/?view=messages",
+        tag: `message-${row.id}`,
+      }),
+      sendEnquiryEmail({ id: row.id, ...parsed.data }),
+      isValidPhone(parsed.data.phone)
+        ? saveLeadSafely({ ...parsed.data, source: "contact", page: "/contact" })
+        : Promise.resolve(null),
+    ]);
     return { ok: true };
   } catch {
     return { ok: false, error: "save-failed" };

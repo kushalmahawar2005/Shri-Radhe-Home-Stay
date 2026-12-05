@@ -2,6 +2,8 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { RouteProgress } from "@/components/route-progress";
+import { SiteTracker } from "@/components/site-tracker";
+import { OfferPopup } from "@/components/offer-popup";
 import { getBrand, getContact } from "@/lib/content-store";
 
 export default async function SiteLayout({
@@ -19,6 +21,7 @@ export default async function SiteLayout({
         Skip to content
       </a>
       <RouteProgress />
+      <SiteTracker />
       <Navbar
         brand={{
           name: brand.name,
@@ -30,6 +33,7 @@ export default async function SiteLayout({
       <main id="main">{children}</main>
       <Footer />
       <WhatsAppFab whatsappPrimary={contact.links.whatsappPrimary} />
+      <OfferPopup />
     </>
   );
 }

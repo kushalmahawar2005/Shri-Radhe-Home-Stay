@@ -2,7 +2,8 @@
 
 import { useMemo, useState, useTransition } from "react";
 import Link from "next/link";
-import { Ban, CalendarCheck2, CheckCircle2, ChevronLeft, ChevronRight, Loader2, Unlock, X } from "lucide-react";
+import { Ban, CalendarCheck2, ChevronLeft, ChevronRight, Loader2, Unlock, X } from "lucide-react";
+import { toast } from "sonner";
 import { createBlockAction, deleteBlockAction } from "@/app/admin/(panel)/availability/actions";
 import { cn } from "@/lib/utils";
 
@@ -54,7 +55,6 @@ export function AvailabilityManager({
   const [end, setEnd] = useState<string | null>(null);
   const [reason, setReason] = useState("");
   const [picked, setPicked] = useState<ManagedRange | null>(null);
-  const [notice, setNotice] = useState<{ type: "ok" | "error"; text: string } | null>(null);
   const [pending, startTransition] = useTransition();
 
   const months = useMemo(() => {
@@ -75,7 +75,6 @@ export function AvailabilityManager({
   }
 
   function tap(date: string) {
-    setNotice(null);
     const existing = rangeOn(date, ranges);
     if (existing) {
       clearSelection();
@@ -103,9 +102,9 @@ export function AvailabilityManager({
     startTransition(async () => {
       const res = await createBlockAction({}, fd);
       if (res.error) {
-        setNotice({ type: "error", text: res.error });
+        toast.error(res.error);
       } else {
-        setNotice({ type: "ok", text: `Done! ${roomName} is now not available from ${nice(start)} to ${nice(lastNight!)}.` });
+        toast.success(`${roomName} is closed from ${nice(start)} to ${nice(lastNight!)}.`);
         clearSelection();
       }
     });
@@ -117,75 +116,90 @@ export function AvailabilityManager({
     startTransition(async () => {
       await deleteBlockAction(fd);
       setPicked(null);
-      setNotice({ type: "ok", text: `Unblocked. ${roomName} can be booked again from ${nice(range.checkIn)} to ${nice(addDays(range.checkOut, -1))}.` });
+      toast.success(`${roomName} is open again from ${nice(range.checkIn)} to ${nice(addDays(range.checkOut, -1))}.`);
     });
   }
 
-  function dayClass(date: string) {
+  // Free nights in the next 30 days, for the summary line.
+  const freeNext30 = useMemo(() => {
+    let free = 0;
+    for (let k = 0; k < 30; k++) if (!rangeOn(addDays(today, k), ranges)) free++;
+    return free;
+  }, [ranges, today]);
+
+  function dayState(date: string) {
     const r = rangeOn(date, ranges);
-    const selected = start && lastNight && date >= start && date <= lastNight;
-    if (selected) return "bg-emerald text-white ring-2 ring-emerald";
-    if (r?.kind === "block") return "bg-red-500 text-white hover:bg-red-600";
-    if (r) return "bg-amber-300 text-ink hover:bg-amber-400";
-    return "bg-white text-ink ring-1 ring-gold/25 hover:bg-emerald/10 hover:ring-emerald/40";
+    const inSel = Boolean(start && lastNight && date >= start && date <= lastNight);
+    const edge = inSel && (date === start || date === lastNight);
+    return { r, inSel, edge };
   }
 
-  return (
-    <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-start">
-      {/* Calendar */}
-      <div>
-        <ol className="mb-3 grid gap-2 text-sm text-ink/80 sm:grid-cols-3">
-          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-ink">1.</strong> Tap the first night</li>
-          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-ink">2.</strong> Tap the last night</li>
-          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-ink">3.</strong> Press <em>Not available</em></li>
-        </ol>
+  const sheetOpen = Boolean(picked || start);
 
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-ink/75" aria-label="Calendar key">
-            <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-white ring-1 ring-gold/30" />Free</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-amber-300" />Guest booking</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-red-500" />Not available</span>
-            <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-emerald" />Your selection</span>
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      {/* Calendar */}
+      <section className="rounded-2xl border border-ink/[0.08] bg-white p-3 sm:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <button type="button" onClick={() => setOffset((o) => Math.max(0, o - 1))} disabled={offset === 0} aria-label="Previous month" className="grid h-9 w-9 place-items-center rounded-full border border-ink/12 text-ink transition-colors hover:border-ink/30 disabled:opacity-30">
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <div className="grid flex-1 text-center sm:grid-cols-2">
+            {months.map((first, i) => (
+              <p key={i} className={cn("text-[15px] font-semibold text-ink", i === 1 && "hidden sm:block")}>
+                {MONTHS[first.getMonth()]} {first.getFullYear()}
+              </p>
+            ))}
           </div>
-          <div className="flex gap-1">
-            <button type="button" onClick={() => setOffset((o) => Math.max(0, o - 1))} disabled={offset === 0} aria-label="Previous month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-cream-light text-ink hover:bg-emerald/10 disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
-            <button type="button" onClick={() => setOffset((o) => o + 1)} aria-label="Next month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-cream-light text-ink hover:bg-emerald/10"><ChevronRight className="h-5 w-5" /></button>
-          </div>
+          <button type="button" onClick={() => setOffset((o) => o + 1)} aria-label="Next month" className="grid h-9 w-9 place-items-center rounded-full border border-ink/12 text-ink transition-colors hover:border-ink/30">
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="mt-3 grid gap-6 sm:grid-cols-2">
           {months.map((first, i) => {
             const year = first.getFullYear();
             const month = first.getMonth();
             const days = new Date(year, month + 1, 0).getDate();
             const lead = first.getDay();
             return (
-              <div key={`${year}-${month}`} className={cn("rounded-2xl border border-gold/25 bg-cream-light p-3", i === 1 && "hidden sm:block")}>
-                <p className="mb-2 text-center font-serif text-lg font-semibold text-ink">{MONTHS[month]} {year}</p>
-                <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink/75">
-                  {WEEKDAYS.map((d) => <span key={d}>{d.slice(0, 2)}</span>)}
+              <div key={`${year}-${month}`} className={cn(i === 1 && "hidden sm:block")}>
+                <div className="grid grid-cols-7 text-center text-[11px] font-medium text-ink/45">
+                  {WEEKDAYS.map((d) => <span key={d} className="py-1">{d.slice(0, 2)}</span>)}
                 </div>
-                <div className="mt-1 grid grid-cols-7 gap-1">
+                <div className="grid grid-cols-7 gap-y-1">
                   {Array.from({ length: lead }, (_, k) => <span key={`b${k}`} />)}
                   {Array.from({ length: days }, (_, k) => {
                     const date = ymd(new Date(year, month, k + 1));
                     const past = date < today;
-                    const r = rangeOn(date, ranges);
+                    const { r, inSel, edge } = dayState(date);
                     return (
-                      <button
-                        key={date}
-                        type="button"
-                        disabled={past}
-                        onClick={() => tap(date)}
-                        aria-label={`${nice(date)}${r ? (r.kind === "block" ? ", not available" : ", guest booking") : ", free"}`}
-                        className={cn(
-                          "flex h-10 w-full min-w-0 items-center justify-center rounded-lg text-sm font-medium transition sm:h-11",
-                          past ? "cursor-not-allowed bg-transparent text-ink/25" : dayClass(date),
-                          date === today && "outline outline-2 outline-offset-1 outline-emerald",
-                        )}
-                      >
-                        {k + 1}
-                      </button>
+                      <div key={date} className={cn("px-0.5", inSel && !edge && "bg-emerald/10", inSel && date === start && "rounded-l-full bg-emerald/10", inSel && date === lastNight && "rounded-r-full bg-emerald/10")}>
+                        <button
+                          type="button"
+                          disabled={past}
+                          onClick={() => tap(date)}
+                          aria-pressed={inSel}
+                          aria-label={`${nice(date)}${r ? (r.kind === "block" ? ", not available" : ", guest booking") : ", free"}`}
+                          className={cn(
+                            "relative mx-auto flex aspect-square w-full max-w-[2.75rem] items-center justify-center rounded-full text-sm tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/40",
+                            past
+                              ? "cursor-not-allowed text-ink/20"
+                              : edge
+                                ? "bg-emerald font-semibold text-white"
+                                : inSel
+                                  ? "font-semibold text-emerald"
+                                  : r?.kind === "block"
+                                    ? "bg-[#F6DCD8] font-semibold text-[#9F2A20] hover:bg-[#F0C9C3]"
+                                    : r
+                                      ? "bg-amber-100 font-semibold text-amber-900 hover:bg-amber-200"
+                                      : "text-ink hover:bg-cream"
+                          )}
+                        >
+                          {k + 1}
+                          {date === today ? <span className={cn("absolute bottom-1 h-1 w-1 rounded-full", edge ? "bg-white" : "bg-emerald")} aria-hidden="true" /> : null}
+                        </button>
+                      </div>
                     );
                   })}
                 </div>
@@ -193,71 +207,90 @@ export function AvailabilityManager({
             );
           })}
         </div>
-      </div>
 
-      {/* Action panel */}
-      <div className="flex flex-col gap-3 lg:sticky lg:top-4">
-        {notice ? (
-          <p role="status" className={cn("flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium", notice.type === "ok" ? "bg-emerald/10 text-ink" : "bg-red-50 text-red-700")}>
-            {notice.type === "ok" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <X className="mt-0.5 h-4 w-4 shrink-0" />}
-            {notice.text}
-          </p>
-        ) : null}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-ink/[0.07] pt-3 text-xs text-ink/65" aria-label="Calendar key">
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full ring-1 ring-ink/20" />Free</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-amber-100 ring-1 ring-amber-300" />Guest booking</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-[#F6DCD8] ring-1 ring-[#E3A39B]" />Closed</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full bg-emerald" />Selected</span>
+          <span className="ml-auto hidden sm:inline">{freeNext30} of the next 30 nights are free</span>
+        </div>
+      </section>
 
+      {/* Action panel: a card beside the calendar on computers, a sheet at the bottom on phones. */}
+      <div className={cn("lg:sticky lg:top-6", sheetOpen && "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-40")}>
         {picked ? (
-          <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-            <p className={cn("text-xs font-semibold uppercase tracking-wider", picked.kind === "block" ? "text-red-600" : "text-amber-700")}>
-              {picked.kind === "block" ? "Not available" : "Guest booking"}
-            </p>
-            <p className="mt-1 font-serif text-xl font-semibold text-ink">
-              {nice(picked.checkIn)} – {nice(addDays(picked.checkOut, -1))}
-              <span className="ml-2 text-sm font-normal text-ink/75">({nightsBetween(picked.checkIn, picked.checkOut)} night{nightsBetween(picked.checkIn, picked.checkOut) === 1 ? "" : "s"})</span>
-            </p>
-            {picked.notes ? <p className="mt-1 text-sm text-ink/75">Note: {picked.notes}</p> : null}
-            <div className="mt-4 flex flex-wrap gap-2">
+          <section className="border-ink/[0.08] bg-white p-4 shadow-[0_-12px_30px_-18px_rgba(43,26,22,0.35)] max-lg:rounded-t-2xl max-lg:border-t lg:rounded-2xl lg:border lg:shadow-none sm:p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className={cn("text-xs font-semibold", picked.kind === "block" ? "text-[#9F2A20]" : "text-amber-800")}>
+                  {picked.kind === "block" ? "Closed for bookings" : "Guest booking"}
+                </p>
+                <p className="mt-0.5 text-lg font-semibold text-ink">
+                  {nice(picked.checkIn)} – {nice(addDays(picked.checkOut, -1))}
+                  <span className="ml-1.5 text-sm font-normal text-ink/60">
+                    {nightsBetween(picked.checkIn, picked.checkOut)} night{nightsBetween(picked.checkIn, picked.checkOut) === 1 ? "" : "s"}
+                  </span>
+                </p>
+                {picked.notes ? <p className="mt-0.5 text-sm text-ink/65">{picked.notes}</p> : null}
+              </div>
+              <button type="button" onClick={() => setPicked(null)} aria-label="Close" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/50 hover:bg-cream hover:text-ink">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="mt-3">
               {picked.kind === "block" ? (
-                <button type="button" onClick={() => unblock(picked)} disabled={pending} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald px-4 text-sm font-semibold text-white hover:bg-emerald-dark disabled:opacity-60">
-                  {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlock className="h-4 w-4" />} Make available again
+                <button type="button" onClick={() => unblock(picked)} disabled={pending} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald px-4 text-sm font-semibold text-white hover:bg-emerald-dark disabled:opacity-60">
+                  {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlock className="h-4 w-4" />} Open these dates again
                 </button>
               ) : (
-                <Link href="/admin/bookings?status=upcoming" className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald px-4 text-sm font-semibold text-white">
+                <Link href="/admin/bookings?status=upcoming" className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-emerald px-4 text-sm font-semibold text-white">
                   <CalendarCheck2 className="h-4 w-4" /> Open in Bookings
                 </Link>
               )}
-              <button type="button" onClick={() => setPicked(null)} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/80 hover:bg-cream">Close</button>
             </div>
           </section>
         ) : start ? (
-          <section className="rounded-2xl border border-emerald/30 bg-cream-light p-4 sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-ink">Selected for {roomName}</p>
-            <p className="mt-1 font-serif text-xl font-semibold text-ink">
-              {nice(start)}{lastNight && lastNight !== start ? ` – ${nice(lastNight)}` : ""}
-              <span className="ml-2 text-sm font-normal text-ink/75">({nights} night{nights === 1 ? "" : "s"})</span>
-            </p>
-            {!end ? <p className="mt-1 text-sm text-ink/75">Tap another date to choose more nights, or block just this one.</p> : null}
-            {clash ? <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">Some of these nights already have a booking or block. Choose only free (white) dates.</p> : null}
-
-            <p className="mt-4 text-sm font-medium text-ink/75">Why? <span className="font-normal text-ink/75">(optional)</span></p>
-            <div className="mt-1.5 flex flex-wrap gap-2">
+          <section className="border-ink/[0.08] bg-white p-4 shadow-[0_-12px_30px_-18px_rgba(43,26,22,0.35)] max-lg:rounded-t-2xl max-lg:border-t lg:rounded-2xl lg:border lg:shadow-none sm:p-5">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-xs font-semibold text-ink/60">Close {roomName} for</p>
+                <p className="mt-0.5 text-lg font-semibold text-ink">
+                  {nice(start)}{lastNight && lastNight !== start ? ` – ${nice(lastNight)}` : ""}
+                  <span className="ml-1.5 text-sm font-normal text-ink/60">{nights} night{nights === 1 ? "" : "s"}</span>
+                </p>
+                {!end ? <p className="mt-0.5 text-xs text-ink/55">Tap another date to add more nights.</p> : null}
+              </div>
+              <button type="button" onClick={clearSelection} aria-label="Clear selection" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-ink/50 hover:bg-cream hover:text-ink">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            {clash ? <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">Some of these nights are already booked or closed. Choose only free dates.</p> : null}
+            <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Reason (optional)">
               {REASONS.map((r) => (
-                <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("min-h-10 rounded-full border px-3 text-sm transition", reason === r ? "border-emerald bg-emerald/10 font-semibold text-ink" : "border-gold/35 text-ink/75 hover:border-emerald/40")}>{r}</button>
+                <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} aria-pressed={reason === r} className={cn("h-8 rounded-full border px-3 text-[13px] transition-colors", reason === r ? "border-emerald bg-emerald/10 font-semibold text-ink" : "border-ink/12 text-ink/70 hover:border-ink/30")}>
+                  {r}
+                </button>
               ))}
             </div>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              <button type="button" onClick={block} disabled={pending || clash} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50">
-                {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Ban className="h-4 w-4" />} Not available
-              </button>
-              <button type="button" onClick={clearSelection} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/80 hover:bg-cream">Cancel</button>
-            </div>
+            <button type="button" onClick={block} disabled={pending || clash} className="mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-[#B3261E] px-4 text-sm font-semibold text-white hover:bg-[#9A1F18] disabled:opacity-50">
+              {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Ban className="h-4 w-4" />} Close for online booking
+            </button>
           </section>
         ) : (
-          <section className="rounded-2xl border border-dashed border-gold/40 bg-cream-light p-4 text-sm text-ink/75 sm:p-5">
-            <p className="font-semibold text-ink">Room full for some days?</p>
-            <p className="mt-1">Tap the dates on the calendar to stop online bookings for those nights. Tap a <span className="font-semibold text-red-600">red</span> date to open it again.</p>
+          <section className="rounded-2xl border border-ink/[0.08] bg-white p-4 sm:p-5">
+            <p className="text-[15px] font-semibold text-ink">{freeNext30} of the next 30 nights are free</p>
+            <ol className="mt-3 space-y-2 text-sm text-ink/70">
+              <li className="flex gap-2.5"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cream text-[11px] font-semibold text-ink">1</span>Tap the first night the room is full.</li>
+              <li className="flex gap-2.5"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cream text-[11px] font-semibold text-ink">2</span>Tap the last night.</li>
+              <li className="flex gap-2.5"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-cream text-[11px] font-semibold text-ink">3</span><span>Press <span className="font-semibold text-ink">Close for online booking</span>.</span></li>
+            </ol>
+            <p className="mt-3 border-t border-ink/[0.07] pt-3 text-xs text-ink/55">Tap a closed (red) date to open it again.</p>
           </section>
         )}
       </div>
+      {/* Room under the phone sheet so the last week stays tappable. */}
+      {sheetOpen ? <div className="h-48 lg:hidden" aria-hidden="true" /> : null}
     </div>
   );
 }

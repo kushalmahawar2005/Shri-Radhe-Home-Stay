@@ -15,6 +15,20 @@
       "when": 1793873868766,
       "tag": "0001_push_subscriptions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796505277886,
+      "tag": "0002_login_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796505680649,
+      "tag": "0003_analytics_leads",
+      "breakpoints": true
     }
   ]
 }

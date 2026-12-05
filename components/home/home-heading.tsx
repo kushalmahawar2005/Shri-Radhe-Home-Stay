@@ -44,7 +44,7 @@ export function HomeHeading({
     <Reveal variant="draw" delay={top ? 0 : 180} duration={1100}>
       <CreeperDivider
         className={cn(
-          top ? "mb-5 w-[18rem] sm:w-[26rem]" : "mt-4 w-[15rem] sm:w-[18rem]",
+          top ? "mb-3 w-[13rem] sm:mb-5 sm:w-[26rem]" : "mt-3 w-[12rem] sm:mt-4 sm:w-[18rem]",
           align === "center" ? "mx-auto" : "-ml-2",
           dark && "opacity-90"
         )}
@@ -67,7 +67,7 @@ export function HomeHeading({
             <span
               lang="hi"
               className={cn(
-                "mb-1.5 block font-sans text-lg font-medium tracking-normal sm:text-xl",
+                "mb-1 block font-sans text-base font-medium tracking-normal sm:mb-1.5 sm:text-xl",
                 dark ? "text-gold-light" : "text-[#9A6414]",
                 hindiClassName
               )}

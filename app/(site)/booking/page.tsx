@@ -14,9 +14,9 @@ import {
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Book Online — Room Booking in Nathdwara",
+  title: "Book a Room in Nathdwara",
   description:
-    "Book a room online at Shri Radha Villa Stay, Nathdwara. Pick your dates, room and guests, pay a small advance and get instant confirmation — or book over WhatsApp for the best direct price.",
+    "Book your room at Shri Radha Villa Stay, Nathdwara. Pick dates and guests, pay a small advance and get instant confirmation, or book on WhatsApp.",
   keywords: [
     "Nathdwara hotel booking online",
     "book room near Shrinathji Temple",
@@ -50,7 +50,9 @@ export default async function BookingPage() {
               Four quick steps. Pay at the villa, or pay ₹{siteConfig.advanceAmount} now to confirm instantly.
             </p>
           </header>
-          <Suspense fallback={<div className="h-40" />}>
+          {/* The form reads the URL, so it renders in the browser. Hold its space
+              meanwhile so the footer does not jump up and back down. */}
+          <Suspense fallback={<div className="min-h-[110svh] lg:min-h-[1150px]" />}>
             <BookingForm
               rooms={rooms}
               blockedRanges={blockedRanges}
