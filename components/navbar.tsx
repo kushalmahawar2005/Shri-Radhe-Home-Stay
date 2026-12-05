@@ -8,6 +8,7 @@ import { MessageCircle, CalendarCheck, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/logo";
+import { LogoIntro } from "@/components/logo-intro";
 import { cn } from "@/lib/utils";
 
 type NavBrand = { name: string; shortName: string; logo: string | null };
@@ -92,7 +93,7 @@ export function Navbar({
             className={cn(
               "group flex items-center justify-between rounded-xl px-4 py-3.5 font-serif text-xl font-semibold transition-[opacity,transform,background-color,color] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:bg-gold/10",
               open ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0",
-              isActive(item.href) ? "bg-gold/10 text-emerald" : "text-ink/85"
+              isActive(item.href) ? "bg-gold/10 text-ink" : "text-ink/85"
             )}
           >
             {item.label}
@@ -134,7 +135,7 @@ export function Navbar({
           : scrolled
             ? // Frosted glass, kept light: a mostly opaque cream bar with a small blur. A large
               // blur radius here is recomputed on every scroll frame and made the page stutter.
-              "border-white/40 bg-cream/90 shadow-[0_6px_24px_-10px_rgba(51,41,30,0.20),inset_0_1px_0_rgba(255,255,255,0.55)] backdrop-blur-sm supports-[backdrop-filter]:bg-cream/80"
+              "border-white/40 bg-cream/90 shadow-[0_6px_24px_-10px_rgba(43,26,22,0.20),inset_0_1px_0_rgba(255,255,255,0.55)] backdrop-blur-sm supports-[backdrop-filter]:bg-cream/80"
             : "border-transparent bg-cream/90"
       )}
     >
@@ -148,7 +149,10 @@ export function Navbar({
           aria-label={`${brand.name} — home`}
           className={cn("m-rise-in flex shrink-0 origin-left items-center transition-transform duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]", scrolled && !open ? "scale-[0.92]" : "scale-100")}
         >
-          <Logo name={brand.name} shortName={brand.shortName} logo={brand.logo} invert={overHero} animated size="lg" />
+          {/* Home page, first visit: the animated logo plays once over the hero. */}
+          <LogoIntro enabled={overHero}>
+            <Logo name={brand.name} shortName={brand.shortName} logo={brand.logo} invert={overHero} animated size="lg" />
+          </LogoIntro>
         </Link>
 
         {/* Desktop links */}
@@ -171,14 +175,15 @@ export function Navbar({
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
-                  "relative inline-block whitespace-nowrap py-1 text-[1.08rem] font-bold tracking-[0.01em] transition-[color,transform] duration-300 hover:-translate-y-0.5 xl:text-[1.25rem] 2xl:text-[1.32rem]",
+                  "relative inline-block whitespace-nowrap py-1 text-[0.95rem] font-medium tracking-[0.005em] transition-[color,transform] duration-300 hover:-translate-y-0.5 xl:text-[1.02rem] 2xl:text-[1.08rem]",
+                  isActive(item.href) && "font-semibold",
                   overHero
                     ? isActive(item.href)
                       ? "text-white"
                       : "text-cream-light/90 hover:text-white"
                     : isActive(item.href)
-                      ? "text-emerald"
-                      : "text-ink/75 hover:text-emerald"
+                      ? "text-ink"
+                      : "text-ink/75 hover:text-ink"
                 )}
               >
                 {item.label}
@@ -196,23 +201,18 @@ export function Navbar({
         </ul>
 
         <div className="ui-rise-in hidden items-center gap-3 [animation-delay:550ms] lg:flex">
-          <Button asChild variant={overHero ? "outlineLight" : "outline"} size="sm" className="group relative h-11 w-11 px-0 text-base font-bold transition-transform duration-300 hover:-translate-y-0.5 xl:w-auto xl:px-5 [&_svg]:size-[18px]">
+          <Button asChild variant={overHero ? "outlineLight" : "outline"} size="sm" className="relative h-11 w-11 px-0 text-[0.95rem] font-semibold normal-case tracking-normal transition-colors duration-200 xl:w-auto xl:px-5 [&_svg]:size-[18px]">
             {/* Between 1024 and 1280px the larger links leave no room for the label, so the
                 button shows only its icon there. */}
             <a href={whatsappPrimary} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-              {/* "We're online" dot. */}
-              <span className="absolute -top-0.5 right-0.5 flex h-2.5 w-2.5 xl:-top-1 xl:right-3" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366]/70" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#25D366] ring-2 ring-cream" />
-              </span>
-              <MessageCircle className="ui-wiggle h-4 w-4" />
+              <MessageCircle className="h-4 w-4" />
               <span className="hidden xl:inline">WhatsApp</span>
             </a>
           </Button>
-          <Button asChild variant="primary" size="sm" className="group relative h-11 overflow-hidden px-4 text-base xl:px-5 font-bold [&_svg]:size-[18px] transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-10px_rgba(30,74,60,0.7)]">
+          {/* Gold over the dark hero film so the main CTA stands out; emerald on the cream bar. */}
+          <Button asChild variant={overHero ? "gold" : "primary"} size="sm" className="relative h-11 px-4 text-[0.95rem] font-semibold normal-case tracking-normal shadow-none transition-colors duration-200 xl:px-5 [&_svg]:size-[18px]">
             <Link href="/booking">
-              <span className="ui-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent" aria-hidden="true" />
-              <CalendarCheck className="ui-wiggle relative h-4 w-4" />
+              <CalendarCheck className="relative h-4 w-4" />
               <span className="relative">Book Now</span>
             </Link>
           </Button>
@@ -223,7 +223,7 @@ export function Navbar({
           type="button"
           className={cn(
             "m-rise-in inline-flex items-center justify-center rounded-md p-2 transition-colors [animation-delay:120ms] lg:hidden",
-            overHero ? "text-cream-light" : "text-emerald"
+            overHero ? "text-cream-light" : "text-ink"
           )}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -240,7 +240,7 @@ export function Navbar({
 
       <motion.div
         className={cn(
-          "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-gold via-[#f1d58c] to-gold transition-opacity duration-300",
+          "pointer-events-none absolute inset-x-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-gold via-[#F6D592] to-gold transition-opacity duration-300",
           overHero || open ? "opacity-0" : "opacity-100"
         )}
         style={{ scaleX: progress }}
@@ -269,7 +269,7 @@ export function Navbar({
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="absolute inset-x-0 bottom-0 max-h-[88svh] touch-none overflow-y-auto rounded-t-[1.75rem] border-t border-gold/30 bg-cream-light px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-24px_60px_-20px_rgba(12,28,21,0.55)]"
+            className="absolute inset-x-0 bottom-0 max-h-[88svh] touch-none overflow-y-auto rounded-t-[1.75rem] border-t border-gold/30 bg-cream-light px-3 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-24px_60px_-20px_rgba(26,13,11,0.55)]"
             initial={false}
             animate={{ y: open ? 0 : "105%" }}
             transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 38, mass: 0.9 }}
@@ -287,7 +287,7 @@ export function Navbar({
         ) : (
           <div
             className={cn(
-              "absolute inset-x-3 top-[80px] max-h-[calc(100svh-96px)] overflow-y-auto rounded-[1.5rem] border border-gold/30 bg-cream-light p-3 shadow-[0_30px_60px_-20px_rgba(12,28,21,0.5)] transition-[opacity,transform] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] sm:inset-x-auto sm:right-5 sm:w-[22rem]",
+              "absolute inset-x-3 top-[80px] max-h-[calc(100svh-96px)] overflow-y-auto rounded-[1.5rem] border border-gold/30 bg-cream-light p-3 shadow-[0_30px_60px_-20px_rgba(26,13,11,0.5)] transition-[opacity,transform] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] sm:inset-x-auto sm:right-5 sm:w-[22rem]",
               open ? "translate-y-0 scale-100 opacity-100" : "-translate-y-3 scale-[0.97] opacity-0"
             )}
             style={{ transformOrigin: "top right" }}

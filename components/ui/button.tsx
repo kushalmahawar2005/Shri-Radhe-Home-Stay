@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold uppercase tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-cream disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-emerald text-cream-light shadow-soft hover:bg-emerald-dark hover:-translate-y-0.5",
-        gold: "bg-gold text-ink shadow-soft hover:bg-gold-light hover:-translate-y-0.5",
+          "bg-emerald text-cream-light shadow-soft hover:bg-emerald-dark",
+        gold: "bg-gold text-ink shadow-soft hover:bg-gold-light",
         outline:
-          "border-2 border-gold text-emerald bg-transparent hover:bg-gold/10 hover:-translate-y-0.5",
+          "border-2 border-gold text-ink bg-transparent hover:bg-gold/10",
         outlineLight:
           "border-2 border-cream-light/70 text-cream-light bg-transparent hover:bg-cream-light/10",
         white:
-          "bg-cream-light text-emerald shadow-soft hover:bg-white hover:-translate-y-0.5",
-        ghost: "text-emerald hover:bg-emerald/5",
+          "bg-cream-light text-ink shadow-soft hover:bg-white",
+        ghost: "text-ink hover:bg-emerald/5",
       },
       size: {
         default: "h-11 px-6 py-2",

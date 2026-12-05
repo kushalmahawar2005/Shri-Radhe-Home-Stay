@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import { getContact } from "@/lib/content-store";
 import { attractions } from "@/lib/site-config";
 import { breadcrumbSchema, SITE_URL } from "@/lib/seo";
@@ -65,44 +64,50 @@ export default async function AttractionsPage() {
         ])}
       />
 
-      <section className="bg-cream-gradient pb-3 pt-5 sm:pb-6 sm:pt-10 md:pt-12">
-        <div className="container text-center">
-          <h1 className="font-serif text-[2.5rem] font-bold leading-[1.05] tracking-[-0.01em] text-emerald sm:text-[3.25rem] lg:text-[3.75rem]">Places to Visit</h1>
-          <p className="mt-2 text-base leading-6 text-ink/75 sm:mt-3 sm:text-lg">Temples, heritage and day trips near Nathdwara.</p>
-        </div>
-      </section>
-
-      <section className="bg-cream pb-10 pt-1 sm:pb-14 sm:pt-4 md:pb-20">
+      <section className="bg-cream pb-16 pt-6 sm:pt-8 lg:pb-20">
         <div className="container">
-          <AttractionsList />
-          <p className="mt-5 text-xs leading-5 text-ink/75">
-            Photo credits: <a href="https://commons.wikimedia.org/wiki/File:Gateway_To_Temple,_Nathdwara.jpg" className="underline" target="_blank" rel="noopener noreferrer">Shrinathji entrance — Papertree, public domain</a>;{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Belief.jpg" className="underline" target="_blank" rel="noopener noreferrer">Statue of Belief — WikiAnchor10</a>,{' '}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Entry_to_Haldi_Ghati_(2).jpg" className="underline" target="_blank" rel="noopener noreferrer">Haldighati — Hemant Shesh</a>,{' '}
-            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>;{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:EklingJi_Temple.jpg" className="underline" target="_blank" rel="noopener noreferrer">Eklingji — Karora23</a>,{' '}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
-            <a href="https://commons.wikimedia.org/wiki/File:Lake_Pichola,_Udaipur.jpg" className="underline" target="_blank" rel="noopener noreferrer">Udaipur — Clément Bardot</a>,{' '}
-            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Images resized and cropped for display.
+          <AttractionsList
+            header={
+              <header className="max-w-2xl">
+                <h1 className="font-serif text-[2.2rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">
+                  Places to visit near Nathdwara
+                </h1>
+                <p className="mt-1.5 text-base text-ink/75">
+                  Temples, forts and day trips, nearest first. Distances are from the villa.
+                </p>
+              </header>
+            }
+          />
+          <p className="mt-8 text-xs leading-5 text-ink/55">
+            Photo credits: <a href="https://commons.wikimedia.org/wiki/File:Gateway_To_Temple,_Nathdwara.jpg" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">Shrinathji entrance — Papertree, public domain</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Belief.jpg" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">Statue of Belief — WikiAnchor10</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Entry_to_Haldi_Ghati_(2).jpg" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">Haldighati — Hemant Shesh</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:EklingJi_Temple.jpg" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">Eklingji — Karora23</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Lake_Pichola,_Udaipur.jpg" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">Udaipur — Clément Bardot</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline decoration-ink/25 underline-offset-2 hover:text-ink" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Images resized and cropped for display.
           </p>
         </div>
       </section>
 
-      {/* trip-planning CTA */}
+      {/* Taxis are the next question once a guest has picked a place. */}
       <section className="bg-cream-alt py-10 sm:py-14 md:py-16">
         <div className="container">
           <InvitationBand
-            title="Make your stay even more memorable"
-            text="We'll be happy to help you plan darshan, local taxis and nearby sightseeing."
+            title="Need a taxi for the day?"
+            text="We arrange taxis to Haldighati, Kumbhalgarh, Eklingji and Udaipur. Tell us your plan on WhatsApp."
             actions={
               <>
-                <Button asChild variant="white">
-                  <Link href="/booking">Plan Your Trip</Link>
-                </Button>
                 <Button asChild variant="gold">
                   <a href={contact.links.whatsappPrimary} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-4 w-4" /> WhatsApp
+                    <MessageCircle className="h-4 w-4" /> WhatsApp us
+                  </a>
+                </Button>
+                <Button asChild variant="white">
+                  <a href={contact.phones.telPrimary}>
+                    <Phone className="h-4 w-4" /> Call us
                   </a>
                 </Button>
               </>

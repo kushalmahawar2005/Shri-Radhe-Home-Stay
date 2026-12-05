@@ -18,7 +18,7 @@ export default async function UnderDevelopment() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-cream-gradient px-6 text-center">
       <Lotus className="h-12 w-20 text-gold" />
-      <h1 className="mt-4 font-serif text-4xl font-bold text-emerald sm:text-5xl">
+      <h1 className="mt-4 font-serif text-4xl font-bold text-ink sm:text-5xl">
         {brand.name}
       </h1>
       <p className="mt-3 font-serif text-2xl text-ink">
@@ -39,7 +39,7 @@ export default async function UnderDevelopment() {
           href={contact.links.whatsappPrimary}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-emerald px-6 py-3 font-medium text-emerald"
+          className="rounded-full border border-emerald px-6 py-3 font-medium text-ink"
         >
           WhatsApp
         </a>

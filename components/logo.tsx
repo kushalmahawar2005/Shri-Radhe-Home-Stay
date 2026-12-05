@@ -50,7 +50,7 @@ export function Logo({
           className={cn(
             "font-serif font-bold tracking-wide",
             size === "lg" ? "text-[1.85rem] md:text-[2.25rem] lg:text-[1.95rem] xl:text-[2.25rem]" : "text-[1.7rem] md:text-[2rem]",
-            invert ? "text-cream-light" : "text-emerald",
+            invert ? "text-cream-light" : "text-ink",
           )}
         >
           {_shortName}

@@ -40,7 +40,7 @@ export function MobileBookBar({ priceNight }: { priceNight: string }) {
       <div className="mx-auto max-w-xl">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <p>
-            <span className="font-serif text-2xl font-bold text-emerald">{priceNight}</span>{" "}
+            <span className="font-serif text-2xl font-bold text-ink">{priceNight}</span>{" "}
             <span className="text-base">night</span>
           </p>
           <p className="flex items-center gap-1.5 rounded-full bg-ui-soft px-3 py-1 text-[13px]">

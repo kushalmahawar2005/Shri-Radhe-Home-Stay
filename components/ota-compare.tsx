@@ -43,7 +43,7 @@ export function OtaCompare({
         {deal.percent}% less here
       </span>
       {compact ? null : (
-        <span className="w-full text-xs font-semibold text-emerald">
+        <span className="w-full text-xs font-semibold text-ink">
           You save {rupees(deal.save)} a night by booking direct
           <span className="font-normal text-ui-muted"> · {deal.site} price checked {deal.checked}</span>
         </span>

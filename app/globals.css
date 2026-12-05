@@ -65,7 +65,7 @@
   /* A quiet haveli-jali wash, drawn from the hand-painted room borders. */
   .heritage-wash {
     background-image: url("/images/heritage-jaali.svg"),
-      radial-gradient(ellipse at 50% 0%, rgba(199, 162, 74, 0.1), transparent 62%);
+      radial-gradient(ellipse at 50% 0%, rgba(217, 160, 67, 0.1), transparent 62%);
     background-position: center, center;
     background-size: 260px 260px, cover;
   }
@@ -108,7 +108,7 @@
 @keyframes ui-rise-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
 @keyframes ui-shine { 0%, 70% { transform: translateX(0) skewX(-12deg); } 100% { transform: translateX(450%) skewX(-12deg); } }
 @keyframes ui-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg) scale(1.12); } 50% { transform: rotate(10deg) scale(1.12); } 75% { transform: rotate(-6deg) scale(1.06); } }
-@keyframes ui-soft-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(199, 162, 74, 0); } 50% { box-shadow: 0 0 0 6px rgba(199, 162, 74, 0.18); } }
+@keyframes ui-soft-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(217, 160, 67, 0); } 50% { box-shadow: 0 0 0 6px rgba(217, 160, 67, 0.18); } }
 .ui-drop-in { animation: ui-drop-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @keyframes m-rise-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
 /* Phones and tablets: the header itself stays still and its logo and menu button rise up into place. */
@@ -126,7 +126,7 @@
 /* Header logo: a gold sheen that crosses the name now and then. */
 @keyframes ui-text-sheen { 0%, 62% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 .ui-text-sheen {
-  background-image: linear-gradient(110deg, currentColor 42%, #e0c77e 50%, currentColor 58%);
+  background-image: linear-gradient(110deg, currentColor 42%, #F0C978 50%, currentColor 58%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;

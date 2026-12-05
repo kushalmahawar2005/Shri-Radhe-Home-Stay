@@ -33,7 +33,7 @@ const CSS = `
 @keyframes home-petal-sway { 0%, 100% { transform: translateX(-16px) rotate(-25deg); } 50% { transform: translateX(16px) rotate(25deg); } }
 @keyframes home-jaali { from { background-position: 0 0, center; } to { background-position: 260px 260px, center; } }
 @keyframes home-sweep { 0%, 62% { transform: translateX(-150%) skewX(-18deg); } 100% { transform: translateX(520%) skewX(-18deg); } }
-@keyframes home-ping { 0% { box-shadow: 0 0 0 0 rgba(199, 162, 74, 0.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(199, 162, 74, 0); } }
+@keyframes home-ping { 0% { box-shadow: 0 0 0 0 rgba(217, 160, 67, 0.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(217, 160, 67, 0); } }
 @keyframes home-caption-in { from { opacity: 0; transform: translate3d(0, 14px, 0); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
 .home-petal { opacity: 0; animation: home-petal var(--d, 16s) linear var(--delay, 0s) infinite; }
@@ -49,7 +49,7 @@ const CSS = `
 .home-word { display: inline-block; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease; transition-delay: calc(var(--i, 0) * 70ms + 150ms); }
 [data-inview="false"] .home-word { transform: translate3d(0, 105%, 0) rotate(5deg); opacity: 0; transition: none; }
 .home-mark {
-  background-image: linear-gradient(90deg, rgba(224, 199, 126, 0.55), rgba(241, 213, 140, 0.8));
+  background-image: linear-gradient(90deg, rgba(240, 201, 120, 0.55), rgba(246, 213, 146, 0.8));
   background-repeat: no-repeat;
   background-position: 0 90%;
   background-size: 100% 0.36em;

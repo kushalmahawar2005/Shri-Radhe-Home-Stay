@@ -5,7 +5,7 @@ import { priceNumber } from "@/lib/seo";
 import { HomeHeading } from "@/components/home/home-heading";
 import { Reveal } from "@/components/reveal";
 
-const LINK = "font-semibold text-emerald underline decoration-gold/60 decoration-2 underline-offset-4 hover:decoration-emerald";
+const LINK = "font-semibold text-ink underline decoration-gold/60 decoration-2 underline-offset-4 hover:decoration-emerald";
 
 const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
 const inWords = (n: number) => NUMBER_WORDS[n] ?? String(n);

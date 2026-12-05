@@ -42,7 +42,7 @@ export function SectionHeading({
         <Heading
           className={cn(
             "max-w-3xl text-balance font-serif text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[2.5rem] lg:text-[2.75rem]",
-            invert ? "text-cream-light" : "text-emerald"
+            invert ? "text-cream-light" : "text-ink"
           )}
         >
           {title}

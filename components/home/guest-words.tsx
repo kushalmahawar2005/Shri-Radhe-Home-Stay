@@ -29,7 +29,7 @@ export function GuestWords({ items }: { items: Testimonial[] }) {
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-5 border-t border-dashed border-gold/35 pt-4">
-                  <span className="block font-semibold text-emerald">{t.author}</span>
+                  <span className="block font-semibold text-ink">{t.author}</span>
                   <span className="text-sm font-medium text-ink/80">{t.location}</span>
                 </figcaption>
               </figure>

@@ -177,7 +177,7 @@ export const siteConfig = {
     { label: "Home", href: "/" },
     { label: "Rooms", href: "/rooms" },
     { label: "Gallery", href: "/gallery" },
-    { label: "Nearby Attractions", href: "/attractions" },
+    { label: "Nearby", href: "/attractions" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
@@ -511,7 +511,7 @@ export const attractions: Attraction[] = [
     name: "Statue of Belief",
     category: "Spiritual",
     blurb:
-      "The world's tallest Shiva statue, 351 ft high.",
+      "The world's tallest Shiva statue, 369 ft high.",
     image: "/images/statue-of-belief-photo.webp",
     alt: "The Statue of Belief in Nathdwara: Lord Shiva seated, with his trishul",
     byCar: "4.5 km",

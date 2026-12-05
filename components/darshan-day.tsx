@@ -28,7 +28,7 @@ export function DarshanDay({ darshans }: { darshans: Darshan[] }) {
       <div className="relative h-7 text-gold-dark" aria-hidden="true">
         <Sunrise className="absolute top-0 h-5 w-5 -translate-x-1/2" style={{ left: pos(6) }} strokeWidth={1.6} />
         <Sun className="absolute top-0 h-5 w-5 -translate-x-1/2" style={{ left: pos(12) }} strokeWidth={1.6} />
-        <Moon className="absolute top-0.5 h-4 w-4 -translate-x-1/2 text-emerald" style={{ left: pos(19.5) }} strokeWidth={1.6} />
+        <Moon className="absolute top-0.5 h-4 w-4 -translate-x-1/2 text-ink" style={{ left: pos(19.5) }} strokeWidth={1.6} />
       </div>
 
       {/* the track */}
@@ -44,7 +44,7 @@ export function DarshanDay({ darshans }: { darshans: Darshan[] }) {
           <span
             key={d.name}
             title={`${d.name}: ${d.time}`}
-            className="absolute inset-y-1.5 min-w-[5px] rounded-[5px] bg-emerald shadow-[inset_0_2px_0_rgba(224,199,126,0.7)]"
+            className="absolute inset-y-1.5 min-w-[5px] rounded-[5px] bg-emerald shadow-[inset_0_2px_0_rgba(240,201,120,0.7)]"
             style={{ left: pos(d.from), width: `calc(${pos(d.to)} - ${pos(d.from)})` }}
           />
         ))}
@@ -73,7 +73,7 @@ export function DarshanDay({ darshans }: { darshans: Darshan[] }) {
       <ol className="mt-7 grid grid-cols-2 gap-x-5 border-t border-gold/30 pt-2 sm:gap-x-8 lg:grid-cols-4">
         {darshans.map((d) => (
           <li key={d.name} className="border-b border-ui-hair py-4">
-            <p className="font-serif text-[1.2rem] font-bold leading-tight text-emerald sm:text-[1.35rem]">{d.name}</p>
+            <p className="font-serif text-[1.2rem] font-bold leading-tight text-ink sm:text-[1.35rem]">{d.name}</p>
             <p className="mt-1 text-[13px] font-semibold leading-5 tabular-nums text-ink sm:text-sm">{d.time}</p>
             <p className="mt-0.5 text-[13px] leading-5 text-ui-muted sm:text-sm">{d.note}</p>
           </li>

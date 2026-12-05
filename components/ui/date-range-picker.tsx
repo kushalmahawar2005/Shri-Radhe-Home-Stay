@@ -70,13 +70,15 @@ export function DateRangePicker({
   onChange: (checkIn: string, checkOut: string) => void;
   blocked?: BlockedRange[];
   className?: string;
-  /** "clean": neutral, booking-site styling with a squared bottom edge, for stacking a field below. */
-  appearance?: "default" | "clean";
+  /** "clean": neutral, booking-site styling with a squared bottom edge, for stacking a field below.
+   *  "bar": borderless segments for the home page search pill. */
+  appearance?: "default" | "clean" | "bar";
   /** "lg": larger labels and dates, for the home page booking card. */
   size?: "default" | "lg";
 }) {
   const clean = appearance === "clean";
-  const lg = size === "lg" && !clean;
+  const bar = appearance === "bar";
+  const lg = size === "lg" && !clean && !bar;
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState("");
   const [view, setView] = useState(() =>
@@ -155,27 +157,41 @@ export function DateRangePicker({
         aria-controls={popId}
         className={cn(
           "grid w-full grid-cols-2 overflow-hidden border text-left transition-colors",
-          clean
-            ? cn("rounded-t-[10px] bg-cream-light", open ? "border-emerald ring-1 ring-emerald" : "border-gold/50")
-            : cn("rounded-lg bg-cream-light", open ? "border-gold ring-2 ring-gold/40" : "border-gold/40 hover:border-gold")
+          bar
+            ? cn(
+                "rounded-2xl border-transparent duration-300 md:rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                open
+                  ? "bg-cream-alt"
+                  : "bg-cream-light/70 hover:bg-cream-light md:bg-transparent md:hover:bg-cream-light"
+              )
+            : clean
+              ? cn("rounded-t-[10px] bg-cream-light", open ? "border-emerald ring-1 ring-emerald" : "border-gold/50")
+              : cn("rounded-lg bg-cream-light", open ? "border-gold ring-2 ring-gold/40" : "border-gold/40 hover:border-gold")
         )}
       >
         {[
-          { label: clean ? "Check-in" : "Check In", value: checkIn },
-          { label: clean ? "Checkout" : "Check Out", value: checkOut },
+          { label: clean || bar ? "Check-in" : "Check In", value: checkIn },
+          { label: clean || bar ? "Checkout" : "Check Out", value: checkOut },
         ].map((f, i) => (
           <span
             key={f.label}
             className={cn(
               "flex flex-col gap-0.5",
-              clean ? "px-3 py-2.5" : lg ? "px-4 py-2" : "px-4 py-2.5",
-              i === 0 && (clean ? "border-r border-gold/50" : "border-r border-gold/30")
+              bar ? "relative px-5 py-3 md:px-7 md:py-2.5" : clean ? "px-3 py-2.5" : lg ? "px-4 py-2" : "px-4 py-2.5",
+              i === 0 &&
+                (bar
+                  ? "after:absolute after:right-0 after:top-1/2 after:h-9 after:w-px after:-translate-y-1/2 after:bg-ink/10"
+                  : clean
+                    ? "border-r border-gold/50"
+                    : "border-r border-gold/30")
             )}
           >
             <span
               className={
-                clean
-                  ? "text-[10px] font-extrabold uppercase tracking-[0.04em] text-ui"
+                bar
+                  ? "text-[0.8rem] font-semibold leading-5 text-ui-muted"
+                  : clean
+                  ? "text-xs font-semibold text-ui"
                   : lg
                     ? "text-sm font-semibold leading-5 text-ink/80"
                     : "text-xs font-medium text-ink/75"
@@ -186,11 +202,11 @@ export function DateRangePicker({
             <span
               className={cn(
                 "flex items-center gap-2",
-                lg ? "text-[1.05rem] leading-6" : "text-sm",
-                clean ? (f.value ? "text-ui" : "text-ui-muted") : f.value ? "font-medium text-ink" : "text-ink/75"
+                bar ? "text-[0.98rem] leading-6" : lg ? "text-[1.05rem] leading-6" : "text-sm",
+                clean ? (f.value ? "text-ui" : "text-ui-muted") : f.value ? "font-medium text-ink" : bar ? "text-ink/55" : "text-ink/75"
               )}
             >
-              {clean ? null : <CalendarDays className={cn("shrink-0 text-gold-dark", lg ? "h-[18px] w-[18px]" : "h-4 w-4")} />}
+              {clean || bar ? null : <CalendarDays className={cn("shrink-0 text-gold-dark", lg ? "h-[18px] w-[18px]" : "h-4 w-4")} />}
               {fmtPretty(f.value) || "Add date"}
             </span>
           </span>
@@ -204,10 +220,14 @@ export function DateRangePicker({
           role="dialog"
           aria-label="Choose check-in and check-out dates"
           className={cn(
-            "absolute left-0 top-full z-30 mt-2 w-[19rem] max-w-[calc(100vw-3rem)] p-4",
-            clean
-              ? "rounded-[16px] border border-ui-line bg-cream-light shadow-float"
-              : "rounded-2xl border border-gold/30 bg-cream-light shadow-card"
+            "absolute left-0 top-full z-30 w-[19rem]",
+            bar ? "mt-3" : "mt-2",
+            " max-w-[calc(100vw-3rem)] p-4",
+            bar
+              ? "rounded-[18px] border border-ui-line bg-white shadow-[0_24px_48px_-20px_rgba(110,31,34,0.35)]"
+              : clean
+                ? "rounded-[16px] border border-ui-line bg-cream-light shadow-float"
+                : "rounded-2xl border border-gold/30 bg-cream-light shadow-card"
           )}
         >
           {/* month nav */}
@@ -226,7 +246,7 @@ export function DateRangePicker({
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <p className={clean ? "font-serif text-lg font-bold text-emerald" : "font-serif text-sm font-semibold text-emerald"}>
+            <p className={clean ? "font-serif text-lg font-bold text-ink" : "font-serif text-sm font-semibold text-ink"}>
               {MONTHS[view.getMonth()]} {view.getFullYear()}
             </p>
             <button
@@ -292,7 +312,7 @@ export function DateRangePicker({
                       isStart || isEnd
                         ? "bg-emerald font-semibold text-cream-light"
                         : inRange
-                          ? "text-emerald"
+                          ? "text-ink"
                           : disabled
                             ? cn(
                                 "cursor-not-allowed text-ink/30",

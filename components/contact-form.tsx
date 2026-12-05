@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 /** Opens the guest's enquiry directly in WhatsApp for review and sending. */
 export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
   const inputCls =
-    "w-full min-w-0 rounded-[0.75rem] border border-gold/40 bg-[#fffdf7] px-3 py-2.5 text-base text-ink placeholder:text-ink/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
+    "w-full min-w-0 rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink/45 transition-colors focus-visible:border-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/15";
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,14 +29,14 @@ export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[1rem] border border-gold/30 bg-cream-light p-4 shadow-card sm:rounded-2xl sm:p-6"
+      className="mt-5"
     >
       <div className="grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4">
-        <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink/80 sm:text-sm">
+        <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-ink">
           Name
           <input name="name" autoComplete="name" required className={inputCls} placeholder="Your name" />
         </label>
-        <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-ink/80 sm:text-sm">
+        <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-ink">
           Phone
           <input name="phone" type="tel" autoComplete="tel" className={inputCls} placeholder="Mobile number" />
         </label>
@@ -50,17 +50,14 @@ export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
         <textarea
           name="message"
           required
-          rows={3}
+          rows={4}
           className={`${inputCls} resize-y`}
           placeholder="Travel dates, number of guests or any questions…"
         />
       </label>
-      <Button type="submit" variant="primary" className="mt-4 w-full gap-1.5 px-3 text-xs sm:mt-5 sm:text-sm">
-        <MessageCircle className="h-4 w-4" /> Send Enquiry on WhatsApp
+      <Button type="submit" variant="primary" className="mt-5 w-full gap-1.5 px-3">
+        <MessageCircle className="h-4 w-4" /> Send on WhatsApp
       </Button>
-      <p className="mt-2 text-center text-xs leading-4 text-ink/75">
-        WhatsApp opens with your enquiry ready to send.
-      </p>
     </form>
   );
 }

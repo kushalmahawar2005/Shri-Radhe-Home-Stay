@@ -26,7 +26,7 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
   return (
     <motion.article
       variants={fadeUpVariants}
-      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[1rem] border border-[#e7dcc1] bg-[#fffdf7] shadow-[0_16px_42px_-30px_rgba(47,42,31,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_54px_-30px_rgba(47,42,31,0.48)] sm:rounded-[1.6rem]"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-[1rem] border border-[#EBDCC8] bg-[#FFFFFF] shadow-[0_16px_42px_-30px_rgba(43,26,22,0.4)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_24px_54px_-30px_rgba(43,26,22,0.48)] sm:rounded-[1.6rem]"
     >
       <div className="relative aspect-[1.32/1] overflow-hidden bg-[#ece3d2]">
         <Image
@@ -39,8 +39,8 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
           blurDataURL={BLUR_DATA_URL}
           className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#12251c]/55 via-transparent to-[#12251c]/10" aria-hidden="true" />
-        <span className="absolute left-2 top-2 rounded-full border border-white/60 bg-[#fffdf2]/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-emerald shadow-sm backdrop-blur-md sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-[0.12em]">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#2E1210]/55 via-transparent to-[#2E1210]/10" aria-hidden="true" />
+        <span className="absolute left-2 top-2 rounded-full border border-white/60 bg-[#FFFCF7]/90 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.08em] text-ink shadow-sm backdrop-blur-md sm:left-4 sm:top-4 sm:px-3 sm:py-1.5 sm:text-[11px] sm:tracking-[0.12em]">
           Room {String(index + 1).padStart(2, "0")}
         </span>
         <div className="absolute bottom-4 left-4 right-4 hidden items-end justify-between gap-3 text-white sm:flex">
@@ -55,14 +55,14 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
 
       <div className="flex flex-1 flex-col p-3 sm:p-6">
         <div>
-          <h3 className="font-serif text-[20px] font-semibold leading-5 text-[#33291e] sm:text-[1.7rem] sm:leading-tight">
+          <h3 className="font-serif text-[20px] font-semibold leading-5 text-[#2B1A16] sm:text-[1.7rem] sm:leading-tight">
             {room.name}
           </h3>
           <p className="mt-1 line-clamp-2 text-xs font-medium leading-4 text-gold-dark sm:text-sm sm:leading-5">{room.tagline}</p>
           <p className="mt-3 hidden text-sm leading-6 text-ink/80 sm:line-clamp-2">{room.blurb}</p>
         </div>
 
-        <p className="mt-2 text-xs leading-4 text-[#526257] sm:hidden">
+        <p className="mt-2 text-xs leading-4 text-[#6B5A50] sm:hidden">
           <span className="font-semibold">{room.features[0]}</span>
           <span className="mx-1" aria-hidden="true">·</span>
           {room.guests}
@@ -72,15 +72,15 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
           {room.features.slice(0, 4).map((feature) => (
             <li
               key={feature}
-              className="inline-flex items-center gap-1 rounded-full border border-[#e5ddc9] bg-[#f7f2e6] px-2 py-1 text-[9px] font-medium leading-4 text-[#526257] sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs"
+              className="inline-flex items-center gap-1 rounded-full border border-[#e5ddc9] bg-[#FBF6EE] px-2 py-1 text-[9px] font-medium leading-4 text-[#6B5A50] sm:gap-1.5 sm:px-2.5 sm:py-1.5 sm:text-xs"
             >
-              <Check className="h-2.5 w-2.5 shrink-0 text-emerald sm:h-3 sm:w-3" aria-hidden="true" />
+              <Check className="h-2.5 w-2.5 shrink-0 text-ink sm:h-3 sm:w-3" aria-hidden="true" />
               {feature}
             </li>
           ))}
         </ul>
 
-        <div className="mb-2 mt-2 flex flex-wrap items-baseline gap-x-1 text-emerald sm:hidden">
+        <div className="mb-2 mt-2 flex flex-wrap items-baseline gap-x-1 text-ink sm:hidden">
           <strong className="font-serif text-xl font-semibold leading-6">{room.priceNight}</strong>
           <span className="text-[11px] text-ink/75">/ night</span>
         </div>
@@ -108,8 +108,8 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
 
 export function Rooms({ rooms = siteConfig.rooms }: { rooms?: Room[] }) {
   return (
-    <section id="rooms" className="heritage-wash relative overflow-hidden bg-[#f1ead8] py-5 sm:py-16 md:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-[#f1ead8]/65" aria-hidden="true" />
+    <section id="rooms" className="heritage-wash relative overflow-hidden bg-[#F7EFE4] py-5 sm:py-16 md:py-20">
+      <div className="pointer-events-none absolute inset-0 bg-[#F7EFE4]/65" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c6a450]/45 to-transparent" aria-hidden="true" />
       <div className="container relative z-10">
         <SectionHeading
@@ -126,7 +126,7 @@ export function Rooms({ rooms = siteConfig.rooms }: { rooms?: Room[] }) {
         </RevealGroup>
 
         <Reveal className="mt-9 flex justify-center">
-          <Button asChild variant="outline" className="bg-[#fffdf7]/75">
+          <Button asChild variant="outline" className="bg-[#FFFFFF]/75">
             <Link href="/rooms">
               Compare all room details <ArrowRight className="h-4 w-4" />
             </Link>

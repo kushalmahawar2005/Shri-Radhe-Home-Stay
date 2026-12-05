@@ -69,11 +69,11 @@ export function TempleWalk({ walkTime, checkIn, checkOut }: { walkTime: string; 
       </div>
 
         <p className="px-6 pt-5 text-center sm:absolute sm:inset-x-0 sm:top-[20%] sm:pt-0">
-          <span className="block font-serif text-[2.2rem] font-bold leading-none tracking-[-0.01em] text-gold-light [text-shadow:0_2px_16px_rgba(8,20,15,0.8)] first-letter:uppercase sm:text-[2.8rem]">
+          <span className="block font-serif text-[2.2rem] font-bold leading-none tracking-[-0.01em] text-gold-light [text-shadow:0_2px_16px_rgba(20,10,8,0.8)] first-letter:uppercase sm:text-[2.8rem]">
             {walkTime}
           </span>
           {temple ? (
-            <span className="mt-2 block text-[14px] font-semibold text-cream/90 [text-shadow:0_1px_8px_rgba(8,20,15,0.9)] sm:text-[15px]">
+            <span className="mt-2 block text-[14px] font-semibold text-cream/90 [text-shadow:0_1px_8px_rgba(20,10,8,0.9)] sm:text-[15px]">
               {temple.byCar} through the old town lanes, easy for Mangla darshan
             </span>
           ) : null}
@@ -171,7 +171,7 @@ export function SleepFrames({
                 // No photo yet: an emerald jaali panel with the line icon, never an empty box.
                 <div className="absolute inset-0 isolate grid place-items-center bg-emerald">
                   <div className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/heritage-jaali.svg')] bg-[length:160px_160px] opacity-90" aria-hidden="true" />
-                  <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,rgba(224,199,126,0.2),transparent_65%)]" aria-hidden="true" />
+                  <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,rgba(240,201,120,0.2),transparent_65%)]" aria-hidden="true" />
                   <AmenityIcon label={f.kind === "bath" ? "Attached bath with geyser" : "Bed"} size="lg" tone="dark" className="h-16 w-16 sm:h-20 sm:w-20 [&>svg]:h-7 [&>svg]:w-7 sm:[&>svg]:h-9 sm:[&>svg]:w-9" />
                 </div>
               )}
@@ -211,7 +211,7 @@ export function DistanceLadder({ villaName, walkTime }: { villaName: string; wal
       <span className="absolute bottom-3 left-[15px] top-3 w-0 border-l-2 border-dotted border-gold/60" aria-hidden="true" />
 
       <li className="relative flex items-center gap-4 pb-6">
-        <span className="relative grid h-8 w-8 shrink-0 place-items-center bg-cream text-emerald">
+        <span className="relative grid h-8 w-8 shrink-0 place-items-center bg-cream text-ink">
           <VillaGlyph className="h-7 w-7" />
         </span>
         <span>
@@ -226,7 +226,7 @@ export function DistanceLadder({ villaName, walkTime }: { villaName: string; wal
           <li key={a.name} className={cn("relative flex items-center gap-4", i < stops.length - 1 && "pb-5")}>
             <span className="grid w-8 shrink-0 place-items-center">
               {temple ? (
-                <span className="grid h-8 w-8 place-items-center bg-cream text-emerald">
+                <span className="grid h-8 w-8 place-items-center bg-cream text-ink">
                   <TempleGlyph className="h-7 w-7" />
                 </span>
               ) : (
@@ -237,7 +237,7 @@ export function DistanceLadder({ villaName, walkTime }: { villaName: string; wal
               <span className={cn("leading-tight", temple ? "font-serif text-lg font-bold" : "text-[15px]")}>{a.name}</span>
               <span className="shrink-0 text-right text-sm tabular-nums text-ui-muted">
                 {temple ? (
-                  <span className="font-semibold text-emerald first-letter:uppercase">{walkTime}</span>
+                  <span className="font-semibold text-ink first-letter:uppercase">{walkTime}</span>
                 ) : (
                   <>
                     {a.byCar}
@@ -302,7 +302,7 @@ export function ThingsToKnow({
         <div className="relative px-2 pt-1">
           <div className="-mx-2 flex items-center justify-between text-gold-dark">
             <Sun className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-            <Moon className="h-4 w-4 text-emerald" strokeWidth={1.6} aria-hidden="true" />
+            <Moon className="h-4 w-4 text-ink" strokeWidth={1.6} aria-hidden="true" />
             <Sun className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
           </div>
           <div className="relative mt-2 h-2.5 rounded-full bg-gradient-to-r from-gold-light via-emerald to-gold-light">
@@ -356,7 +356,7 @@ export function ThingsToKnow({
       <KnowRow title="Payment">
         <ol className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-stretch">
           <li className="rounded-[14px] border border-gold/45 bg-cream-light p-4">
-            <span className="text-[1.6rem] font-bold leading-none text-emerald">₹{advance}</span>
+            <span className="text-[1.6rem] font-bold leading-none text-ink">₹{advance}</span>
             <p className="mt-1.5 text-sm leading-5">Pay online to confirm instantly</p>
           </li>
           <li className="hidden items-center text-gold sm:flex" aria-hidden="true">
@@ -397,7 +397,7 @@ export function MoreRoomCard({ room, rating }: { room: Room; rating: string | nu
           />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#0f2219]/70 to-transparent" aria-hidden="true" />
           <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5 text-[12.5px] font-semibold">
-            <span className="rounded-full bg-cream-light/95 px-2.5 py-1 text-emerald">{nonAc ? "Non-AC" : "AC"}</span>
+            <span className="rounded-full bg-cream-light/95 px-2.5 py-1 text-ink">{nonAc ? "Non-AC" : "AC"}</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-cream-light/95 px-2.5 py-1 text-ui">
               <Users className="h-3.5 w-3.5 text-gold-dark" strokeWidth={1.8} aria-hidden="true" />
               {room.guests}
@@ -407,7 +407,7 @@ export function MoreRoomCard({ room, rating }: { room: Room; rating: string | nu
       </ArchFrame>
       <div className="mt-4 px-1">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="font-serif text-[1.55rem] font-bold leading-tight text-emerald">{room.name}</h3>
+          <h3 className="font-serif text-[1.55rem] font-bold leading-tight text-ink">{room.name}</h3>
           {rating ? (
             <span className="flex shrink-0 items-center gap-1 text-sm">
               <Star className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
@@ -421,7 +421,7 @@ export function MoreRoomCard({ room, rating }: { room: Room; rating: string | nu
             <span className="font-serif text-[1.35rem] font-bold text-ui">{room.priceNight}</span>
             <span className="text-ui-muted"> / night</span>
           </p>
-          <span className="ml-auto text-sm font-semibold text-emerald underline decoration-gold/60 decoration-1 underline-offset-4 transition-colors group-hover:decoration-emerald">
+          <span className="ml-auto text-sm font-semibold text-ink underline decoration-gold/60 decoration-1 underline-offset-4 transition-colors group-hover:decoration-emerald">
             View room
           </span>
         </div>

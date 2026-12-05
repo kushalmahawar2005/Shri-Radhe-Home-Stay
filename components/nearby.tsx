@@ -27,7 +27,7 @@ export function Nearby({ compact = false }: { compact?: boolean }) {
           <motion.article
             key={place.name}
             variants={fadeUpVariants}
-            className="group relative overflow-hidden rounded-[1.25rem] border border-white/70 bg-[#e9dfc9] shadow-[0_12px_28px_-18px_rgba(31,45,35,0.6)] ring-1 ring-[#caa856]/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_38px_-20px_rgba(31,45,35,0.6)]"
+            className="group relative overflow-hidden rounded-[1.25rem] border border-white/70 bg-[#e9dfc9] shadow-[0_12px_28px_-18px_rgba(110,31,34,0.6)] ring-1 ring-[#D9A043]/20 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_38px_-20px_rgba(110,31,34,0.6)]"
           >
             <div className="relative aspect-square">
               <Image
@@ -40,7 +40,7 @@ export function Nearby({ compact = false }: { compact?: boolean }) {
                 blurDataURL={BLUR_DATA_URL}
                 className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#12251c]/90 via-[#12251c]/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2E1210]/90 via-[#2E1210]/10 to-transparent" />
             </div>
             <div className="absolute inset-x-0 bottom-0 p-3.5 text-cream-light sm:p-4">
               <h3 className="font-serif text-base font-semibold leading-tight sm:text-lg">

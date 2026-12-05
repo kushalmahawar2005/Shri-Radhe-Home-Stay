@@ -135,9 +135,9 @@ export function AvailabilityManager({
       {/* Calendar */}
       <div>
         <ol className="mb-3 grid gap-2 text-sm text-ink/80 sm:grid-cols-3">
-          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-emerald">1.</strong> Tap the first night</li>
-          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-emerald">2.</strong> Tap the last night</li>
-          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-emerald">3.</strong> Press <em>Not available</em></li>
+          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-ink">1.</strong> Tap the first night</li>
+          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-ink">2.</strong> Tap the last night</li>
+          <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-ink">3.</strong> Press <em>Not available</em></li>
         </ol>
 
         <div className="mb-3 flex items-center justify-between gap-2">
@@ -148,8 +148,8 @@ export function AvailabilityManager({
             <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-emerald" />Your selection</span>
           </div>
           <div className="flex gap-1">
-            <button type="button" onClick={() => setOffset((o) => Math.max(0, o - 1))} disabled={offset === 0} aria-label="Previous month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-cream-light text-emerald hover:bg-emerald/10 disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
-            <button type="button" onClick={() => setOffset((o) => o + 1)} aria-label="Next month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-cream-light text-emerald hover:bg-emerald/10"><ChevronRight className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setOffset((o) => Math.max(0, o - 1))} disabled={offset === 0} aria-label="Previous month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-cream-light text-ink hover:bg-emerald/10 disabled:opacity-40"><ChevronLeft className="h-5 w-5" /></button>
+            <button type="button" onClick={() => setOffset((o) => o + 1)} aria-label="Next month" className="flex h-11 w-11 items-center justify-center rounded-xl border border-gold/30 bg-cream-light text-ink hover:bg-emerald/10"><ChevronRight className="h-5 w-5" /></button>
           </div>
         </div>
 
@@ -161,7 +161,7 @@ export function AvailabilityManager({
             const lead = first.getDay();
             return (
               <div key={`${year}-${month}`} className={cn("rounded-2xl border border-gold/25 bg-cream-light p-3", i === 1 && "hidden sm:block")}>
-                <p className="mb-2 text-center font-serif text-lg font-semibold text-emerald">{MONTHS[month]} {year}</p>
+                <p className="mb-2 text-center font-serif text-lg font-semibold text-ink">{MONTHS[month]} {year}</p>
                 <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink/75">
                   {WEEKDAYS.map((d) => <span key={d}>{d.slice(0, 2)}</span>)}
                 </div>
@@ -198,7 +198,7 @@ export function AvailabilityManager({
       {/* Action panel */}
       <div className="flex flex-col gap-3 lg:sticky lg:top-4">
         {notice ? (
-          <p role="status" className={cn("flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium", notice.type === "ok" ? "bg-emerald/10 text-emerald" : "bg-red-50 text-red-700")}>
+          <p role="status" className={cn("flex items-start gap-2 rounded-xl px-4 py-3 text-sm font-medium", notice.type === "ok" ? "bg-emerald/10 text-ink" : "bg-red-50 text-red-700")}>
             {notice.type === "ok" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <X className="mt-0.5 h-4 w-4 shrink-0" />}
             {notice.text}
           </p>
@@ -229,7 +229,7 @@ export function AvailabilityManager({
           </section>
         ) : start ? (
           <section className="rounded-2xl border border-emerald/30 bg-cream-light p-4 sm:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald">Selected for {roomName}</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-ink">Selected for {roomName}</p>
             <p className="mt-1 font-serif text-xl font-semibold text-ink">
               {nice(start)}{lastNight && lastNight !== start ? ` – ${nice(lastNight)}` : ""}
               <span className="ml-2 text-sm font-normal text-ink/75">({nights} night{nights === 1 ? "" : "s"})</span>
@@ -240,7 +240,7 @@ export function AvailabilityManager({
             <p className="mt-4 text-sm font-medium text-ink/75">Why? <span className="font-normal text-ink/75">(optional)</span></p>
             <div className="mt-1.5 flex flex-wrap gap-2">
               {REASONS.map((r) => (
-                <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("min-h-10 rounded-full border px-3 text-sm transition", reason === r ? "border-emerald bg-emerald/10 font-semibold text-emerald" : "border-gold/35 text-ink/75 hover:border-emerald/40")}>{r}</button>
+                <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("min-h-10 rounded-full border px-3 text-sm transition", reason === r ? "border-emerald bg-emerald/10 font-semibold text-ink" : "border-gold/35 text-ink/75 hover:border-emerald/40")}>{r}</button>
               ))}
             </div>
 

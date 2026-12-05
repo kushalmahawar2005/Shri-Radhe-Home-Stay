@@ -1,23 +1,49 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { galleryImages as defaultGalleryImages, type GalleryImage } from "@/lib/site-config";
-import { CreeperDivider } from "@/components/home/ornaments";
-import { BLUR_DATA_URL } from "@/lib/utils";
+import { BLUR_DATA_URL, cn } from "@/lib/utils";
 
 /** "Radhika Rajkunj" → "radhika-rajkunj", for section anchors. */
 const anchor = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/** What the gallery shows beside a room's name, so a photo leads straight to booking. */
+export type GalleryRoomInfo = {
+  name: string;
+  slug: string;
+  priceNight: string;
+  guests: string;
+  ac: boolean;
+};
+
+/** Photos shown per room before the "+N" tile; the rest open in the viewer. */
+const VISIBLE = 5;
+
+/**
+ * Tile spans for a room's visible photos. The first photo is large; the rest
+ * fill the remaining slots so every room closes as a clean rectangle on wide
+ * screens, whether it has two photos or twenty.
+ */
+function spans(count: number): string[] {
+  const big = "col-span-2 row-span-2";
+  if (count <= 1) return [big];
+  if (count === 2) return [big, "col-span-2 row-span-2"];
+  if (count === 3) return [big, "col-span-2", "col-span-2"];
+  if (count === 4) return [big, "", "", "col-span-2"];
+  return [big, "", "", "", ""];
+}
+
 export function GalleryGrid({
   images: allImages = defaultGalleryImages,
+  rooms = [],
 }: {
   images?: GalleryImage[];
+  rooms?: GalleryRoomInfo[];
 }) {
-  const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
-
   // One section per group, in the order the photos arrive: the server sends
   // rooms in room order (with their current names), then any other group.
   const groups: { name: string; images: GalleryImage[] }[] = [];
@@ -27,107 +53,246 @@ export function GalleryGrid({
     else groups.push({ name: img.category, images: [img] });
   }
 
-  // The first row on the page loads eagerly; everything below waits for scroll.
+  // The open photo: which room, and which of its photos.
+  const [open, setOpen] = useState<{ g: number; i: number } | null>(null);
+  const close = useCallback(() => setOpen(null), []);
+  const step = useCallback(
+    (d: number) =>
+      setOpen((o) => {
+        if (!o) return o;
+        const n = groups[o.g].images.length;
+        return { g: o.g, i: (o.i + d + n) % n };
+      }),
+    // groups is rebuilt from the same props each render
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [allImages]
+  );
+
+  // Keyboard: arrows move, Escape closes. The page underneath stays still.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open, close, step]);
+
+  // Which room is on screen, so its button in the bar is marked.
+  const [onScreen, setOnScreen] = useState<string | null>(null);
+  const names = groups.map((g) => g.name).join("|");
+  useEffect(() => {
+    const sections = names.split("|").map((n) => document.getElementById(anchor(n))).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setOnScreen(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [names]);
+
+  const current = open ? groups[open.g]?.images[open.i] : null;
   let shown = 0;
 
   return (
     <div className="min-w-0">
-      {groups.map((group, g) => (
-        <section
-          key={group.name}
-          id={anchor(group.name)}
-          aria-labelledby={`gallery-${anchor(group.name)}`}
-          className={g === 0 ? "scroll-mt-28" : "mt-9 scroll-mt-28 sm:mt-10"}
+      {/* Jump to a room. Stays under the header while the photos scroll by. */}
+      {groups.length > 1 ? (
+        <nav
+          aria-label="Rooms"
+          className="sticky top-[72px] z-20 -mx-5 mb-6 mt-4 flex justify-center bg-cream/95 px-5 py-2.5 backdrop-blur sm:-mx-8 sm:px-8"
         >
-          {/* Room name, with the creeper border drawn just under it as its underline. */}
-          <div className="text-center">
-            <div className="inline-flex flex-col items-center">
-              <h2
-                id={`gallery-${anchor(group.name)}`}
-                className="font-serif text-[2.25rem] font-semibold leading-tight tracking-[-0.01em] text-emerald sm:text-[2.75rem] lg:text-[3.1rem]"
-              >
-                {group.name}
-              </h2>
-              <CreeperDivider className="mt-0.5 w-0 min-w-full" />
-            </div>
-            <p className="mt-1 text-sm font-medium text-ink/70">
-              {group.images.length} photo{group.images.length === 1 ? "" : "s"}
-            </p>
-          </div>
-
-          {/* Uniform tiles: every slot has a fixed shape, so nothing jumps or
-              shows as an empty block while photos load. */}
-          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {group.images.map((img) => {
-              const eager = shown++ < 4;
+          <ul className="flex max-w-full gap-1 overflow-x-auto rounded-full border border-ink/10 bg-white p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {groups.map((group) => {
+              const on = onScreen === anchor(group.name);
               return (
-                <button
-                  key={img.src}
-                  type="button"
-                  onClick={() => setLightbox(img)}
-                  aria-label={`Open photo: ${img.alt}`}
-                  className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[0.75rem] border border-gold/30 bg-cream-alt shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 sm:rounded-2xl"
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    priority={eager}
-                    loading={eager ? undefined : "lazy"}
-                    quality={70}
-                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    placeholder="blur"
-                    blurDataURL={BLUR_DATA_URL}
-                    className="object-cover object-[center_65%] transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-dark/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </button>
+                <li key={group.name} className="shrink-0">
+                  <a
+                    href={`#${anchor(group.name)}`}
+                    aria-current={on ? "location" : undefined}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                      on ? "bg-emerald text-cream-light" : "text-ink hover:bg-cream-alt"
+                    )}
+                  >
+                    {group.name}
+                    <span className={cn("tabular-nums", on ? "text-cream-light/70" : "text-ink/45")}>{group.images.length}</span>
+                  </a>
+                </li>
               );
             })}
-          </div>
-        </section>
-      ))}
+          </ul>
+        </nav>
+      ) : null}
 
-      {/* lightbox */}
+      <div className="flex flex-col gap-12 sm:gap-14">
+        {groups.map((group, g) => {
+          const room = rooms.find((r) => r.name === group.name);
+          const visible = group.images.slice(0, VISIBLE);
+          const rest = group.images.length - visible.length;
+          const layout = spans(visible.length);
+          return (
+            <section
+              key={group.name}
+              id={anchor(group.name)}
+              aria-labelledby={`gallery-${anchor(group.name)}`}
+              className="scroll-mt-40"
+            >
+              {/* Room name on the left; price and a link to the room on the right. */}
+              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <div>
+                  <h2
+                    id={`gallery-${anchor(group.name)}`}
+                    className="font-serif text-[2rem] font-semibold leading-none text-ink sm:text-[2.4rem]"
+                  >
+                    {group.name}
+                  </h2>
+                  <p className="mt-2 text-sm text-ui-muted">
+                    {room ? `${room.ac ? "AC" : "Non-AC"} · Up to ${room.guests} · ` : ""}
+                    {group.images.length} photo{group.images.length === 1 ? "" : "s"}
+                  </p>
+                </div>
+                {room ? (
+                  <div className="flex items-center gap-4">
+                    <p className="text-sm text-ui-muted">
+                      <span className="text-xl font-bold text-sindoor">{room.priceNight}</span> / night
+                    </p>
+                    <Link
+                      href={`/rooms/${room.slug}`}
+                      className="inline-flex items-center gap-1 rounded-full border border-emerald/70 px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                    >
+                      View room <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                ) : null}
+              </div>
+
+              {/* One large photo and up to four small ones; the last small one
+                  says how many more there are. */}
+              <div className="mt-5 grid auto-rows-[7.5rem] grid-cols-2 gap-2 sm:auto-rows-[10rem] sm:grid-cols-4 sm:gap-3 lg:auto-rows-[12.5rem]">
+                {visible.map((img, i) => {
+                  const eager = shown++ < 5;
+                  const more = rest > 0 && i === visible.length - 1;
+                  return (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() => setOpen({ g, i })}
+                      aria-label={more ? `Open all ${group.images.length} photos of ${group.name}` : `Open photo: ${img.alt}`}
+                      className={cn(
+                        "relative block overflow-hidden rounded-xl bg-cream-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:rounded-2xl",
+                        layout[i]
+                      )}
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        fill
+                        priority={eager}
+                        loading={eager ? undefined : "lazy"}
+                        quality={72}
+                        sizes={i === 0 ? "(max-width: 640px) 100vw, 50vw" : "(max-width: 640px) 50vw, 25vw"}
+                        placeholder="blur"
+                        blurDataURL={BLUR_DATA_URL}
+                        className="object-cover"
+                      />
+                      {more ? (
+                        <span className="absolute inset-0 flex items-center justify-center bg-[#1A0D0B]/55 text-lg font-semibold text-cream-light">
+                          +{rest} photos
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Viewer: one photo at a time, with the room's other photos a tap or an arrow key away. */}
       <AnimatePresence>
-        {lightbox && (
+        {open && current ? (
           <motion.div
+            key="viewer"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/80 p-4 backdrop-blur"
-            onClick={() => setLightbox(null)}
+            transition={{ duration: 0.2 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${groups[open.g].name} photos`}
+            className="fixed inset-0 z-[70] flex flex-col bg-[#120a08]"
+            onClick={close}
           >
-            <button
-              type="button"
-              aria-label="Close"
-              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-cream-light text-emerald shadow-card"
-              onClick={() => setLightbox(null)}
-            >
-              <X className="h-5 w-5" />
-            </button>
-            <motion.figure
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[85vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-gold/40"
-            >
-              <Image
-                src={lightbox.src}
-                alt={lightbox.alt}
-                width={1280}
-                height={960}
-                quality={80}
-                sizes="(max-width: 1024px) 100vw, 900px"
-                className="h-auto max-h-[85vh] w-full object-contain"
-              />
-              <figcaption className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-ink/80 to-transparent p-4 text-center text-sm text-cream-light">
-                {lightbox.alt}
-              </figcaption>
-            </motion.figure>
+            <div className="flex items-center justify-between px-5 py-4 text-cream-light" onClick={(e) => e.stopPropagation()}>
+              <p className="text-sm">
+                <span className="font-serif text-lg font-semibold">{groups[open.g].name}</span>
+                <span className="ml-3 tabular-nums text-cream-light/60">
+                  {open.i + 1} / {groups[open.g].images.length}
+                </span>
+              </p>
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={close}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-6 sm:px-20">
+              <div className="relative h-full w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+                <Image
+                  key={current.src}
+                  src={current.src}
+                  alt={current.alt}
+                  fill
+                  priority
+                  quality={82}
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  className="object-contain"
+                />
+              </div>
+              {groups[open.g].images.length > 1 ? (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      step(-1);
+                    }}
+                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-cream-light transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:left-6"
+                  >
+                    <ChevronLeft className="h-6 w-6" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      step(1);
+                    }}
+                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-cream-light transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:right-6"
+                  >
+                    <ChevronRight className="h-6 w-6" />
+                  </button>
+                </>
+              ) : null}
+            </div>
           </motion.div>
-        )}
+        ) : null}
       </AnimatePresence>
     </div>
   );

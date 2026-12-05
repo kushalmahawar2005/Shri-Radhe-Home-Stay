@@ -7,7 +7,7 @@ export default function NewRoomPage() {
     <div>
       <Link
         href="/admin/rooms"
-        className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-ink/75 hover:text-emerald"
+        className="mb-4 inline-flex min-h-11 items-center gap-1 text-sm text-ink/75 hover:text-ink"
       >
         <ChevronLeft className="h-4 w-4" /> Back to rooms
       </Link>

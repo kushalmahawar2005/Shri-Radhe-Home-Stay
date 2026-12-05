@@ -69,7 +69,7 @@ export function ShareSave({
   return (
     <div className="flex shrink-0 items-center gap-1">
       <button type="button" onClick={share} className={btn} aria-label={iconOnly ? (copied ? "Link copied" : "Share") : undefined}>
-        {copied ? <Check className={cn(icon, "text-emerald")} /> : <Share className={icon} />}
+        {copied ? <Check className={cn(icon, "text-ink")} /> : <Share className={icon} />}
         {iconOnly ? null : <span className="underline underline-offset-2">{copied ? "Link copied" : "Share"}</span>}
       </button>
       <button

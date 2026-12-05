@@ -110,7 +110,7 @@ export function ImageField({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="inline-flex items-center gap-2 rounded-lg border border-emerald/40 px-3 py-2 text-sm font-medium text-emerald transition hover:bg-emerald/10 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg border border-emerald/40 px-3 py-2 text-sm font-medium text-ink transition hover:bg-emerald/10 disabled:opacity-60"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -202,7 +202,7 @@ export function GalleryField({
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={busy}
-          className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gold/40 text-xs text-ink/75 transition hover:border-emerald/50 hover:text-emerald disabled:opacity-60 sm:aspect-auto sm:h-20 sm:w-28"
+          className="flex aspect-[4/3] flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gold/40 text-xs text-ink/75 transition hover:border-emerald/50 hover:text-ink disabled:opacity-60 sm:aspect-auto sm:h-20 sm:w-28"
         >
           {busy ? (
             <Loader2 className="h-5 w-5 animate-spin" />

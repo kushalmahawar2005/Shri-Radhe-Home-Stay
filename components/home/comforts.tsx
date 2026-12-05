@@ -26,7 +26,7 @@ export function Comforts({ above, below, whatsappHref }: { above: string; below:
   return (
     <section aria-labelledby="comforts-heading" className="relative bg-emerald text-cream-light">
       <DeckleEdge fill={above} />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(224,199,126,0.16),transparent_45%),radial-gradient(ellipse_at_0%_100%,rgba(224,199,126,0.08),transparent_40%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(240,201,120,0.16),transparent_45%),radial-gradient(ellipse_at_0%_100%,rgba(240,201,120,0.08),transparent_40%)]" aria-hidden="true" />
       <div className="pointer-events-none absolute right-3 top-6 w-28 sm:right-[6%] sm:top-10 sm:w-48 lg:w-56">
         <BirdPair className="home-float w-full" />
       </div>

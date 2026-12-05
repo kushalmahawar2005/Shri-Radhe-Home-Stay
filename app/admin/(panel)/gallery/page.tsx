@@ -32,14 +32,14 @@ export default async function GalleryPage() {
 
   return (
     <div>
-      <p className="text-sm font-semibold text-emerald">Your website photos</p>
+      <p className="text-sm font-semibold text-ink">Your website photos</p>
       <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Photos</h1>
       <p className="mt-1 text-sm text-ink/75">
         Each room&apos;s photos show on its room page and in the gallery, under the room&apos;s current name.
       </p>
 
       <section className="mt-5 rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="mb-4 font-serif text-lg font-semibold text-emerald">Add photos to a room</h2>
+        <h2 className="mb-4 font-serif text-lg font-semibold text-ink">Add photos to a room</h2>
         <GalleryAddForm rooms={rooms.map(({ id, name, published }) => ({ id, name, published }))} />
       </section>
 
@@ -51,7 +51,7 @@ export default async function GalleryPage() {
       {sections.length > 1 ? (
         <nav aria-label="Jump to a room" className="mt-3 flex flex-wrap gap-2">
           {sections.map(({ room, photos }) => (
-            <a key={room.id} href={`#${anchor(room.id)}`} className="inline-flex min-h-9 items-center rounded-full border border-gold/35 bg-cream-light px-3 text-sm text-ink/80 hover:border-emerald/50 hover:text-emerald">
+            <a key={room.id} href={`#${anchor(room.id)}`} className="inline-flex min-h-9 items-center rounded-full border border-gold/35 bg-cream-light px-3 text-sm text-ink/80 hover:border-emerald/50 hover:text-ink">
               {room.name} <span className="ml-1.5 text-ink/60">{photos.length}</span>
             </a>
           ))}
@@ -60,7 +60,7 @@ export default async function GalleryPage() {
 
       {total === 0 ? (
         <div className="mt-3 rounded-2xl border border-gold/25 bg-cream-light p-8 text-center">
-          <Images className="mx-auto h-9 w-9 text-emerald/60" />
+          <Images className="mx-auto h-9 w-9 text-ink/60" />
           <p className="mt-3 font-semibold text-ink">No photos added yet</p>
           <p className="mt-1 text-sm text-ink/75">Upload a photo above to get started.</p>
         </div>
@@ -77,7 +77,7 @@ export default async function GalleryPage() {
                 </span>
               )}
             </h3>
-            <Link href={`/admin/rooms/${room.id}/edit`} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-emerald hover:bg-emerald/10">
+            <Link href={`/admin/rooms/${room.id}/edit`} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-ink hover:bg-emerald/10">
               <Pencil className="h-4 w-4" /> Edit room
             </Link>
           </div>
@@ -98,7 +98,7 @@ export default async function GalleryPage() {
                   </div>
                   <figcaption className="flex min-h-12 items-center justify-between gap-2 px-2.5 py-1.5">
                     {main ? (
-                      <Link href={`/admin/rooms/${room.id}/edit`} className="text-xs text-ink/75 underline underline-offset-2 hover:text-emerald">
+                      <Link href={`/admin/rooms/${room.id}/edit`} className="text-xs text-ink/75 underline underline-offset-2 hover:text-ink">
                         Change in Edit room
                       </Link>
                     ) : (

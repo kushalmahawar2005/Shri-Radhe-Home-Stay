@@ -42,7 +42,7 @@ export default async function ContentPage({ searchParams }: { searchParams: { se
 
   return (
     <div>
-      <p className="text-sm font-semibold text-emerald">Manage your website</p>
+      <p className="text-sm font-semibold text-ink">Manage your website</p>
       <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Website content</h1>
       <p className="mt-1 text-sm text-ink/75">Choose what you want to update.</p>
 

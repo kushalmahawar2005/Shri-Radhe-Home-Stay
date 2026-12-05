@@ -50,7 +50,7 @@ export function Testimonials({
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <figcaption className="mt-4">
-                    <span className="block font-semibold text-emerald">
+                    <span className="block font-semibold text-ink">
                       {t.author}
                     </span>
                     <span className="text-xs uppercase tracking-wide text-gold-dark">

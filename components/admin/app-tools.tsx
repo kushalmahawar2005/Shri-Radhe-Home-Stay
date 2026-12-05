@@ -95,7 +95,7 @@ export function InstallAppButton({ className, compact = false }: { className?: s
 
   if (installed) {
     return compact ? null : (
-      <p className={cn("flex min-h-11 items-center gap-2 text-sm font-medium text-emerald", className)}>
+      <p className={cn("flex min-h-11 items-center gap-2 text-sm font-medium text-ink", className)}>
         <CheckCircle2 className="h-4 w-4" /> App is installed on this device
       </p>
     );
@@ -119,7 +119,7 @@ export function InstallAppButton({ className, compact = false }: { className?: s
         onClick={install}
         className={cn(
           "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-semibold transition",
-          compact ? "text-emerald hover:bg-emerald/10" : "justify-center bg-emerald text-white hover:bg-emerald-dark",
+          compact ? "text-ink hover:bg-emerald/10" : "justify-center bg-emerald text-white hover:bg-emerald-dark",
           className,
         )}
       >
@@ -137,7 +137,7 @@ function InstallHelp({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-[80] flex items-end justify-center bg-ink/50 p-4 sm:items-center" role="dialog" aria-modal="true" aria-labelledby="install-help-title" onClick={onClose}>
       <div className="w-full max-w-sm rounded-2xl bg-cream-light p-5 shadow-card" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
-          <h2 id="install-help-title" className="font-serif text-lg font-semibold text-emerald">Install the admin app</h2>
+          <h2 id="install-help-title" className="font-serif text-lg font-semibold text-ink">Install the admin app</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-1 text-ink/75 hover:bg-cream"><X className="h-5 w-5" /></button>
         </div>
         {ios ? (
@@ -253,7 +253,7 @@ export function NotificationsCard() {
   return (
     <div>
       <div className="flex items-center gap-2">
-        {state === "on" ? <BellRing className="h-5 w-5 text-emerald" /> : state === "blocked" ? <BellOff className="h-5 w-5 text-red-600" /> : <Bell className="h-5 w-5 text-ink/75" />}
+        {state === "on" ? <BellRing className="h-5 w-5 text-ink" /> : state === "blocked" ? <BellOff className="h-5 w-5 text-red-600" /> : <Bell className="h-5 w-5 text-ink/75" />}
         <p className="font-semibold text-ink">
           {state === "on" ? "Booking alerts are ON" : state === "loading" ? "Checking…" : "Booking alerts are off"}
         </p>
@@ -285,7 +285,7 @@ export function NotificationsCard() {
           </>
         ) : null}
       </div>
-      {message ? <p role="status" className="mt-2 text-sm text-emerald">{message}</p> : null}
+      {message ? <p role="status" className="mt-2 text-sm text-ink">{message}</p> : null}
     </div>
   );
 }
@@ -295,9 +295,9 @@ export function AdminAppCard() {
   return (
     <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
       <div className="flex items-start gap-3">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald/10"><Smartphone className="h-5 w-5 text-emerald" /></span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald/10"><Smartphone className="h-5 w-5 text-ink" /></span>
         <div>
-          <h2 className="font-serif text-lg font-semibold text-emerald">Phone app & booking alerts</h2>
+          <h2 className="font-serif text-lg font-semibold text-ink">Phone app & booking alerts</h2>
           <p className="mt-0.5 text-sm text-ink/75">Install this admin panel like an app and get notified about every new booking.</p>
         </div>
       </div>

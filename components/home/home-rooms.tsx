@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowUpDown,
   BedDouble,
@@ -48,12 +49,15 @@ export function HomeRooms({
   whatsappHref,
   telHref,
   walkTime = siteConfig.templeWalkTime,
+  page = false,
 }: {
   rooms: Room[];
   whatsappHref: string;
   telHref: string;
   /** Walk time saved in the admin panel. */
   walkTime?: string;
+  /** Opens the /rooms page: the heading becomes the page's h1. */
+  page?: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("high");
@@ -72,47 +76,45 @@ export function HomeRooms({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section id="rooms" aria-labelledby="rooms-heading" className="relative isolate overflow-x-clip bg-cream-light py-16 lg:py-24">
-        {/* Backdrop: a faint drifting jaali and two slow gold glows. */}
-        <div className="heritage-wash pointer-events-none absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]" aria-hidden="true" />
-        <div className="home-aura pointer-events-none absolute -right-40 bottom-10 -z-10 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(224,199,126,0.22),transparent)] [animation-delay:-7s]" aria-hidden="true" />
+      <section id="rooms" aria-labelledby="rooms-heading" className="relative isolate overflow-x-clip bg-cream-light py-14 lg:py-16">
 
         <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
           <InView>
             <HomeHeading
               className="max-w-none"
               id="rooms-heading"
+              as={page ? "h1" : "h2"}
               hindi="राधे राधे · आपका स्वागत है"
-              title={<RiseWords text="Radha Krishna’s home" />}
+              title={<RiseWords text={page ? "Rooms near Shrinathji Temple" : "Radha Krishna’s home"} />}
               titleClassName="text-[2.6rem] font-bold sm:text-[3.4rem] lg:text-[4rem]"
               dividerOnTop
               subtitle={
                 <>
                 <span className="whitespace-nowrap text-[15px] sm:hidden">
-                  <span className="home-mark">Geyser bath</span> · Free WiFi · <span className="home-mark">Free tea &amp; coffee</span>
+                  Geyser bath · Free WiFi · Free tea &amp; coffee
                 </span>
                 <span className="hidden sm:inline lg:whitespace-nowrap">
-                  Every room has an <span className="home-mark">attached bathroom with geyser</span>, free WiFi, mineral
-                  water and <span className="home-mark">complimentary tea, coffee and milk</span>.
+                  Every room has an attached bathroom with geyser, free WiFi, mineral
+                  water and complimentary tea, coffee and milk.
                 </span>
                 </>
               }
             />
           </InView>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] xl:gap-10">
+          <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] xl:gap-10">
             {/* ── The list ── */}
             <div>
               {/* Toolbar: title and count, filter and sort. */}
               <Reveal className="flex flex-wrap items-end justify-between gap-4 border-b border-gold/25 pb-4">
                 <div>
-                  <p className="font-serif text-[1.9rem] font-bold leading-tight text-emerald">Rooms in Nathdwara</p>
+                  <p className="font-serif text-[1.9rem] font-bold leading-tight text-ink">Rooms in Nathdwara</p>
                   <p className="mt-0.5 text-sm font-medium text-ink/80" aria-live="polite">
                     {shown.length} {shown.length === 1 ? "room" : "rooms"} found · {walkTime} to Shrinathji
                   </p>
                 </div>
                 <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:flex-wrap sm:justify-start sm:gap-2.5">
-                  <div className="inline-flex shrink-0 rounded-full border border-gold/40 bg-cream/80 p-1 shadow-soft backdrop-blur" role="group" aria-label="Filter rooms">
+                  <div className="inline-flex shrink-0 rounded-full border border-ink/10 bg-white p-1" role="group" aria-label="Filter rooms">
                     {tabs.map((t) => {
                       const on = filter === t.id;
                       return (
@@ -123,13 +125,13 @@ export function HomeRooms({
                           aria-pressed={on}
                           className={cn(
                             "relative rounded-full px-2.5 py-1.5 text-[13px] font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4 sm:text-sm",
-                            on ? "text-cream-light" : "text-ink/75 hover:text-emerald"
+                            on ? "text-cream-light" : "text-ink/75 hover:text-ink"
                           )}
                         >
                           {on ? (
                             <motion.span
                               layoutId="rooms-filter"
-                              className="absolute inset-0 rounded-full bg-emerald shadow-[0_8px_18px_-8px_rgba(30,74,60,0.7)]"
+                              className="absolute inset-0 rounded-full bg-emerald"
                               transition={{ type: "spring", stiffness: 380, damping: 32 }}
                               aria-hidden="true"
                             />
@@ -143,15 +145,15 @@ export function HomeRooms({
                             ) : (
                               t.label
                             )}{" "}
-                            <span className={cn("tabular-nums", on ? "text-[#f1d58c]" : "text-ink/75")}>{t.n}</span>
+                            <span className={cn("tabular-nums", on ? "text-cream-light/70" : "text-ink/50")}>{t.n}</span>
                           </span>
                         </button>
                       );
                     })}
                   </div>
                   {/* The select is invisible over its label, so phones can show a shorter one. */}
-                  <label className="relative inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/40 bg-cream/80 py-2 pl-3 pr-3.5 text-[13px] font-semibold text-ink/80 shadow-soft transition-colors focus-within:ring-2 focus-within:ring-gold hover:border-gold sm:pr-4 sm:text-sm">
-                    <ArrowUpDown className="pointer-events-none h-3.5 w-3.5 text-gold-dark" aria-hidden="true" />
+                  <label className="relative inline-flex shrink-0 items-center gap-1.5 rounded-full border border-ink/10 bg-white py-2 pl-3 pr-3.5 text-[13px] font-semibold text-ink/80 transition-colors focus-within:ring-2 focus-within:ring-gold hover:border-ink/25 sm:pr-4 sm:text-sm">
+                    <ArrowUpDown className="pointer-events-none h-3.5 w-3.5 text-ink/60" aria-hidden="true" />
                     <span aria-hidden="true" className="sm:hidden">Price {sort === "high" ? "↓" : "↑"}</span>
                     <span aria-hidden="true" className="hidden sm:inline">{sort === "high" ? "Price: High to Low" : "Price: Low to High"}</span>
                     <span className="sr-only">Sort rooms</span>
@@ -167,22 +169,27 @@ export function HomeRooms({
                 </div>
               </Reveal>
 
-              <motion.ul layout className="mt-6 flex flex-col gap-5">
+              <motion.ul layout className={cn("mt-6 gap-5", page ? "grid sm:grid-cols-2" : "flex flex-col")}>
                 <AnimatePresence initial={false} mode="popLayout">
-                  {shown.map((room, i) => (
+                  {shown.map((room, i) => {
+                    // On the rooms page an odd last card takes the full width, laid out as a row.
+                    const wide = page && shown.length % 2 === 1 && i === shown.length - 1;
+                    return (
                     <motion.li
                       key={room.slug}
                       layout
+                      className={page ? cn("h-full", wide && "sm:col-span-2") : undefined}
                       initial={{ opacity: 0, y: 24 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.97 }}
                       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <Reveal delay={Math.min(i, 3) * 90} duration={1000}>
-                        <RoomRow room={room} priority={i === 0} order={i} />
+                      <Reveal delay={Math.min(i, 3) * 90} duration={1000} className={page ? "h-full" : undefined}>
+                        <RoomRow room={room} priority={i === 0} order={i} stacked={page && !wide} />
                       </Reveal>
                     </motion.li>
-                  ))}
+                    );
+                  })}
                 </AnimatePresence>
               </motion.ul>
             </div>
@@ -190,27 +197,25 @@ export function HomeRooms({
             {/* ── Side panel: what every room includes, the house timings and quick help. ── */}
             <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:self-start">
               <Reveal variant="left" delay={150}>
-                <div className="overflow-hidden rounded-[1.25rem] border border-gold/30 bg-[#fffdf8] shadow-soft">
-                  <p className="border-b border-gold/20 px-5 py-4 text-lg font-bold text-emerald">Included with every room</p>
+                <div className="overflow-hidden rounded-[1.25rem] border border-gold/30 bg-[#FFFFFF] shadow-soft">
+                  <p className="border-b border-gold/20 px-5 py-4 text-lg font-bold text-ink">Included with every room</p>
                   <ul className="divide-y divide-gold/15">
                     {INCLUDED.map((label) => (
-                      <li key={label} className="group flex items-center gap-3.5 px-5 py-3.5 transition-colors duration-300 hover:bg-gold/[0.06]">
+                      <li key={label} className="flex items-center gap-3.5 px-5 py-3.5">
                         <AmenityIcon label={label} />
                         <span className="text-[0.95rem] font-medium text-ink/85">{label}</span>
                       </li>
                     ))}
                   </ul>
-                  <div className="flex items-center gap-2 border-t border-gold/20 bg-cream/60 px-5 py-3 text-sm text-ink/80">
+                  <div className="flex items-center gap-2 whitespace-nowrap border-t border-gold/20 bg-cream/60 px-5 py-3 text-sm text-ink/80">
                     <Clock className="h-4 w-4 text-gold-dark" aria-hidden="true" />
-                    Check-in {siteConfig.checkInTime} · Check-out {siteConfig.checkOutTime}
+                    Check-in {siteConfig.checkInTime.replace(":00", "")} · Check-out {siteConfig.checkOutTime.replace(":00", "")}
                   </div>
                 </div>
               </Reveal>
 
               <Reveal variant="left" delay={300}>
                 <div className="relative overflow-hidden rounded-[1.25rem] bg-emerald p-6 text-cream-light shadow-card">
-                  <div className="heritage-wash pointer-events-none absolute inset-0 opacity-[0.12]" aria-hidden="true" />
-                  <div className="home-aura pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(241,213,140,0.35),transparent)]" aria-hidden="true" />
                   <div className="relative">
                     <p className="font-serif text-[1.65rem] font-bold">Need help choosing?</p>
                     <p className="mt-1.5 text-[0.95rem] font-medium leading-6 text-cream-light/90">Send your dates on WhatsApp. We reply in minutes.</p>
@@ -219,15 +224,14 @@ export function HomeRooms({
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="ui-wiggle-on-hover group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-[#f1d58c] px-5 py-2.5 text-sm font-semibold text-emerald transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light"
+                        className="relative inline-flex items-center justify-center gap-2 rounded-full bg-[#F6D592] px-5 py-2.5 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-[#F0C978] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light"
                       >
-                        <span className="ui-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent" aria-hidden="true" />
-                        <MessageCircle className="ui-wiggle relative h-4 w-4" aria-hidden="true" />
+                        <MessageCircle className="relative h-4 w-4" aria-hidden="true" />
                         <span className="relative">Chat on WhatsApp</span>
                       </a>
                       <a
                         href={telHref}
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-cream-light/30 px-5 py-2.5 text-sm font-semibold text-cream-light transition-colors duration-300 hover:border-[#f1d58c] hover:text-[#f1d58c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light"
+                        className="inline-flex items-center justify-center gap-2 rounded-full border border-cream-light/30 px-5 py-2.5 text-sm font-semibold text-cream-light transition-colors duration-300 hover:border-[#F6D592] hover:text-[#F6D592] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light"
                       >
                         <Phone className="h-4 w-4" aria-hidden="true" />
                         Call us
@@ -248,7 +252,18 @@ export function HomeRooms({
 /** How long each room photo stays before the next one slides in. */
 const PHOTO_INTERVAL_MS = 3500;
 
-function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean; order?: number }) {
+function RoomRow({
+  room,
+  priority,
+  order = 0,
+  stacked = false,
+}: {
+  room: Room;
+  priority?: boolean;
+  order?: number;
+  /** Photo on top and details below, for the two-column grid on the rooms page. */
+  stacked?: boolean;
+}) {
   const photos = useMemo(() => {
     const list = [ENHANCED[room.image] ?? room.image, ...room.gallery.filter((src) => src !== room.image)];
     return Array.from(new Set(list)).slice(0, 5);
@@ -288,15 +303,40 @@ function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean
     return () => window.clearTimeout(id);
   }, [paused, photo, order, photos.length]);
 
+  // A click anywhere on the card opens the room, except on its own links and
+  // buttons, after a photo swipe, or while the guest is selecting text.
+  const router = useRouter();
+  const press = useRef<{ x: number; y: number } | null>(null);
+  const href = `/rooms/${room.slug}`;
+  function openRoom(e: React.MouseEvent<HTMLElement>) {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    const start = press.current;
+    if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) > 8) return;
+    if (window.getSelection()?.toString()) return;
+    if (e.metaKey || e.ctrlKey) window.open(href, "_blank");
+    else router.push(href);
+  }
+
   return (
     <article
       ref={cardRef}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={() => {
+        setHovered(true);
+        router.prefetch(href);
+      }}
       onMouseLeave={() => setHovered(false)}
-      className="group relative grid overflow-hidden rounded-[1.25rem] border border-[#eadfc6] bg-[#fffdf8] shadow-[0_14px_34px_-26px_rgba(47,42,31,0.5)] transition-[transform,box-shadow,border-color] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_30px_56px_-30px_rgba(30,74,60,0.45)] sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      onPointerDownCapture={(e) => (press.current = { x: e.clientX, y: e.clientY })}
+      onClick={openRoom}
+      className={cn(
+        "group relative cursor-pointer overflow-hidden rounded-[1.25rem] border border-[#eadfc6] bg-[#FFFFFF] shadow-[0_14px_34px_-26px_rgba(43,26,22,0.5)]",
+        stacked ? "flex h-full flex-col" : "grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]"
+      )}>
       {/* Photos: cross-fade on their own, or with the dots or a swipe. */}
       <div
-        className="relative aspect-[5/4] touch-pan-y select-none overflow-hidden bg-cream-alt sm:aspect-auto sm:min-h-[15rem]"
+        className={cn(
+          "relative touch-pan-y select-none overflow-hidden bg-cream-alt",
+          stacked ? "aspect-[4/3]" : "aspect-[5/4] sm:aspect-auto sm:min-h-[15rem]"
+        )}
         {...(photos.length > 1 ? swipe.handlers : {})}
       >
         {photos.map((src, i) => {
@@ -318,7 +358,7 @@ function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean
                 blurDataURL={BLUR_DATA_URL}
                 draggable={false}
                 className={cn(
-                  "object-cover group-hover:scale-[1.05]",
+                  "object-cover",
                   peeking ? "opacity-100 transition-transform duration-700" : "transition-[opacity,transform] duration-700 ease-in-out",
                   i === photo || peeking ? "opacity-100" : "opacity-0"
                 )}
@@ -326,11 +366,10 @@ function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean
             </motion.div>
           );
         })}
-        <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform [transition-duration:1200ms] ease-out group-hover:translate-x-[480%]" aria-hidden="true" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#08140f]/45 to-transparent" aria-hidden="true" />
 
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 text-xs font-semibold text-emerald shadow-sm backdrop-blur">
-          {ac ? <Snowflake className="h-3 w-3 transition-transform duration-700 group-hover:rotate-180" aria-hidden="true" /> : <Wind className="h-3 w-3" aria-hidden="true" />}
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur">
+          {ac ? <Snowflake className="h-3 w-3" aria-hidden="true" /> : <Wind className="h-3 w-3" aria-hidden="true" />}
           {ac ? "AC" : "Non-AC"}
         </span>
 
@@ -356,12 +395,12 @@ function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean
       </div>
 
       {/* Details and price. */}
-      <div className="grid xl:grid-cols-[minmax(0,1fr)_auto]">
-        <div className="flex flex-col px-4 pb-3 pt-4 sm:p-6">
+      <div className={stacked ? "flex flex-1 flex-col" : "grid xl:grid-cols-[minmax(0,1fr)_auto]"}>
+        <div className={cn("flex flex-col px-4 pb-3 pt-4", stacked ? "sm:px-5 sm:pb-4 sm:pt-4" : "sm:p-6")}>
           <h3 className="font-serif text-[1.6rem] sm:text-[1.85rem] font-bold leading-tight text-ink">
             <Link
               href={`/rooms/${room.slug}`}
-              className="bg-[linear-gradient(90deg,#C7A24A,#f1d58c)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size,color] duration-500 hover:text-emerald group-hover:bg-[length:100%_2px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               {room.name}
             </Link>
@@ -376,18 +415,16 @@ function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean
             ))}
           </p>
 
-          <div className="relative my-4 hidden h-px sm:block">
+          <div className={cn("relative my-4 hidden h-px", !stacked && "sm:block")}>
             <span className="absolute inset-0 border-t border-dashed border-gold/35" aria-hidden="true" />
-            <span className="absolute inset-y-0 left-0 w-0 bg-gold transition-[width] duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] group-hover:w-full" aria-hidden="true" />
           </div>
 
-          <ul className="hidden flex-col gap-2.5 sm:flex">
-            {features.map((feature, i) => {
+          <ul className={cn("hidden flex-col gap-2.5", !stacked && "sm:flex")}>
+            {features.map((feature) => {
               return (
                 <li
                   key={feature}
-                  className="flex items-center gap-2.5 text-[0.95rem] text-ink/80 transition-transform duration-500 group-hover:translate-x-1"
-                  style={{ transitionDelay: `${i * 60}ms` }}
+                  className="flex items-center gap-2.5 text-[0.95rem] text-ink/80"
                 >
                   <AmenityIcon label={feature} size="sm" />
                   {feature}
@@ -398,30 +435,34 @@ function RoomRow({ room, priority, order = 0 }: { room: Room; priority?: boolean
         </div>
 
         {/* Price column: a gold rule on its left on wide screens, a top rule on narrow ones. */}
-        <div className="flex flex-col gap-3 border-t border-gold/20 bg-cream/40 px-4 py-3.5 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-6 xl:w-[13.5rem] xl:flex-col xl:items-end xl:justify-end xl:border-l xl:border-t-0 xl:bg-transparent">
+        <div
+          className={cn(
+            "flex flex-col gap-3 border-t border-gold/20 bg-cream/40 px-4 py-3.5",
+            stacked ? "mt-auto sm:px-5 sm:py-4" : "sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-6 xl:w-[13.5rem] xl:flex-col xl:items-end xl:justify-end xl:border-l xl:border-t-0 xl:bg-transparent"
+          )}
+        >
           {/* Phones: price, "per night" and the advance on one line. */}
-          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-left sm:block xl:text-right">
-            <OtaCompare slug={room.slug} priceNight={room.priceNight} compact className="mb-1.5 w-full xl:justify-end" />
-            <p className="ui-text-sheen text-[1.6rem] font-bold leading-none text-emerald sm:text-[1.75rem]">{room.priceNight}</p>
-            <p className="text-xs font-medium text-ink/80 sm:mt-1">per night</p>
-            <p className="ml-auto inline-flex sm:ml-0 sm:mt-2 items-center gap-1 rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-semibold text-gold-dark">
+          <div className={cn("flex flex-wrap items-baseline gap-x-2 gap-y-1 text-left", !stacked && "sm:block xl:text-right")}>
+            <OtaCompare slug={room.slug} priceNight={room.priceNight} compact className={cn("mb-1.5 w-full", !stacked && "xl:justify-end")} />
+            <p className="text-[1.6rem] font-bold leading-none text-sindoor sm:text-[1.75rem]">{room.priceNight}</p>
+            <p className={cn("text-xs font-medium text-ink/80", !stacked && "sm:mt-1")}>per night</p>
+            <p className={cn("ml-auto inline-flex items-center gap-1 rounded-full bg-sindoor/[0.07] px-2.5 py-0.5 text-xs font-semibold text-sindoor-dark", !stacked && "sm:ml-0 sm:mt-2")}>
               ₹{siteConfig.advanceAmount} to confirm
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-col sm:items-stretch xl:w-full">
+          <div className={cn("grid grid-cols-2 gap-2", !stacked && "sm:flex sm:flex-col sm:items-stretch xl:w-full")}>
             <Link
               href={`/rooms/${room.slug}`}
-              className="group/btn inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald/70 px-4 py-2 text-sm font-semibold text-emerald transition-colors duration-300 hover:bg-emerald hover:text-cream-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="group/btn inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-emerald/70 px-4 py-2 text-sm font-semibold text-ink transition-colors duration-300 hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               View Details
               <ChevronRight className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" aria-hidden="true" />
             </Link>
             <Link
               href={`/booking?room=${room.slug}`}
-              className="ui-wiggle-on-hover relative inline-flex items-center justify-center gap-1.5 overflow-hidden rounded-full bg-emerald px-4 py-2 text-sm font-semibold text-cream-light shadow-[0_10px_20px_-12px_rgba(30,74,60,0.8)] transition-[transform,background-color] duration-300 hover:-translate-y-0.5 hover:bg-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+              className="relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-emerald px-4 py-2 text-sm font-semibold text-cream-light transition-colors duration-300 hover:bg-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
             >
-              <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-[520%]" aria-hidden="true" />
-              <CalendarCheck className="ui-wiggle relative h-4 w-4" aria-hidden="true" />
+              <CalendarCheck className="relative h-4 w-4" aria-hidden="true" />
               <span className="relative">Book Now</span>
             </Link>
           </div>

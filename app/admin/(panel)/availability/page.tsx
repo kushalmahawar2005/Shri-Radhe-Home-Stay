@@ -41,7 +41,7 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
 
   return (
     <div>
-      <p className="text-sm font-semibold text-emerald">Room calendar</p>
+      <p className="text-sm font-semibold text-ink">Room calendar</p>
       <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Availability</h1>
       <p className="mt-1 text-sm text-ink/75">Stop online bookings for days when a room is already full, under repair or used by family.</p>
 
@@ -50,7 +50,7 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
         <RoomPicker rooms={rooms.map(({ id, name }) => ({ id, name }))} selectedId={selected.id} />
         <div className="hidden flex-wrap gap-2 sm:flex">
           {rooms.map((room) => (
-            <Link key={room.id} href={`/admin/availability?room=${room.id}`} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition ${room.id === selected.id ? "bg-emerald text-white" : "border border-gold/30 text-ink/80 hover:border-emerald/40 hover:text-emerald"}`}>
+            <Link key={room.id} href={`/admin/availability?room=${room.id}`} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition ${room.id === selected.id ? "bg-emerald text-white" : "border border-gold/30 text-ink/80 hover:border-emerald/40 hover:text-ink"}`}>
               <BedDouble className="h-4 w-4" />{room.name}
             </Link>
           ))}
@@ -67,7 +67,7 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
       </div>
 
       <section className="mt-6 rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="font-serif text-lg font-semibold text-emerald">Upcoming dates for {selected.name}</h2>
+        <h2 className="font-serif text-lg font-semibold text-ink">Upcoming dates for {selected.name}</h2>
         {upcoming.length === 0 ? (
           <p className="mt-3 rounded-xl bg-cream p-3 text-sm text-ink/75">Nothing booked or blocked yet — the room is free on all dates.</p>
         ) : (
@@ -84,11 +84,11 @@ export default async function AvailabilityPage({ searchParams }: { searchParams:
                 {block.kind === "block" ? (
                   <form action={deleteBlockAction}>
                     <input type="hidden" name="id" value={block.id} />
-                    <ConfirmButton message={`Make ${selected.name} available again for ${stayLabel(block.checkIn, block.checkOut)}?`} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-emerald hover:bg-emerald/10">
+                    <ConfirmButton message={`Make ${selected.name} available again for ${stayLabel(block.checkIn, block.checkOut)}?`} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-ink hover:bg-emerald/10">
                       <Trash2 className="h-4 w-4" />Make available
                     </ConfirmButton>
                   </form>
-                ) : <Link href="/admin/bookings?status=upcoming" className="min-h-10 inline-flex items-center text-xs font-semibold text-emerald hover:underline">View booking</Link>}
+                ) : <Link href="/admin/bookings?status=upcoming" className="min-h-10 inline-flex items-center text-xs font-semibold text-ink hover:underline">View booking</Link>}
               </li>
             ))}
           </ul>

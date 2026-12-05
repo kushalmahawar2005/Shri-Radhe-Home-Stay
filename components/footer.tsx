@@ -3,7 +3,7 @@ import { Facebook, Instagram, MessageCircle, Phone, MapPin } from "lucide-react"
 import { siteConfig } from "@/lib/site-config";
 import { getBrand, getContact, getRooms } from "@/lib/content-store";
 import { Logo } from "@/components/logo";
-import { Lotus } from "@/components/decor";
+import { LotusPond } from "@/components/home/ornaments";
 
 /**
  * Keyword landing pages. They are not in the top nav (it would crowd), so
@@ -26,7 +26,7 @@ export async function Footer() {
 
   return (
     <footer className="bg-emerald-dark text-cream/80">
-      <div className="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container grid gap-10 pb-12 pt-16 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1fr_1.25fr] lg:gap-12">
         {/* brand */}
         <div>
           <Logo
@@ -35,7 +35,7 @@ export async function Footer() {
             shortName={brand.shortName}
             logo={brand.logo}
           />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/85">
+          <p className="mt-5 max-w-xs text-[0.95rem] leading-relaxed text-cream/80">
             {brand.tagline}. A peaceful villa near Shrinathji Temple,
             Nathdwara.
           </p>
@@ -43,10 +43,10 @@ export async function Footer() {
 
         {/* quick links */}
         <nav aria-label="Quick links">
-          <h3 className="font-serif text-lg font-semibold text-cream-light">
+          <h3 className="font-serif text-[1.4rem] font-semibold leading-none text-cream-light">
             Quick Links
           </h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
             {[...nav, ...GUIDE_LINKS].map((item) => (
               <li key={item.href}>
                 <Link
@@ -62,10 +62,10 @@ export async function Footer() {
 
         {/* rooms */}
         <nav aria-label="Our rooms">
-          <h3 className="font-serif text-lg font-semibold text-cream-light">
+          <h3 className="font-serif text-[1.4rem] font-semibold leading-none text-cream-light">
             Our Rooms
           </h3>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
             {rooms.map((room) => (
               <li key={room.slug}>
                 <Link
@@ -81,10 +81,10 @@ export async function Footer() {
 
         {/* contact + social */}
         <div>
-          <h3 className="font-serif text-lg font-semibold text-cream-light">
+          <h3 className="font-serif text-[1.4rem] font-semibold leading-none text-cream-light">
             Contact Us
           </h3>
-          <ul className="mt-4 space-y-3 text-sm">
+          <ul className="mt-5 space-y-3 text-[0.95rem]">
             <li className="flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-light" />
               <span>{address.full}</span>
@@ -101,10 +101,10 @@ export async function Footer() {
             </li>
           </ul>
 
-          <h3 className="mt-5 font-serif text-base font-semibold text-cream-light">
+          <h3 className="mt-7 font-serif text-[1.15rem] font-semibold leading-none text-cream-light">
             Follow Us
           </h3>
-          <div className="mt-3 flex gap-3">
+          <div className="-ml-2 mt-3 flex gap-1">
             <a
               href={links.facebook}
               target="_blank"
@@ -136,8 +136,8 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-cream/15">
-        <div className="container flex flex-col items-center justify-between gap-2 py-5 text-xs text-cream/85 sm:flex-row">
+      <div className="border-t border-cream/10">
+        <div className="container flex flex-col items-center justify-between gap-2 py-5 text-[0.8rem] text-cream/70 sm:flex-row">
           <p>
             © {year} {brand.name}. All rights reserved.
           </p>
@@ -147,12 +147,9 @@ export async function Footer() {
         </div>
       </div>
 
-      {/* The lotus closes the page, set between two gold hairlines. */}
-      <div className="container flex items-center justify-center gap-4 pb-8 pt-1" aria-hidden="true">
-        <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold-light/50 sm:w-24" />
-        <Lotus className="h-7 w-12 text-gold-light" />
-        <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold-light/50 sm:w-24" />
-      </div>
+      {/* A painted lotus pond (kamal talai) closes the page, edge to edge. Colours
+          lifted a little so the pale petals don't wash out on the dark maroon. */}
+      <LotusPond className="-mb-px block [filter:saturate(1.3)_contrast(1.08)]" />
     </footer>
   );
 }

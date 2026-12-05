@@ -154,12 +154,12 @@ export default async function StayNearTemplePage() {
           <Reveal className="flex flex-col items-center gap-4 text-center">
             <Eyebrow>Nathdwara, Rajasthan</Eyebrow>
             <h1 className="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
-              Stay Near <span className="text-emerald">Shrinathji Temple</span>{" "}
+              Stay Near <span className="text-ink">Shrinathji Temple</span>{" "}
               — an 8 Minute Walk Away
             </h1>
             <p className="max-w-xl text-lg font-medium leading-8 text-ink/85">
               Family-run home stay,{" "}
-              <strong className="font-bold text-emerald">1.2 km from Shrinathji Temple</strong>.
+              <strong className="font-bold text-ink">1.2 km from Shrinathji Temple</strong>.
               Clean AC &amp; non-AC rooms — walk to every darshan.
             </p>
             <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
@@ -211,7 +211,7 @@ export default async function StayNearTemplePage() {
                 key={b.title}
                 className="flex gap-4 rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft"
               >
-                <b.icon className="mt-1 h-6 w-6 shrink-0 text-emerald" />
+                <b.icon className="mt-1 h-6 w-6 shrink-0 text-ink" />
                 <div>
                   <h3 className="font-sans text-lg font-bold text-ink">
                     {b.title}
@@ -277,7 +277,7 @@ export default async function StayNearTemplePage() {
                   <p className="mt-1 flex-1 text-sm font-semibold text-gold-dark">
                     {[room.guests, room.bed, room.size].filter(Boolean).join(" · ")}
                   </p>
-                  <p className="mt-4 text-2xl font-bold text-emerald">
+                  <p className="mt-4 text-2xl font-bold text-ink">
                     {room.priceNight}
                     <span className="text-sm font-medium text-ink/80">
                       {" "}
@@ -308,7 +308,7 @@ export default async function StayNearTemplePage() {
                 key={f.label}
                 className="flex items-center gap-3 rounded-xl border border-gold/30 bg-cream-light px-4 py-3 font-semibold text-ink shadow-soft"
               >
-                <Check className="h-5 w-5 shrink-0 text-emerald" />
+                <Check className="h-5 w-5 shrink-0 text-ink" />
                 {f.label}
               </li>
             ))}

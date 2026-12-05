@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
-import { AlertCircle, CalendarCheck, MessageCircle, Check } from "lucide-react";
+import { AlertCircle, MessageCircle, Check, Images } from "lucide-react";
+import { PhotoViewer } from "@/components/photo-viewer";
 import { siteConfig, guestOptions, type Room } from "@/lib/site-config";
-import { Button } from "@/components/ui/button";
 import {
   DateRangePicker,
   type BlockedRange,
@@ -101,7 +101,7 @@ export function BookingForm({
   }, [room]);
 
   const inputCls =
-    "w-full rounded-lg border border-gold/40 bg-cream-light px-4 py-2.5 text-ink placeholder:text-ink/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+    "w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink/45 transition-colors focus-visible:border-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald/15";
 
   function buildSummaryParams(bookingId?: number) {
     const id =
@@ -236,7 +236,7 @@ export function BookingForm({
             contact: phone,
           },
           theme: {
-            color: "#059669",
+            color: "#6E1F22",
           },
         };
 
@@ -286,20 +286,25 @@ export function BookingForm({
   const numericPrice = parseInt(selectedRoom.priceNight.replace(/[^0-9]/g, ""), 10) || 0;
   const totalPrice = nights * numericPrice;
 
+  const online = paymentMode === "online";
+
+  // Which room's photos are open in the viewer, if any.
+  const [viewing, setViewing] = useState<Room | null>(null);
+  const photosOf = (r: Room) =>
+    Array.from(new Set([r.image, ...(r.gallery ?? [])])).map((src, i) => ({ src, alt: i ? `${r.name} photo ${i + 1}` : r.alt }));
+  const advance = siteConfig.advanceAmount;
+  const card = "rounded-[1.25rem] border border-ink/[0.08] bg-white p-5 sm:p-6";
+
   return (
-    <form onSubmit={handleSubmit} className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
-      {/* LEFT — details */}
-      <div className="flex flex-col gap-8">
-        {/* dates */}
-        <div ref={datesRef} className="scroll-mt-28 rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft">
-          <h2 className="font-serif text-xl font-semibold text-emerald">
-            Stay Dates
-          </h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-3">
-            <div className="flex flex-col gap-1.5 sm:col-span-2">
-              <span className="text-sm font-medium text-ink/80">
-                Dates of Stay
-              </span>
+    <form onSubmit={handleSubmit} className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-8">
+      {/* LEFT — the four steps */}
+      <div className="flex min-w-0 flex-col gap-5">
+        {/* 1. Dates and guests */}
+        <section ref={datesRef} className={cn(card, "scroll-mt-28")}>
+          <StepTitle n={1}>Dates and guests</StepTitle>
+          <div className="mt-4 grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="flex min-w-0 flex-col gap-1.5">
+              <span className="text-sm font-medium text-ink">Dates</span>
               <DateRangePicker
                 checkIn={checkIn}
                 checkOut={checkOut}
@@ -312,13 +317,9 @@ export function BookingForm({
                 }}
               />
             </div>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80">
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
               Guests
-              <select
-                value={guests}
-                onChange={(e) => setGuests(e.target.value)}
-                className={inputCls}
-              >
+              <select value={guests} onChange={(e) => setGuests(e.target.value)} className={inputCls}>
                 {(guestOptions as readonly string[]).includes(guests) ? null : <option>{guests}</option>}
                 {guestOptions.map((g) => <option key={g}>{g}</option>)}
               </select>
@@ -327,104 +328,83 @@ export function BookingForm({
           {dateError ? (
             <p role="alert" className="mt-3 flex items-start gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{dateError}</p>
           ) : (
-            <p className="mt-3 text-xs text-ink/75">
-              Greyed-out dates are already booked for{" "}
-              <span className="font-medium text-ink/80">
-                {selectedRoom.name}
-              </span>
-              .
-            </p>
+            <p className="mt-3 text-sm text-ink/60">Greyed-out dates are already booked for {selectedRoom.name}.</p>
           )}
-        </div>
+        </section>
 
-        {/* room selection */}
-        <div className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft">
-          <h2 className="font-serif text-xl font-semibold text-emerald">
-            Select Room Type
-          </h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+        {/* 2. Room */}
+        <section className={card}>
+          <StepTitle n={2}>Room</StepTitle>
+          <p className="mt-1 text-sm text-ink/60">Tap a photo to see the room.</p>
+          <div role="radiogroup" aria-label="Room" className="mt-4 grid gap-2.5 sm:grid-cols-2">
             {rooms.map((r) => {
-              const isSelected = room === r.slug;
+              const on = room === r.slug;
               const capacity = r.guests || r.features.find((f) => /guest/i.test(f));
               const acLabel = r.features.find((f) => /^(non[\s-]?)?ac$/i.test(f.trim()));
               return (
-                <button
+                <div
                   key={r.slug}
-                  type="button"
-                  onClick={() => setRoom(r.slug)}
-                  aria-pressed={isSelected}
                   className={cn(
-                    "group flex h-full flex-col overflow-hidden rounded-xl border bg-cream-light text-left transition-all duration-200",
-                    isSelected
-                      ? "border-emerald shadow-card ring-2 ring-emerald/30"
-                      : "border-gold/30 hover:border-gold hover:shadow-soft"
+                    "flex items-center gap-3 rounded-xl border p-2 transition-colors",
+                    on ? "border-emerald bg-[#FBF3F1]" : "border-ink/10 hover:border-ink/25"
                   )}
                 >
-                  <figure className="relative aspect-[4/3] overflow-hidden">
-                    <Image
-                      src={r.image}
-                      alt={r.alt}
-                      fill
-                      loading="lazy"
-                      sizes="(max-width: 640px) 100vw, 20vw"
-                      placeholder="blur"
-                      blurDataURL={BLUR_DATA_URL}
-                      className="object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
-                    {isSelected && (
-                      <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-emerald text-cream-light shadow-soft">
-                        <Check className="h-4 w-4" />
+                  {/* The photo opens the room's photos; the rest of the row picks the room. */}
+                  <button
+                    type="button"
+                    onClick={() => setViewing(r)}
+                    aria-label={`See photos of ${r.name}`}
+                    className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-cream-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <Image src={r.image} alt="" fill loading="lazy" sizes="80px" placeholder="blur" blurDataURL={BLUR_DATA_URL} className="object-cover" />
+                    <span className="absolute bottom-1 right-1 inline-flex items-center gap-0.5 rounded-md bg-[#120a08]/70 px-1 py-0.5 text-[10px] font-semibold leading-none text-white">
+                      <Images className="h-3 w-3" aria-hidden="true" />
+                      {photosOf(r).length}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setRoom(r.slug)}
+                    className="flex min-w-0 flex-1 items-center gap-3 self-stretch text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold text-ink">{r.name}</span>
+                      <span className="block truncate text-xs text-ink/60">
+                        {[acLabel, capacity].filter(Boolean).join(", ")}
                       </span>
-                    )}
-                    {capacity && (
-                      <span className="absolute bottom-2 left-2 rounded-full bg-ink/70 px-2.5 py-0.5 text-xs font-medium text-cream-light backdrop-blur-sm">
-                        {capacity}
+                      <span className="mt-0.5 block text-sm">
+                        <span className="font-semibold text-sindoor">{r.priceNight}</span>
+                        <span className="text-ink/60"> / night</span>
                       </span>
-                    )}
-                  </figure>
-                  <div className="flex flex-1 flex-col p-3">
-                    <p className="font-serif text-base font-semibold text-ink">
-                      {r.name}
-                    </p>
-                    {acLabel && (
-                      <p className="text-xs font-medium text-ink/75">{acLabel} room</p>
-                    )}
-                    <p className="mt-auto pt-1 text-sm font-semibold text-gold-dark">
-                      {r.priceNight}{" "}
-                      <span className="font-normal text-ink/75">/ night</span>
-                    </p>
-                  </div>
-                </button>
+                    </span>
+                    <span
+                      className={cn(
+                        "mr-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border",
+                        on ? "border-emerald bg-emerald text-cream-light" : "border-ink/25"
+                      )}
+                      aria-hidden="true"
+                    >
+                      {on ? <Check className="h-3.5 w-3.5" /> : null}
+                    </span>
+                  </button>
+                </div>
               );
             })}
           </div>
-        </div>
+        </section>
 
-        {/* guest info */}
-        <div id="your-details" ref={detailsRef} className="scroll-mt-28 rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft">
-          <h2 className="font-serif text-xl font-semibold text-emerald">
-            Your Information
-          </h2>
-          {search.get("checkin") && checkIn && checkOut ? (
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-emerald">
-              <Check className="h-4 w-4" /> {selectedRoom.name} · {checkIn} → {checkOut} — just add your details below.
-            </p>
-          ) : null}
+        {/* 3. Your details */}
+        <section id="your-details" ref={detailsRef} className={cn(card, "scroll-mt-28")}>
+          <StepTitle n={3}>Your details</StepTitle>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80">
-              Full Name
-              <input
-                ref={nameRef}
-                required
-                autoComplete="name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                className={inputCls}
-                placeholder="Your name"
-              />
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+              Full name
+              <input ref={nameRef} required autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Your name" />
             </label>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink/80">
-              Phone Number
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+              Mobile number
               <input
                 ref={phoneRef}
                 required
@@ -438,172 +418,144 @@ export function BookingForm({
                 }}
                 aria-invalid={phoneError ? true : undefined}
                 className={cn(inputCls, phoneError && "border-red-400 ring-1 ring-red-300")}
-                placeholder="10-digit mobile number"
+                placeholder="10-digit number"
               />
               {phoneError ? <span role="alert" className="text-xs font-medium text-red-600">{phoneError}</span> : null}
             </label>
-          </div>
-          <label className="mt-4 flex flex-col gap-1.5 text-sm font-medium text-ink/80">
-            Email Address
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className={inputCls}
-              placeholder="you@example.com"
-            />
-          </label>
-          <label className="mt-4 flex flex-col gap-1.5 text-sm font-medium text-ink/80">
-            Additional Notes
-            <textarea
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              className={inputCls}
-              placeholder="Any special request, arrival time, taxi assistance…"
-            />
-          </label>
-        </div>
-
-        <div className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft">
-          <h2 className="font-serif text-xl font-semibold text-emerald">
-            Payment Option
-          </h2>
-          <div className="mt-4 grid gap-3">
-            <label className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-all",
-              paymentMode === "online"
-                ? "border-emerald bg-emerald/5 shadow-card ring-2 ring-emerald/30"
-                : "border-gold/30 hover:border-gold"
-            )}>
-              <input
-                type="radio"
-                name="paymentMode"
-                value="online"
-                checked={paymentMode === "online"}
-                onChange={() => setPaymentMode("online")}
-                className="accent-emerald"
-              />
-              <div>
-                <p className="font-semibold text-ink">Pay ₹{siteConfig.advanceAmount} Advance (Online)</p>
-                <p className="text-xs text-ink/75">Confirm your booking instantly via Razorpay. Remaining amount at check-in.</p>
-              </div>
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink sm:col-span-2">
+              <span>Email <span className="font-normal text-ink/50">(optional)</span></span>
+              <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="you@example.com" />
             </label>
-            <label className={cn(
-              "flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition-all",
-              paymentMode === "pay_at_homestay"
-                ? "border-emerald bg-emerald/5 shadow-card ring-2 ring-emerald/30"
-                : "border-gold/30 hover:border-gold"
-            )}>
-              <input
-                type="radio"
-                name="paymentMode"
-                value="pay_at_homestay"
-                checked={paymentMode === "pay_at_homestay"}
-                onChange={() => setPaymentMode("pay_at_homestay")}
-                className="accent-emerald"
-              />
-              <div>
-                <p className="font-semibold text-ink">Pay at Villa</p>
-                <p className="text-xs text-ink/75">Request a booking and pay when you arrive. Subject to confirmation.</p>
-              </div>
+            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink sm:col-span-2">
+              <span>Anything we should know? <span className="font-normal text-ink/50">(optional)</span></span>
+              <textarea rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} className={cn(inputCls, "resize-y")} placeholder="Arrival time, a taxi from the station, an extra bed…" />
             </label>
           </div>
-        </div>
+        </section>
 
-        {submitError ? (
-          <p
-            ref={submitErrorRef}
-            role="alert"
-            className="flex scroll-mt-28 items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
-          >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            {submitError}
-          </p>
-        ) : null}
-
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Button type="submit" variant="primary" className="flex-1" disabled={submitting}>
-            {submitting ? "Processing..." : <><CalendarCheck className="h-4 w-4" /> Book Now</>}
-          </Button>
-          <Button asChild variant="gold" className="flex-1">
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-                waMessage
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="h-4 w-4" /> Book on WhatsApp
-            </a>
-          </Button>
-        </div>
-        <p className="text-center text-xs text-ink/75">
-          Choose <span className="font-medium text-ink/80">Pay at Villa</span>{" "}
-          to request a booking with no advance, or pay a ₹
-          {siteConfig.advanceAmount} advance online to confirm instantly. We
-          &apos;ll always reach out over a call or WhatsApp to finalise details.
-        </p>
+        {/* 4. Payment */}
+        <section className={card}>
+          <StepTitle n={4}>Payment</StepTitle>
+          <div role="radiogroup" aria-label="Payment" className="mt-4 grid gap-2.5 sm:grid-cols-2">
+            {[
+              { id: "pay_at_homestay", title: "Pay at the villa", sub: "No advance. We call you to confirm." },
+              { id: "online", title: `Pay ₹${advance} now`, sub: "Confirmed instantly. The rest at check-in." },
+            ].map((o) => {
+              const on = paymentMode === o.id;
+              return (
+                <label
+                  key={o.id}
+                  className={cn(
+                    "flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold",
+                    on ? "border-emerald bg-[#FBF3F1]" : "border-ink/10 hover:border-ink/25"
+                  )}
+                >
+                  <input type="radio" name="paymentMode" value={o.id} checked={on} onChange={() => setPaymentMode(o.id)} className="mt-1 accent-emerald" />
+                  <span>
+                    <span className="block font-semibold text-ink">{o.title}</span>
+                    <span className="block text-sm text-ink/65">{o.sub}</span>
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </section>
       </div>
 
-      {/* RIGHT — live summary */}
-      <aside className="lg:sticky lg:top-24">
-        <div className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-card">
-          <h2 className="font-serif text-xl font-semibold text-emerald">
-            Your Booking Summary
-          </h2>
-          <figure className="relative mt-4 aspect-[16/10] overflow-hidden rounded-xl border border-gold/30">
-            <Image
-              src={selectedRoom.image}
-              alt={selectedRoom.alt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 33vw"
-              placeholder="blur"
-              blurDataURL={BLUR_DATA_URL}
-              className="object-cover"
-            />
-          </figure>
+      {/* RIGHT — summary and the one button */}
+      <aside className="min-w-0 lg:sticky lg:top-24">
+        <div className={card}>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setViewing(selectedRoom)}
+              aria-label={`See photos of ${selectedRoom.name}`}
+              className="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg bg-cream-alt focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <Image src={selectedRoom.image} alt={selectedRoom.alt} fill sizes="80px" placeholder="blur" blurDataURL={BLUR_DATA_URL} className="object-cover" />
+            </button>
+            <div className="min-w-0">
+              <p className="truncate font-serif text-[1.4rem] font-semibold leading-tight text-ink">{selectedRoom.name}</p>
+              <p className="text-sm text-ink/60">{selectedRoom.priceNight} / night</p>
+            </div>
+          </div>
 
-          <dl className="mt-5 space-y-3 text-sm">
-            <Row label="Room" value={selectedRoom.name} />
-            <Row label="Rate" value={`${selectedRoom.priceNight} / night`} />
-            <Row label="Check In" value={checkIn || "—"} />
-            <Row label="Check Out" value={checkOut || "—"} />
+          <dl className="mt-5 space-y-2.5 border-t border-ink/[0.07] pt-4 text-[0.95rem]">
+            <Row label="Check-in" value={niceDate(checkIn)} />
+            <Row label="Check-out" value={niceDate(checkOut)} />
             <Row label="Guests" value={guests} />
-            <Row label="Nights" value={nights > 0 ? `${nights} Night${nights > 1 ? 's' : ''}` : "—"} />
-            <Row label="Total" value={totalPrice > 0 ? `₹${totalPrice.toLocaleString('en-IN')}` : "—"} highlight />
+            {nights > 0 ? <Row label={`${selectedRoom.priceNight} x ${nights} night${nights > 1 ? "s" : ""}`} value={`₹${totalPrice.toLocaleString("en-IN")}`} /> : null}
           </dl>
 
-          <div className="mt-5 border-t border-gold/30 pt-4">
-            <h3 className="font-serif text-base font-semibold text-emerald">
-              Why Book Direct?
-            </h3>
-            <ul className="mt-3 space-y-2 text-sm text-ink/75">
-              <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald" /> Best price, no
-                middlemen
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald" /> Flexible check-in
-                assistance
-              </li>
-              <li className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-emerald" /> Direct support before
-                & during stay
-              </li>
-            </ul>
+          <div className="mt-4 flex items-baseline justify-between border-t border-ink/[0.07] pt-4">
+            <span className="font-semibold text-ink">Total</span>
+            <span className="font-serif text-[1.6rem] font-semibold text-ink">{totalPrice > 0 ? `₹${totalPrice.toLocaleString("en-IN")}` : "—"}</span>
           </div>
+          {totalPrice > 0 ? (
+            <p className="mt-1 text-right text-sm text-ink/60">
+              {online
+                ? `₹${advance} now, ₹${Math.max(0, totalPrice - advance).toLocaleString("en-IN")} at check-in`
+                : "Pay at the villa when you arrive"}
+            </p>
+          ) : null}
+
+          {submitError ? (
+            <p ref={submitErrorRef} role="alert" className="mt-4 flex scroll-mt-28 items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm font-medium text-red-700">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              {submitError}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald text-base font-semibold text-cream-light transition-colors hover:bg-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-70"
+          >
+            {submitting ? "Sending…" : online ? `Pay ₹${advance} and book` : "Request booking"}
+          </button>
+          <a
+            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 flex h-11 w-full items-center justify-center gap-2 rounded-full border border-emerald/70 text-sm font-semibold text-ink transition-colors hover:bg-[#F6E4E1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" /> Book on WhatsApp instead
+          </a>
+          <p className="mt-3 text-center text-xs text-ink/55">Free cancellation up to 24 hours before check-in.</p>
         </div>
       </aside>
+
+      <PhotoViewer
+        open={viewing !== null}
+        title={viewing?.name ?? ""}
+        photos={viewing ? photosOf(viewing) : []}
+        onClose={() => setViewing(null)}
+      />
     </form>
   );
 }
 
-function Row({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
+/** A numbered step: the form really is done in this order. */
+function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <div className={cn("flex items-center justify-between gap-3", highlight && "border-t border-gold/30 pt-3 mt-1")}>
-      <dt className={cn("text-ink/75", highlight && "font-semibold text-ink")}>{label}</dt>
-      <dd className={cn("font-medium text-ink", highlight && "text-lg text-emerald")}>{value}</dd>
+    <h2 className="flex items-center gap-2.5 font-serif text-[1.4rem] font-semibold leading-tight text-ink">
+      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-emerald font-sans text-xs font-semibold text-cream-light">{n}</span>
+      {children}
+    </h2>
+  );
+}
+
+/** "2026-12-20" → "Sun, 20 Dec"; empty stays a dash. */
+function niceDate(d: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return "—";
+  return new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+}
+
+function Row({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <dt className="text-ink/65">{label}</dt>
+      <dd className="font-medium text-ink">{value}</dd>
     </div>
   );
 }

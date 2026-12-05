@@ -90,7 +90,7 @@ export function Hero({
   return (
     <section
       id="home"
-      className="relative isolate overflow-hidden bg-[#fbf7ed]"
+      className="relative isolate overflow-hidden bg-[#FBF6EE]"
       aria-labelledby="hero-heading"
     >
       {/* Pichwai-inspired sunrise, birds and foliage wash across the top. */}
@@ -109,7 +109,7 @@ export function Hero({
         <div className="mx-auto max-w-xl animate-fade-up text-center lg:col-start-1 lg:row-start-2 lg:mx-0 lg:max-w-none lg:text-left">
           <h1
             id="hero-heading"
-            className="text-balance font-serif text-[2.5rem] font-bold leading-[1.03] tracking-[-0.03em] text-emerald sm:text-[3.4rem] lg:text-[3.6rem] xl:text-[4rem]"
+            className="text-balance font-serif text-[2.5rem] font-bold leading-[1.03] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.6rem] xl:text-[4rem]"
           >
             Stay close to Shrinathji.
             <span className="mt-1.5 block font-medium italic text-gold-dark">
@@ -141,7 +141,7 @@ export function Hero({
             Prefer to talk?{" "}
             <a
               href={telHref}
-              className="inline-flex items-center gap-1.5 font-semibold text-emerald underline decoration-gold/60 decoration-2 underline-offset-4 transition-colors hover:decoration-emerald focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+              className="inline-flex items-center gap-1.5 font-semibold text-ink underline decoration-gold/60 decoration-2 underline-offset-4 transition-colors hover:decoration-emerald focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
               Call {formatPhone(phone)}
@@ -168,7 +168,7 @@ export function Hero({
             />
 
             <div
-              className="relative aspect-[4/4.3] overflow-hidden bg-cream-alt shadow-[0_30px_60px_-30px_rgba(30,74,60,0.45)] sm:aspect-[5/4.6] lg:aspect-auto lg:h-[clamp(420px,calc(100svh-290px),600px)]"
+              className="relative aspect-[4/4.3] overflow-hidden bg-cream-alt shadow-[0_30px_60px_-30px_rgba(110,31,34,0.45)] sm:aspect-[5/4.6] lg:aspect-auto lg:h-[clamp(420px,calc(100svh-290px),600px)]"
               style={{ borderRadius: ARCH }}
             >
               {HERO_SLIDES.map((photo, i) => {
@@ -198,7 +198,7 @@ export function Hero({
               })}
 
               <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#132a20]/80 via-[#132a20]/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#321312]/80 via-[#321312]/35 to-transparent"
                 aria-hidden="true"
               />
 
@@ -206,7 +206,7 @@ export function Hero({
                 className="absolute bottom-4 right-5 text-right text-white sm:bottom-5 sm:right-6"
                 aria-live="polite"
               >
-                <span className="block font-serif text-lg font-semibold leading-tight sm:text-xl">
+                <span className="block font-sans text-lg font-semibold leading-tight sm:text-xl">
                   {current.label}
                 </span>
                 <span className="text-xs font-medium tabular-nums text-white/80">
@@ -216,7 +216,7 @@ export function Hero({
             </div>
 
             {/* Temple distance — the main reason pilgrims choose us. */}
-            <p className="absolute -bottom-5 left-4 flex items-center gap-2.5 rounded-full border border-gold/40 bg-cream-light py-2 pl-2 pr-4 text-sm font-semibold text-emerald shadow-card sm:left-6">
+            <p className="absolute -bottom-5 left-4 flex items-center gap-2.5 rounded-full border border-gold/40 bg-cream-light py-2 pl-2 pr-4 text-sm font-semibold text-ink shadow-card sm:left-6">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald text-cream-light">
                 <Footprints className="h-4 w-4" aria-hidden="true" />
               </span>
@@ -240,7 +240,7 @@ export function Hero({
                   aria-label={`Show photo: ${photo.label}`}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "relative h-14 w-[4.6rem] shrink-0 snap-start overflow-hidden rounded-xl bg-cream-alt outline-none ring-offset-2 ring-offset-[#fbf7ed] transition-[opacity,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-gold sm:aspect-[4/3] sm:h-auto sm:w-full",
+                    "relative h-14 w-[4.6rem] shrink-0 snap-start overflow-hidden rounded-xl bg-cream-alt outline-none ring-offset-2 ring-offset-[#FBF6EE] transition-[opacity,box-shadow,transform] duration-200 focus-visible:ring-2 focus-visible:ring-gold sm:aspect-[4/3] sm:h-auto sm:w-full",
                     active
                       ? "opacity-100 ring-2 ring-emerald"
                       : "opacity-60 hover:-translate-y-0.5 hover:opacity-100"
@@ -264,11 +264,11 @@ export function Hero({
         <dl className="mx-auto grid w-full max-w-sm animate-fade-up grid-cols-2 border-y border-gold/30 py-4 text-center [animation-delay:200ms] lg:col-start-1 lg:row-start-3 lg:mx-0 lg:max-w-[22rem] lg:text-left">
           <div className="px-2 lg:pl-0">
             <dt className="text-xs font-medium text-ink/80">Check-in</dt>
-            <dd className="mt-0.5 font-serif text-lg font-semibold text-emerald sm:text-xl">{siteConfig.checkInTime}</dd>
+            <dd className="mt-0.5 font-sans text-lg font-semibold text-ink sm:text-xl">{siteConfig.checkInTime}</dd>
           </div>
           <div className="border-l border-gold/25 px-2 lg:pl-6">
             <dt className="text-xs font-medium text-ink/80">Check-out</dt>
-            <dd className="mt-0.5 font-serif text-lg font-semibold text-emerald sm:text-xl">{siteConfig.checkOutTime}</dd>
+            <dd className="mt-0.5 font-sans text-lg font-semibold text-ink sm:text-xl">{siteConfig.checkOutTime}</dd>
           </div>
         </dl>
       </div>

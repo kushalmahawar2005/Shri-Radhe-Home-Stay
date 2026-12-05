@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Suspense } from "react";
-import { SectionHeading } from "@/components/section-heading";
-import { Icon } from "@/components/icon";
 import { BookingForm } from "@/components/booking-form";
-import { bookingPerks } from "@/lib/site-config";
+import { siteConfig } from "@/lib/site-config";
 import { breadcrumbSchema } from "@/lib/seo";
 import { Schema } from "@/components/json-ld";
 import {
@@ -45,28 +42,14 @@ export default async function BookingPage() {
         ])}
       />
 
-      <section className="relative overflow-hidden bg-cream-gradient py-5 sm:py-8 lg:py-20">
-        <Image
-          src="/rangoli.png"
-          alt=""
-          aria-hidden="true"
-          width={220}
-          height={220}
-          className="pointer-events-none absolute right-8 top-1/2 hidden h-auto w-48 -translate-y-1/2 opacity-90 lg:block xl:w-60"
-        />
-        <div className="container relative">
-          <SectionHeading
-            as="h1"
-            eyebrow="Reserve Your Room"
-            title="Book Your Stay in Nathdwara"
-            highlight="Book"
-            subtitle="Experience comfort, devotion and warm hospitality at Shri Radha Villa Stay, Nathdwara."
-          />
-        </div>
-      </section>
-
-      <section className="bg-cream py-5 sm:py-8 lg:py-16">
+      <section className="bg-cream pb-16 pt-6 sm:pt-8 lg:pb-20">
         <div className="container">
+          <header className="mx-auto mb-6 max-w-2xl text-center">
+            <h1 className="font-serif text-[2.2rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">Book your stay</h1>
+            <p className="mt-1.5 text-base text-ink/75">
+              Four quick steps. Pay at the villa, or pay ₹{siteConfig.advanceAmount} now to confirm instantly.
+            </p>
+          </header>
           <Suspense fallback={<div className="h-40" />}>
             <BookingForm
               rooms={rooms}
@@ -75,24 +58,6 @@ export default async function BookingPage() {
               whatsappNumber={contact.phones.e164Primary.replace("+", "")}
             />
           </Suspense>
-        </div>
-      </section>
-
-      {/* trust badges */}
-      <section className="bg-cream-alt py-5 sm:py-8 lg:py-14">
-        <div className="container grid grid-cols-2 gap-4 lg:grid-cols-4">
-          {bookingPerks.map((p) => (
-            <div
-              key={p.title}
-              className="flex flex-col items-center gap-2 rounded-2xl border border-gold/30 bg-cream-light px-5 py-6 text-center shadow-soft"
-            >
-              <Icon name={p.icon} className="h-7 w-7 text-gold-dark" />
-              <h3 className="font-serif text-base font-semibold text-emerald">
-                {p.title}
-              </h3>
-              <p className="text-xs text-ink/75">{p.sub}</p>
-            </div>
-          ))}
         </div>
       </section>
     </>

@@ -45,7 +45,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
               "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition",
               active
                 ? "bg-emerald text-cream-light"
-                : "text-ink/80 hover:bg-emerald/10 hover:text-emerald"
+                : "text-ink/80 hover:bg-emerald/10 hover:text-ink"
             )}
           >
             <item.icon className="h-4 w-4" />
@@ -63,7 +63,7 @@ function AccountActions({ email }: { email: string }) {
       <Link
         href="/"
         target="_blank"
-        className="mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink/80 transition hover:bg-emerald/10 hover:text-emerald"
+        className="mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink/80 transition hover:bg-emerald/10 hover:text-ink"
       >
         <ExternalLink className="h-4 w-4" />
         View website
@@ -91,7 +91,7 @@ export function AdminSidebar({ email }: { email: string }) {
   return (
     <>
       <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between border-b border-gold/20 bg-cream-light px-4 shadow-sm md:hidden">
-        <Link href="/admin" className="font-serif text-lg font-bold text-emerald">
+        <Link href="/admin" className="font-serif text-lg font-bold text-ink">
           Shri Radha <span className="font-sans text-xs font-medium text-ink/75">Admin</span>
         </Link>
         <button
@@ -99,7 +99,7 @@ export function AdminSidebar({ email }: { email: string }) {
           onClick={() => setOpen(true)}
           aria-label="Open admin menu"
           aria-expanded={open}
-          className="flex h-11 w-11 items-center justify-center rounded-lg text-emerald hover:bg-emerald/10"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:bg-emerald/10"
         >
           <Menu className="h-6 w-6" />
         </button>
@@ -107,7 +107,7 @@ export function AdminSidebar({ email }: { email: string }) {
 
       <aside className="hidden w-60 shrink-0 flex-col border-r border-gold/20 bg-cream-light md:flex">
         <div className="border-b border-gold/20 px-5 py-5">
-          <p className="font-serif text-lg font-bold text-emerald">Shri Radha</p>
+          <p className="font-serif text-lg font-bold text-ink">Shri Radha</p>
           <p className="text-xs text-ink/75">Admin panel</p>
         </div>
         <NavLinks />
@@ -125,7 +125,7 @@ export function AdminSidebar({ email }: { email: string }) {
           <aside className="relative flex h-full w-[min(20rem,85vw)] flex-col bg-cream-light shadow-2xl">
             <div className="flex items-center justify-between border-b border-gold/20 px-5 py-4">
               <div>
-                <p className="font-serif text-lg font-bold text-emerald">Shri Radha</p>
+                <p className="font-serif text-lg font-bold text-ink">Shri Radha</p>
                 <p className="text-xs text-ink/75">Admin panel</p>
               </div>
               <button

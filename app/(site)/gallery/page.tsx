@@ -7,6 +7,7 @@ import { Schema } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 import { InvitationBand } from "@/components/heritage";
 import { GalleryGrid } from "@/components/gallery-grid";
+import { siteConfig } from "@/lib/site-config";
 
 export const revalidate = 3600;
 
@@ -41,11 +42,24 @@ export default async function GalleryPage() {
         ])}
       />
 
-      <section className="bg-cream pb-10 pt-6 sm:pt-10 md:pb-16">
+      <section className="bg-cream pb-16 pt-6 sm:pt-8 lg:pb-20">
         <div className="container">
-          {/* No visible page title: the room names lead. Kept for search engines and screen readers. */}
-          <h1 className="sr-only">Room photos of all {rooms.length} rooms at Shri Radha Villa Stay</h1>
-          <GalleryGrid images={images} />
+          <header className="mx-auto max-w-2xl text-center">
+            <h1 className="font-serif text-[2.2rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">Room photos</h1>
+            <p className="mt-1.5 text-base text-ink/75">
+              Real photos of all {rooms.length} rooms, taken at the villa. {images.length} photos in all.
+            </p>
+          </header>
+          <GalleryGrid
+            images={images}
+            rooms={rooms.map((r) => ({
+              name: r.name,
+              slug: r.slug,
+              priceNight: r.priceNight,
+              guests: r.guests,
+              ac: r.features.some((f) => f.trim().toLowerCase() === "ac"),
+            }))}
+          />
         </div>
       </section>
 
@@ -53,12 +67,12 @@ export default async function GalleryPage() {
       <section className="bg-cream-alt py-10 sm:py-14 md:py-16">
         <div className="container">
           <InvitationBand
-            title="Capture Memories, Cherish Moments"
-            text="Experience peace, devotion and comfort at Shri Radha Villa Stay."
+            title="Liked a room? Hold your dates."
+            text={`Send your dates on WhatsApp, or book online with a ₹${siteConfig.advanceAmount} advance.`}
             actions={
               <>
                 <Button asChild variant="white">
-                  <Link href="/booking">Book Your Stay</Link>
+                  <Link href="/booking">Book your stay</Link>
                 </Button>
                 <Button asChild variant="gold">
                   <a href={contact.links.whatsappPrimary} target="_blank" rel="noopener noreferrer">

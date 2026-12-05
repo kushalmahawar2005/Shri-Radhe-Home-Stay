@@ -1,7 +1,7 @@
 "use client";
 
 import { OtaCompare } from "@/components/ota-compare";
-import { useState, useTransition, type PointerEvent } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -56,13 +56,6 @@ function optionsFor(capacity: string) {
   });
 }
 
-/** The brand button: a soft highlight follows the pointer across it. */
-function glow(e: PointerEvent<HTMLButtonElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
-}
-
 /**
  * Booking card for the room page: nightly rate (or the total once dates are
  * picked), dates, guests, then a live availability check. Only when the room
@@ -113,7 +106,10 @@ export function AvailabilityCard({
       setResult({ status: "booked", alternatives: [] });
     }
     startCheck(async () => {
-      setResult(await checkRoomAvailability({ roomSlug: room.slug, checkIn, checkOut }));
+      const answer = await checkRoomAvailability({ roomSlug: room.slug, checkIn, checkOut });
+      setResult(answer);
+      // Free (or no live calendar to ask): go straight on to the booking form.
+      if (answer.status === "available" || answer.status === "unknown") continueBooking();
     });
   }
 
@@ -130,12 +126,12 @@ export function AvailabilityCard({
 
   return (
     <div className="flex flex-col gap-6 text-ui">
-      {/* Perks */}
-      {/* Phones and tablets: the perks side by side in a row that swipes, like an app's offer cards.
+      {/* Perks, after the booking card so dates and price come first.
+          Phones and tablets: the perks side by side in a row that swipes, like an app's offer cards.
           Desktop sidebar: one card with the perks listed. */}
-      <div className="lg:rounded-[16px] lg:border lg:border-ui-line lg:bg-cream-light lg:px-5 lg:pb-1 lg:pt-4 lg:shadow-float">
+      <div className="order-last lg:rounded-[16px] lg:border lg:border-ui-line lg:bg-cream-light lg:px-5 lg:pb-1 lg:pt-4 lg:shadow-float">
         <p className="font-serif text-[22px] font-bold leading-none">
-          Offers <em className="ui-text-sheen font-semibold text-gold-dark">for you</em>
+          Offers for you
         </p>
         <div className="-mx-5 mt-3 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-0 lg:block lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
           {PERKS.map((p, i) => (
@@ -143,7 +139,7 @@ export function AvailabilityCard({
               key={p.title}
               className={`flex w-[68%] shrink-0 snap-start flex-col gap-2 rounded-[14px] border border-ui-line bg-cream-light p-3.5 shadow-soft sm:w-[42%] lg:w-auto lg:flex-row lg:items-center lg:gap-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none ${i ? "lg:border-t lg:border-ui-hair" : ""}`}
             >
-              <p.icon className="h-7 w-7 shrink-0 text-emerald" strokeWidth={1.5} aria-hidden="true" />
+              <p.icon className="h-7 w-7 shrink-0 text-ink" strokeWidth={1.5} aria-hidden="true" />
               <p className="text-[15px] leading-snug">
                 <span className="font-serif text-lg font-bold leading-tight">{p.title}</span>
                 <span className="block text-[13px] text-ui-muted">{p.body}</span>
@@ -159,12 +155,12 @@ export function AvailabilityCard({
         <p className="flex flex-wrap items-baseline gap-x-1.5">
           {nights ? (
             <>
-              <span className="font-serif text-[30px] font-bold leading-none text-emerald underline decoration-gold/60 underline-offset-4">{rupees(total)}</span>
+              <span className="font-serif text-[30px] font-bold leading-none text-ink underline decoration-gold/60 underline-offset-4">{rupees(total)}</span>
               <span className="text-base">for {nights} night{nights === 1 ? "" : "s"}</span>
             </>
           ) : (
             <>
-              <span className="ui-text-sheen font-serif text-[30px] font-bold leading-none text-emerald">{room.priceNight}</span>
+              <span className="font-serif text-[30px] font-bold leading-none text-sindoor">{room.priceNight}</span>
               <span className="text-base">night</span>
             </>
           )}
@@ -247,13 +243,12 @@ export function AvailabilityCard({
 
         <button
           type="button"
-          onPointerMove={glow}
           onClick={ready ? () => continueBooking() : check}
           disabled={checking}
-          className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[radial-gradient(circle_at_var(--x,50%)_var(--y,50%),#2F7A62_0%,#1E4A3C_55%,#163528_100%)] text-base font-semibold text-white transition-[transform,filter] active:scale-[0.98] disabled:opacity-70"
+          className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-emerald text-base font-semibold text-cream-light transition-colors hover:bg-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 disabled:opacity-70"
         >
           {checking ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : null}
-          {ready ? "Reserve" : checking ? "Checking…" : "Check availability"}
+          {checking ? "Checking…" : ready ? "Reserve" : "Check availability"}
         </button>
         <p className="mt-3 text-center text-sm">You won&apos;t be charged yet</p>
 
@@ -269,7 +264,7 @@ export function AvailabilityCard({
             </div>
             <div className="flex justify-between border-t border-ui-hair pt-5 font-semibold">
               <dt className="font-serif text-xl font-bold">Total</dt>
-              <dd className="font-serif text-xl font-bold text-emerald">{rupees(total)}</dd>
+              <dd className="font-serif text-xl font-bold text-ink">{rupees(total)}</dd>
             </div>
           </dl>
         ) : null}
@@ -278,7 +273,7 @@ export function AvailabilityCard({
           href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 flex h-12 items-center justify-center gap-2 rounded-[10px] border border-gold text-[15px] font-semibold text-emerald transition hover:bg-gold/10"
+          className="mt-6 flex h-12 items-center justify-center gap-2 rounded-[10px] border border-gold text-[15px] font-semibold text-ink transition hover:bg-gold/10"
         >
           <MessageCircle className="h-[18px] w-[18px] text-[#25D366]" aria-hidden="true" /> Ask on WhatsApp
         </a>

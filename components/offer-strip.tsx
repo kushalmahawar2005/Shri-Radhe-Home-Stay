@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 /** Real perks of booking here, never invented discounts. */
 const OFFERS: { lead: string; rest: string; tone: string }[] = [
-  { lead: `₹${siteConfig.advanceAmount}`, rest: "to confirm your booking", tone: "text-emerald" },
+  { lead: `₹${siteConfig.advanceAmount}`, rest: "to confirm your booking", tone: "text-sindoor" },
   { lead: "Free", rest: "tea, coffee & milk in every room", tone: "text-gold-dark" },
-  { lead: "Free cancellation", rest: "up to 24 hours before check-in", tone: "text-emerald" },
+  { lead: "Free cancellation", rest: "up to 24 hours before check-in", tone: "text-ink" },
   { lead: "Best price", rest: "when you book with us", tone: "text-gold-dark" },
-  { lead: siteConfig.templeWalkTime, rest: "to Shrinathji Temple", tone: "text-emerald" },
+  { lead: siteConfig.templeWalkTime, rest: "to Shrinathji Temple", tone: "text-ink" },
 ];
 
 /** A small lotus used to separate the offers. */
@@ -47,7 +47,7 @@ export function OfferStrip({ className }: { className?: string }) {
       )}
     >
       <p className="relative z-10 flex shrink-0 items-center gap-2 rounded-full bg-emerald py-2 pl-4 pr-5 text-sm font-semibold text-cream-light">
-        <svg viewBox="0 0 24 24" className="offer-twinkle h-4 w-4 text-[#f1d58c]" fill="currentColor" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="offer-twinkle h-4 w-4 text-[#F6D592]" fill="currentColor" aria-hidden="true">
           <path d="M12 2 L13.8 9.2 L21 11 L13.8 12.8 L12 20 L10.2 12.8 L3 11 L10.2 9.2 Z" />
         </svg>
         Offers

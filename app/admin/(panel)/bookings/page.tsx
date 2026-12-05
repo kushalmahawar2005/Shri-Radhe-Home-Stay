@@ -46,7 +46,7 @@ function whatsappUrl(phone: string) {
 
 const STATUS: Record<string, { label: string; badge: string }> = {
   pending: { label: "New request", badge: "bg-amber-100 text-amber-800" },
-  confirmed: { label: "Confirmed", badge: "bg-emerald/10 text-emerald" },
+  confirmed: { label: "Confirmed", badge: "bg-emerald/10 text-ink" },
   checked_in: { label: "Staying now", badge: "bg-emerald text-white" },
   checked_out: { label: "Stay complete", badge: "bg-ink/10 text-ink/80" },
   cancelled: { label: "Cancelled", badge: "bg-red-100 text-red-700" },
@@ -180,13 +180,13 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-sm font-semibold text-emerald">Guest communication</p>
+        <p className="text-sm font-semibold text-ink">Guest communication</p>
         <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Bookings & messages</h1>
         <p className="mt-1 text-sm text-ink/75">Review requests, contact guests, and keep your inbox organized.</p>
       </header>
 
       {searchParams.updated ? (
-        <p role="status" className={`rounded-xl border px-4 py-3 text-sm font-medium ${UPDATED[searchParams.updated]?.error ? "border-red-200 bg-red-50 text-red-700" : "border-emerald/20 bg-emerald/10 text-emerald"}`}>
+        <p role="status" className={`rounded-xl border px-4 py-3 text-sm font-medium ${UPDATED[searchParams.updated]?.error ? "border-red-200 bg-red-50 text-red-700" : "border-emerald/20 bg-emerald/10 text-ink"}`}>
           {(UPDATED[searchParams.updated] ?? UPDATED.saved).text}
         </p>
       ) : null}
@@ -216,7 +216,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
           <div className="mt-4 space-y-3">
             {requests.length === 0 ? (
               <div className="rounded-2xl border border-gold/25 bg-cream-light p-7 text-center">
-                <CalendarRange className="mx-auto h-8 w-8 text-emerald/60" />
+                <CalendarRange className="mx-auto h-8 w-8 text-ink/60" />
                 <p className="mt-3 font-semibold text-ink">Nothing here right now</p>
                 <p className="mt-1 text-sm text-ink/75">New requests from your website will show up here.</p>
               </div>
@@ -244,16 +244,16 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
 
                 {/* Stay facts: one even line each on phones, two columns from tablet up. */}
                 <div className="mt-3 grid gap-2.5 rounded-xl bg-cream px-3 py-3 text-sm leading-5 text-ink/80 sm:mt-4 sm:grid-cols-2 sm:gap-3">
-                  <span className="flex items-start gap-2"><CalendarRange className="mt-0.5 h-4 w-4 shrink-0 text-emerald" /><span>{fmtDate(b.checkIn)} → {fmtDate(b.checkOut)} · {nights} night{nights === 1 ? "" : "s"}</span></span>
+                  <span className="flex items-start gap-2"><CalendarRange className="mt-0.5 h-4 w-4 shrink-0 text-ink" /><span>{fmtDate(b.checkIn)} → {fmtDate(b.checkOut)} · {nights} night{nights === 1 ? "" : "s"}</span></span>
                   <span className="flex items-start gap-2">
-                    <IndianRupee className="mt-0.5 h-4 w-4 shrink-0 text-emerald" />
+                    <IndianRupee className="mt-0.5 h-4 w-4 shrink-0 text-ink" />
                     <span>
                       {PAYMENT[b.paymentStatus] ?? "Pay at villa"}
                       {total && b.paymentStatus !== "settled" && b.paymentStatus !== "refunded" ? <> · <span className="whitespace-nowrap font-semibold text-ink">to collect ₹{Math.max(0, total - advance).toLocaleString("en-IN")}</span></> : null}
                     </span>
                   </span>
-                  {b.phone ? <a href={`tel:${b.phone}`} className="flex items-center gap-2 font-medium hover:text-emerald"><Phone className="h-4 w-4 shrink-0 text-emerald" />{b.phone}</a> : <span className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-emerald/50" />No phone number</span>}
-                  {b.email ? <a href={`mailto:${b.email}`} className="flex min-w-0 items-center gap-2 font-medium hover:text-emerald"><Mail className="h-4 w-4 shrink-0 text-emerald" /><span className="min-w-0 break-all">{b.email}</span></a> : null}
+                  {b.phone ? <a href={`tel:${b.phone}`} className="flex items-center gap-2 font-medium hover:text-ink"><Phone className="h-4 w-4 shrink-0 text-ink" />{b.phone}</a> : <span className="flex items-center gap-2"><Phone className="h-4 w-4 shrink-0 text-ink/50" />No phone number</span>}
+                  {b.email ? <a href={`mailto:${b.email}`} className="flex min-w-0 items-center gap-2 font-medium hover:text-ink"><Mail className="h-4 w-4 shrink-0 text-ink" /><span className="min-w-0 break-all">{b.email}</span></a> : null}
                 </div>
 
                 {b.notes ? <p className="mt-3 whitespace-pre-wrap rounded-xl border border-gold/15 bg-white px-3 py-2.5 text-sm text-ink/75">{b.notes}</p> : null}
@@ -271,7 +271,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
                   ) : null}
                   {b.status === "checked_in" ? (
                     <details className="basis-full rounded-xl border border-emerald/30 bg-white p-3 sm:basis-auto">
-                      <summary className="flex min-h-10 cursor-pointer items-center gap-2 text-sm font-semibold text-emerald"><LogOut className="h-4 w-4" />Check out</summary>
+                      <summary className="flex min-h-10 cursor-pointer items-center gap-2 text-sm font-semibold text-ink"><LogOut className="h-4 w-4" />Check out</summary>
                       <form action={bookingStepAction} className="mt-2 flex flex-col gap-2">
                         <input type="hidden" name="id" value={b.id} />
                         <input type="hidden" name="step" value="check_out" />
@@ -289,8 +289,8 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
                   ) : null}
                   {b.phone ? (
                     <>
-                      <a href={`tel:${b.phone}`} className={`${buttonBase} border-emerald/30 text-emerald`}><Phone className="h-4 w-4" />Call</a>
-                      <a href={whatsappUrl(b.phone)} target="_blank" rel="noreferrer" className={`${buttonBase} border-emerald/30 text-emerald`}><MessageCircle className="h-4 w-4" />WhatsApp</a>
+                      <a href={`tel:${b.phone}`} className={`${buttonBase} border-emerald/30 text-ink`}><Phone className="h-4 w-4" />Call</a>
+                      <a href={whatsappUrl(b.phone)} target="_blank" rel="noreferrer" className={`${buttonBase} border-emerald/30 text-ink`}><MessageCircle className="h-4 w-4" />WhatsApp</a>
                     </>
                   ) : null}
                   {b.status === "confirmed" && started ? (
@@ -336,7 +336,7 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
           <div className="mt-4 space-y-3">
             {messages.length === 0 ? (
               <div className="rounded-2xl border border-gold/25 bg-cream-light p-7 text-center">
-                <MailOpen className="mx-auto h-8 w-8 text-emerald/60" />
+                <MailOpen className="mx-auto h-8 w-8 text-ink/60" />
                 <p className="mt-3 font-semibold text-ink">No messages here</p>
                 <p className="mt-1 text-sm text-ink/75">Website enquiries will appear here.</p>
               </div>
@@ -353,10 +353,10 @@ export default async function BookingsPage({ searchParams }: { searchParams: Sea
                 </div>
                 <p className="mt-3 whitespace-pre-wrap rounded-xl bg-cream p-3 text-sm leading-6 text-ink/75">{m.message}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
-                  {m.phone ? <a href={`tel:${m.phone}`} className={`${buttonBase} border-emerald/30 text-emerald`}><Phone className="h-4 w-4" />Call</a> : null}
+                  {m.phone ? <a href={`tel:${m.phone}`} className={`${buttonBase} border-emerald/30 text-ink`}><Phone className="h-4 w-4" />Call</a> : null}
                   {m.phone ? <a href={whatsappUrl(m.phone)} target="_blank" rel="noreferrer" className={`${buttonBase} border-emerald bg-emerald text-white`}><MessageCircle className="h-4 w-4" />WhatsApp</a> : null}
                   {m.email ? <a href={`mailto:${m.email}`} className={`${buttonBase} border-gold/40 text-ink/80`}><Mail className="h-4 w-4" />Email</a> : null}
-                  {m.status !== "read" ? <form action={setMessageStatusAction} className="contents"><input type="hidden" name="id" value={m.id} /><input type="hidden" name="status" value="read" /><button className={`${buttonBase} border-emerald/30 text-emerald`}><MailOpen className="h-4 w-4" />Mark as read</button></form> : null}
+                  {m.status !== "read" ? <form action={setMessageStatusAction} className="contents"><input type="hidden" name="id" value={m.id} /><input type="hidden" name="status" value="read" /><button className={`${buttonBase} border-emerald/30 text-ink`}><MailOpen className="h-4 w-4" />Mark as read</button></form> : null}
                   {m.status !== "archived" ? <form action={setMessageStatusAction} className="contents"><input type="hidden" name="id" value={m.id} /><input type="hidden" name="status" value="archived" /><button className={`${buttonBase} border-gold/40 text-ink/80`}><Archive className="h-4 w-4" />Archive</button></form> : null}
                   <form action={deleteMessageAction} className="contents"><input type="hidden" name="id" value={m.id} /><ConfirmButton message="Permanently delete this message?" className={`${buttonBase} border-red-200 text-red-700`}><Trash2 className="h-4 w-4" />Delete</ConfirmButton></form>
                 </div>

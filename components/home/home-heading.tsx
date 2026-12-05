@@ -19,6 +19,7 @@ export function HomeHeading({
   hindiClassName,
   divider = true,
   dividerOnTop = false,
+  as: Tag = "h2",
 }: {
   id?: string;
   hindi?: string;
@@ -35,6 +36,8 @@ export function HomeHeading({
   divider?: boolean;
   /** Put a larger creeper border above the heading instead of below it. */
   dividerOnTop?: boolean;
+  /** Heading level: h1 when the section opens its own page. */
+  as?: "h1" | "h2";
 }) {
   const dark = tone === "dark";
   const creeper = (top: boolean) => (
@@ -52,11 +55,11 @@ export function HomeHeading({
     <div className={cn(align === "center" ? "mx-auto text-center" : "text-left", "max-w-2xl", className)}>
       {divider && dividerOnTop ? creeper(true) : null}
       <Reveal>
-        <h2
+        <Tag
           id={id}
           className={cn(
             "font-serif text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[2.9rem]",
-            dark ? "text-cream-light" : "text-emerald",
+            dark ? "text-cream-light" : "text-ink",
             titleClassName
           )}
         >
@@ -65,7 +68,7 @@ export function HomeHeading({
               lang="hi"
               className={cn(
                 "mb-1.5 block font-sans text-lg font-medium tracking-normal sm:text-xl",
-                dark ? "text-gold-light" : "text-[#7f5520]",
+                dark ? "text-gold-light" : "text-[#9A6414]",
                 hindiClassName
               )}
             >
@@ -73,7 +76,7 @@ export function HomeHeading({
             </span>
           ) : null}
           {title}
-        </h2>
+        </Tag>
       </Reveal>
       {divider && !dividerOnTop ? creeper(false) : null}
       {subtitle ? (

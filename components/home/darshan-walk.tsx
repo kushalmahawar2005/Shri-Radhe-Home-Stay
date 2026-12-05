@@ -119,11 +119,11 @@ function Tag({ x, y, width, tone = "light", children }: { x: number; y: number; 
         width={width}
         height={20}
         rx={10}
-        fill={dark ? "#1e4a3c" : "#fbf6ea"}
-        stroke={dark ? "none" : "#c7a24a"}
+        fill={dark ? "#6E1F22" : "#FFFCF7"}
+        stroke={dark ? "none" : "#D9A043"}
         strokeWidth={0.9}
       />
-      <text x={x} y={y + 4.3} textAnchor="middle" fill={dark ? "#fbf6ea" : "#33291e"}>
+      <text x={x} y={y + 4.3} textAnchor="middle" fill={dark ? "#FFFCF7" : "#2B1A16"}>
         {children}
       </text>
     </g>
@@ -329,7 +329,7 @@ export function DarshanWalk() {
                   <h3
                     className={cn(
                       "mt-3 font-serif text-[1.75rem] font-semibold leading-tight transition-colors duration-500 sm:text-[2.1rem]",
-                      i === active ? "text-emerald" : "text-emerald/80"
+                      i === active ? "text-ink" : "text-ink/80"
                     )}
                   >
                     <span className="mb-1 block text-lg font-medium italic text-[#8a4f22] sm:text-xl">{c.when}</span>

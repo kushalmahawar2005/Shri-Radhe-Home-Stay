@@ -23,7 +23,7 @@ export default async function AdminLoginPage({
     <main className="flex min-h-screen items-center justify-center bg-cream px-4 py-12">
       <div className="w-full max-w-sm">
         <div className="mb-6 text-center">
-          <p className="font-serif text-2xl font-bold text-emerald">
+          <p className="font-serif text-2xl font-bold text-ink">
             Shri Radha Villa Stay
           </p>
           <p className="mt-1 text-sm text-ink/75">Admin Panel</p>

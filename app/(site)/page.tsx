@@ -20,8 +20,8 @@ import { getRooms, getTestimonials, getFaqs, getContact, getBrand } from "@/lib/
 export const revalidate = 3600;
 
 /** Section backgrounds, so torn-paper edges can match their neighbours. */
-const CREAM_LIGHT = "#FBF6EA";
-const CREAM_ALT = "#EFE6D0";
+const CREAM_LIGHT = "#FFFCF7";
+const CREAM_ALT = "#F7EFE4";
 
 /** The darshan walk section is hidden for now; set to true to bring it back. */
 const SHOW_DARSHAN_WALK = false;

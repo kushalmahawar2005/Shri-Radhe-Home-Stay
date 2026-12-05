@@ -127,16 +127,16 @@ export function WelcomeSlideshow({ className }: { className?: string }) {
         );
       })}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-44 bg-gradient-to-t from-[#0a1a13]/90 via-[#0a1a13]/55 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-44 bg-gradient-to-t from-[#1A0D0B]/90 via-[#1A0D0B]/55 to-transparent" aria-hidden="true" />
 
       <div className="absolute inset-x-0 bottom-0 z-[4] flex items-end justify-between gap-4 p-5 sm:p-6 lg:p-[calc(var(--s)*1.4)]">
         {/* The live region stays mounted so screen readers announce each new photo's name. */}
         <div aria-live="polite">
           <div key={slide} className="home-caption-in text-cream-light">
-            <p className="text-xs font-bold tracking-[0.18em] text-[#f1d58c] [text-shadow:0_1px_8px_rgba(8,20,15,0.8)] lg:text-[length:calc(var(--s)*0.72)]">
+            <p className="text-xs font-bold tracking-[0.18em] text-[#F6D592] [text-shadow:0_1px_8px_rgba(20,10,8,0.8)] lg:text-[length:calc(var(--s)*0.72)]">
               {String(slide + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </p>
-            <p className="mt-0.5 font-serif text-[1.4rem] font-bold leading-tight [text-shadow:0_2px_14px_rgba(8,20,15,0.8)] sm:text-[1.75rem] lg:text-[length:calc(var(--s)*1.75)]">
+            <p className="mt-0.5 font-serif text-[1.4rem] font-bold leading-tight [text-shadow:0_2px_14px_rgba(20,10,8,0.8)] sm:text-[1.75rem] lg:text-[length:calc(var(--s)*1.75)]">
               {PHOTOS[slide].label}
             </p>
           </div>
@@ -154,7 +154,7 @@ export function WelcomeSlideshow({ className }: { className?: string }) {
                 aria-current={active}
                 className={cn(
                   "h-2 rounded-full transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light",
-                  active ? "w-9 bg-[#f1d58c]" : "w-2 bg-white/60 hover:scale-125 hover:bg-white"
+                  active ? "w-9 bg-[#F6D592]" : "w-2 bg-white/60 hover:scale-125 hover:bg-white"
                 )}
               />
             );

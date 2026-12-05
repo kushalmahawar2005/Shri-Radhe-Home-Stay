@@ -37,7 +37,7 @@ export function BasicsForm({ data }: { data: BasicsData }) {
   return (
     <form action={formAction} className="space-y-4">
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="font-serif text-lg font-semibold text-emerald">Phone & address</h2>
+        <h2 className="font-serif text-lg font-semibold text-ink">Phone & address</h2>
         <p className="mb-4 mt-1 text-sm text-ink/75">These details appear on your website and booking buttons.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Main phone number *" name="phonePrimary" value={phones.primary} placeholder="8619301401" />
@@ -54,7 +54,7 @@ export function BasicsForm({ data }: { data: BasicsData }) {
       </section>
 
       <details className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-emerald">More website details <span className="ml-2 text-xs font-normal text-ink/75">(optional)</span></summary>
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-ink">More website details <span className="ml-2 text-xs font-normal text-ink/75">(optional)</span></summary>
         <div className="mt-4 space-y-5">
           <section>
             <h3 className="mb-3 font-semibold text-ink">Business information</h3>
@@ -95,7 +95,7 @@ export function BasicsForm({ data }: { data: BasicsData }) {
       </details>
 
       {state.error ? <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{state.error}</p> : null}
-      {state.ok ? <p role="status" className="rounded-xl bg-emerald/10 px-4 py-3 text-sm font-medium text-emerald">Saved. Your website details are updated.</p> : null}
+      {state.ok ? <p role="status" className="rounded-xl bg-emerald/10 px-4 py-3 text-sm font-medium text-ink">Saved. Your website details are updated.</p> : null}
       <SaveButton />
     </form>
   );

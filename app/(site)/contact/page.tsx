@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Phone, MessageCircle, MapPin, Instagram, Clock, Plus } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Instagram, Clock, Plus, Navigation } from "lucide-react";
 import { getBrand, getContact, getFaqs } from "@/lib/content-store";
 import { breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { Schema } from "@/components/json-ld";
-import { Button } from "@/components/ui/button";
 import { ContactForm } from "@/components/contact-form";
-import { Reveal } from "@/components/reveal";
 
 // Refreshed hourly and on-demand whenever the admin saves site content.
 export const revalidate = 3600;
@@ -30,6 +28,34 @@ export default async function ContactPage() {
   ]);
   const { address, phones, links } = contact;
 
+  // The three ways guests actually reach the villa, largest first.
+  const ways = [
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: phones.primary,
+      note: "Fastest reply",
+      href: links.whatsappPrimary,
+      external: true,
+    },
+    {
+      icon: Phone,
+      label: "Call",
+      value: `${phones.primary}, ${phones.secondary}`,
+      note: "Reception open 24x7",
+      href: phones.telPrimary,
+      external: false,
+    },
+    {
+      icon: Navigation,
+      label: "Directions",
+      value: "Open in Google Maps",
+      note: "8 min walk to Shrinathji",
+      href: links.mapsDirections,
+      external: true,
+    },
+  ];
+
   return (
     <>
       {/* The Q&A below is visible on this page, so the FAQ rich result is
@@ -42,117 +68,112 @@ export default async function ContactPage() {
         ])}
       />
 
-      <section className="bg-cream-gradient pb-3 pt-5 sm:pb-6 sm:pt-10 md:pt-12">
-        <div className="container text-center">
-          <h1 className="font-serif text-3xl font-bold leading-tight text-emerald sm:text-4xl">Contact &amp; Location</h1>
-          <p className="mt-1 text-sm leading-5 text-ink/75 sm:mt-2 sm:text-base">Ask about rooms, dates or your Nathdwara visit.</p>
-        </div>
-      </section>
+      <section className="bg-cream pb-14 pt-6 sm:pt-8 lg:pb-20">
+        <div className="container">
+          <header className="mx-auto max-w-2xl text-center">
+            <h1 className="font-serif text-[2.2rem] font-semibold leading-[1.05] text-ink sm:text-[2.8rem]">Contact us</h1>
+            <p className="mt-1.5 text-base text-ink/75">Ask about rooms, dates or your Nathdwara visit. We reply in minutes.</p>
+          </header>
 
-      <section className="bg-cream pb-8 pt-2 sm:py-10 md:py-14">
-        <div className="container grid min-w-0 gap-6 sm:gap-8 lg:grid-cols-2">
-          {/* details + actions */}
-          <Reveal className="order-2 flex min-w-0 flex-col gap-4 lg:order-1 sm:gap-6">
-            <div className="rounded-[1rem] border border-gold/30 bg-cream-light p-4 shadow-card sm:rounded-2xl sm:p-7">
-              <h2 className="font-serif text-xl font-semibold text-emerald sm:text-2xl">
-                {brand.name}
-              </h2>
-              <ul className="mt-3 space-y-3 text-sm leading-6 text-ink/80 sm:mt-5 sm:space-y-4 sm:text-base">
-                <li className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" />
-                  <span>{address.full}</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <Phone className="mt-0.5 h-5 w-5 shrink-0 text-gold-dark" />
-                  <span className="flex flex-col">
-                    <a className="hover:text-emerald" href={phones.telPrimary}>
-                      {phones.primary}
+          <div className="mt-8 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+            {/* Ways to reach us, then the address. */}
+            <div className="flex min-w-0 flex-col overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-white">
+              <ul className="flex flex-1 flex-col divide-y divide-ink/[0.07]">
+                {ways.map((w) => (
+                  <li key={w.label} className="flex flex-1">
+                    <a
+                      href={w.href}
+                      {...(w.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="flex w-full items-center gap-4 px-5 py-4 transition-colors hover:bg-[#FBF3F1] focus-visible:bg-[#FBF3F1] focus-visible:outline-none sm:px-6 sm:py-5"
+                    >
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald text-cream-light">
+                        <w.icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm text-ink/60">{w.label}</span>
+                        <span className="block truncate text-[1.05rem] font-semibold text-ink">{w.value}</span>
+                      </span>
+                      <span className="hidden shrink-0 text-sm text-ink/60 sm:block">{w.note}</span>
                     </a>
-                    <a className="hover:text-emerald" href={phones.telSecondary}>
-                      {phones.secondary}
-                    </a>
-                  </span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Instagram className="h-5 w-5 shrink-0 text-gold-dark" />
-                  <a
-                    href={links.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-emerald"
-                  >
-                    {links.instagramHandle}
-                  </a>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Clock className="h-5 w-5 shrink-0 text-gold-dark" />
-                  <span>Reception open 24x7</span>
-                </li>
+                  </li>
+                ))}
               </ul>
-
-              <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
-                <Button asChild variant="primary" size="sm">
-                  <a href={phones.telPrimary}>
-                    <Phone className="h-4 w-4" /> Call Now
-                  </a>
-                </Button>
-                <Button asChild variant="gold" size="sm">
-                  <a
-                    href={links.whatsappPrimary}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <MessageCircle className="h-4 w-4" /> WhatsApp
-                  </a>
-                </Button>
-              </div>
+              <dl className="grid gap-4 border-t border-ink/[0.07] bg-cream/50 px-5 py-5 text-[0.95rem] text-ink sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-x-6 sm:px-6">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-ink/60" aria-hidden="true" />
+                  <div>
+                    <dt className="sr-only">Address</dt>
+                    <dd>{address.full}</dd>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center gap-3">
+                    <Clock className="h-5 w-5 shrink-0 text-ink/60" aria-hidden="true" />
+                    <dt className="sr-only">Check-in and check-out</dt>
+                    <dd className="whitespace-nowrap">Check-in 12 PM, out 10 AM</dd>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Instagram className="h-5 w-5 shrink-0 text-ink/60" aria-hidden="true" />
+                    <dt className="sr-only">Instagram</dt>
+                    <dd>
+                      <a href={links.instagram} target="_blank" rel="noopener noreferrer" className="underline decoration-ink/25 underline-offset-2 hover:decoration-ink">
+                        {links.instagramHandle}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+              </dl>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-gold/30 shadow-card">
-              <iframe
-                title={`Map showing ${brand.name} in Nathdwara`}
-                src={links.mapsEmbed}
-                className="h-[200px] w-full sm:h-[280px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+            {/* Enquiry form: opens WhatsApp with the message filled in. */}
+            <div className="min-w-0 rounded-[1.25rem] border border-ink/[0.08] bg-white p-5 sm:p-7">
+              <h2 className="font-serif text-[1.75rem] font-semibold leading-tight text-ink">Send an enquiry</h2>
+              <p className="mt-1 text-sm text-ink/65">WhatsApp opens with your message ready to send.</p>
+              <ContactForm whatsappNumber={phones.e164Primary.replace("+", "")} />
             </div>
-          </Reveal>
+          </div>
 
-          {/* form */}
-          <Reveal delay={0.1} className="order-1 min-w-0 lg:order-2">
-            <h2 className="mb-3 font-serif text-xl font-semibold text-ink sm:mb-4 sm:text-2xl">
-              Enquire on WhatsApp
-            </h2>
-            <ContactForm
-              whatsappNumber={phones.e164Primary.replace("+", "")}
+          <div className="mt-5 overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-cream-alt">
+            <iframe
+              title={`Map showing ${brand.name} in Nathdwara`}
+              src={links.mapsEmbed}
+              className="block h-[260px] w-full sm:h-[360px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="bg-cream-alt py-6 sm:py-10 md:py-14">
-        <div className="container max-w-3xl">
-          <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Frequently Asked Questions</h2>
-
-          <div className="mt-4 flex flex-col gap-3 sm:mt-8">
-            {faqs.map((faq) => (
-              <details
-                key={faq.q}
-                className="group rounded-[1rem] border border-gold/30 bg-cream-light p-4 shadow-soft sm:rounded-2xl sm:p-5 [&_summary]:list-none"
-              >
-                <summary className="flex cursor-pointer items-center justify-between gap-3 text-base font-bold leading-snug text-ink sm:text-[1.05rem]">
-                  {faq.q}
-                  <Plus className="h-5 w-5 shrink-0 text-emerald transition-transform duration-200 group-open:rotate-45" />
-                </summary>
-                <p className="mt-3 text-sm leading-6 text-ink/85 sm:text-base">{faq.a}</p>
-              </details>
-            ))}
           </div>
         </div>
       </section>
+
+      {/* FAQ: heading on the left, answers on the right. */}
+      {faqs.length ? (
+        <section className="bg-cream-alt py-14 lg:py-20">
+          <div className="container grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:gap-14">
+            <div>
+              <h2 className="font-serif text-[2rem] font-semibold leading-tight text-ink sm:text-[2.4rem]">Questions guests ask</h2>
+              <p className="mt-2 text-base text-ink/75">
+                Something else?{" "}
+                <a href={links.whatsappPrimary} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline decoration-ink/30 underline-offset-2 hover:decoration-ink">
+                  Ask us on WhatsApp
+                </a>
+                .
+              </p>
+            </div>
+            <div className="divide-y divide-ink/[0.08] rounded-[1.25rem] border border-ink/[0.08] bg-white px-5 sm:px-7">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group py-1 [&_summary]:list-none [&_summary::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer items-center justify-between gap-4 py-4 text-[1.02rem] font-semibold leading-snug text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold">
+                    {faq.q}
+                    <Plus className="h-5 w-5 shrink-0 text-ink/60 transition-transform duration-200 group-open:rotate-45" aria-hidden="true" />
+                  </summary>
+                  <p className="-mt-1 pb-4 pr-9 text-[0.95rem] leading-7 text-ink/80">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

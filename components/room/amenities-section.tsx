@@ -50,7 +50,7 @@ export function AmenitiesSection({
           <Dialog.Trigger asChild>
             <button
               type="button"
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-[15px] font-semibold text-emerald transition hover:border-emerald hover:bg-cream-light"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-[15px] font-semibold text-ink transition hover:border-emerald hover:bg-cream-light"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Show all {all.length} amenities

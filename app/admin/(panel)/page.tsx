@@ -64,14 +64,14 @@ export default async function AdminDashboard() {
       value: stats.confirmedBookings,
       icon: CheckCircle2,
       href: "/admin/bookings?status=upcoming",
-      tone: "text-emerald",
+      tone: "text-ink",
     },
     {
       label: "Rooms",
       value: stats.rooms,
       icon: BedDouble,
       href: "/admin/rooms",
-      tone: "text-emerald",
+      tone: "text-ink",
     },
   ];
 
@@ -85,7 +85,7 @@ export default async function AdminDashboard() {
   return (
     <div className="space-y-7">
       <div>
-        <p className="text-sm font-semibold text-emerald">Your stay, at a glance</p>
+        <p className="text-sm font-semibold text-ink">Your stay, at a glance</p>
         <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Dashboard</h1>
         <p className="mt-1 text-sm text-ink/75">Your new requests and the most-used tools are here.</p>
       </div>
@@ -133,7 +133,7 @@ export default async function AdminDashboard() {
             <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-ink/75 sm:truncate sm:text-xs">{leavingToday.map(({ booking }) => booking.guestName || "Guest").join(", ") || "Nobody checking out"}</p>
           </Link>
         </div>
-        {arrivals.length ? <p className="mt-3 text-sm text-ink/75">When a guest arrives, open <Link href="/admin/bookings?status=upcoming" className="font-semibold text-emerald underline">Upcoming</Link> and press <strong>Check in</strong>.</p> : null}
+        {arrivals.length ? <p className="mt-3 text-sm text-ink/75">When a guest arrives, open <Link href="/admin/bookings?status=upcoming" className="font-semibold text-ink underline">Upcoming</Link> and press <strong>Check in</strong>.</p> : null}
       </section>
 
       <AdminAppCard />
@@ -145,7 +145,7 @@ export default async function AdminDashboard() {
             <Link
               key={href}
               href={href}
-              className="flex min-h-24 flex-col justify-between rounded-2xl border border-gold/25 bg-cream-light p-4 text-sm font-semibold text-emerald shadow-soft transition hover:border-emerald/40 hover:shadow-card"
+              className="flex min-h-24 flex-col justify-between rounded-2xl border border-gold/25 bg-cream-light p-4 text-sm font-semibold text-ink shadow-soft transition hover:border-emerald/40 hover:shadow-card"
             >
               <Icon className="h-5 w-5" />
               <span className="flex w-full items-center justify-between gap-2">
@@ -163,7 +163,7 @@ export default async function AdminDashboard() {
               <h2 className="font-serif text-lg font-bold text-ink">Bookings to review</h2>
               <p className="text-sm text-ink/75">New requests are waiting for your decision.</p>
             </div>
-            <Link href="/admin/bookings" className="shrink-0 text-sm font-semibold text-emerald hover:underline">See all</Link>
+            <Link href="/admin/bookings" className="shrink-0 text-sm font-semibold text-ink hover:underline">See all</Link>
           </div>
           {pending.length === 0 ? (
             <p className="mt-4 rounded-xl bg-cream p-4 text-sm text-ink/75">You’re all caught up. No new booking requests.</p>
@@ -176,11 +176,11 @@ export default async function AdminDashboard() {
                       <p className="font-semibold text-ink">{booking.guestName || "Guest"}</p>
                       <p className="mt-0.5 text-sm text-ink/75">{roomName || "Room"} · {fmtDate(booking.checkIn)} – {fmtDate(booking.checkOut)}</p>
                     </div>
-                    <Link href="/admin/bookings" className="text-sm font-semibold text-emerald">Review</Link>
+                    <Link href="/admin/bookings" className="text-sm font-semibold text-ink">Review</Link>
                   </div>
                   {booking.phone ? (
                     <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-                      <a href={`tel:${booking.phone}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald/30 px-3 text-sm font-semibold text-emerald"><Phone className="h-4 w-4" />Call</a>
+                      <a href={`tel:${booking.phone}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-emerald/30 px-3 text-sm font-semibold text-ink"><Phone className="h-4 w-4" />Call</a>
                       <a href={whatsappUrl(booking.phone)} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald px-3 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" />WhatsApp</a>
                     </div>
                   ) : null}
@@ -196,7 +196,7 @@ export default async function AdminDashboard() {
               <h2 className="font-serif text-lg font-bold text-ink">New messages</h2>
               <p className="text-sm text-ink/75">Messages from your website visitors.</p>
             </div>
-            <Link href="/admin/bookings?view=messages" className="shrink-0 text-sm font-semibold text-emerald hover:underline">See all</Link>
+            <Link href="/admin/bookings?view=messages" className="shrink-0 text-sm font-semibold text-ink hover:underline">See all</Link>
           </div>
           {newMessages.length === 0 ? (
             <p className="mt-4 rounded-xl bg-cream p-4 text-sm text-ink/75">No new messages right now.</p>
@@ -206,7 +206,7 @@ export default async function AdminDashboard() {
                 <li key={message.id} className="rounded-xl border border-gold/20 bg-cream p-4">
                   <p className="font-semibold text-ink">{message.name || "Visitor"}</p>
                   <p className="mt-1 line-clamp-2 text-sm text-ink/75">{message.message}</p>
-                  <Link href="/admin/bookings?view=messages" className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-emerald">Open message <ArrowRight className="ml-1 h-4 w-4" /></Link>
+                  <Link href="/admin/bookings?view=messages" className="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-ink">Open message <ArrowRight className="ml-1 h-4 w-4" /></Link>
                 </li>
               ))}
             </ul>

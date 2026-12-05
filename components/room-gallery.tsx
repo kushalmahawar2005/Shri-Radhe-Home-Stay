@@ -69,7 +69,7 @@ export function RoomGallery({
           <Dialog.Trigger asChild>
             <button
               type="button"
-              className="absolute bottom-3 left-3 flex min-h-9 items-center gap-1.5 rounded-full bg-cream-light/95 px-3 text-xs font-medium text-emerald shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
+              className="absolute bottom-3 left-3 flex min-h-9 items-center gap-1.5 rounded-full bg-cream-light/95 px-3 text-xs font-medium text-ink shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald"
             >
               <Maximize2 className="h-3.5 w-3.5" /> Full photo
             </button>
@@ -92,7 +92,7 @@ export function RoomGallery({
                 <button
                   type="button"
                   aria-label="Close full photo"
-                  className="absolute right-0 top-0 grid h-11 w-11 place-items-center rounded-full bg-cream-light text-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="absolute right-0 top-0 grid h-11 w-11 place-items-center rounded-full bg-cream-light text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
                 >
                   <X className="h-5 w-5" />
                 </button>

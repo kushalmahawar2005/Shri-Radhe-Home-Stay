@@ -63,7 +63,7 @@ export function RouteProgress() {
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[3px]" aria-hidden="true">
       <div
         className={cn(
-          "h-full origin-left bg-gradient-to-r from-gold via-[#f1d58c] to-gold shadow-[0_0_10px_rgba(224,199,126,0.8)]",
+          "h-full origin-left bg-gradient-to-r from-gold via-[#F6D592] to-gold shadow-[0_0_10px_rgba(240,201,120,0.8)]",
           phase === "idle" && "scale-x-0 opacity-0 transition-opacity duration-300",
           phase === "loading" && "scale-x-[0.85] opacity-100 transition-transform [transition-duration:2600ms] [transition-timing-function:cubic-bezier(0.1,0.7,0.2,1)]",
           phase === "done" && "scale-x-100 opacity-0 transition-[transform,opacity] [transition-duration:250ms,400ms] [transition-delay:0ms,150ms] ease-out"

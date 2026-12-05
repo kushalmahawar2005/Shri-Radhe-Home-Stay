@@ -5,9 +5,10 @@ import { getImageProps } from "next/image";
 import { useRouter } from "next/navigation";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Search, Users } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { guestOptions, siteConfig } from "@/lib/site-config";
 import { DateRangePicker } from "@/components/ui/date-range-picker";
+import { GuestSelect } from "@/components/ui/guest-select";
 import { cn } from "@/lib/utils";
 
 /**
@@ -189,14 +190,11 @@ export function HomeHero({ fromRate, roomCount }: { fromRate: string | null; roo
             </motion.div>
 
             {/* Cinematic grade: soft vignette at the edges, clear centre so the room stays visible. */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,transparent_55%,rgba(8,20,15,0.55)_100%)]" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#0a1a13]/70 via-[#0a1a13]/30 to-transparent" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-[#0a1a13]/80 via-[#0a1a13]/25 to-transparent" aria-hidden="true" />
-
-            {/* Heading kept for search engines and screen readers; the photos speak on screen. */}
-            <h1 id="hero-heading" className="sr-only">
-              Shri Radha Villa Stay — AC &amp; non-AC family rooms an 8-minute walk from Shrinathji Temple, Nathdwara
-            </h1>
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_75%_at_50%_45%,transparent_55%,rgba(20,10,8,0.55)_100%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#1A0D0B]/70 via-[#1A0D0B]/30 to-transparent" aria-hidden="true" />
+            {/* Left-side shade behind the headline, so it reads over the busy facade. */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-full bg-gradient-to-r from-[#1A0D0B]/65 via-[#1A0D0B]/20 to-transparent sm:w-[60%]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[50%] bg-gradient-to-t from-[#1A0D0B]/80 via-[#1A0D0B]/25 to-transparent" aria-hidden="true" />
 
             {/* Bottom bar: room panel on the left, photo strip on the right. Kept clear of the booking card. */}
             <motion.div
@@ -204,28 +202,26 @@ export function HomeHero({ fromRate, roomCount }: { fromRate: string | null; roo
               style={{ y: headY, opacity: headOpacity, willChange: "transform, opacity" }}
             >
               {/* Caption: minimal, no box — just the name and two links. */}
-              <div className="w-full max-w-[36rem] text-[#fff8ea]">
+              <div className="w-full max-w-[36rem] text-[#FFFCF7]">
                 <div className="home-fade-in">
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#f1d58c] [text-shadow:0_1px_8px_rgba(8,20,15,0.6)]">
-                    Nathdwara, Rajasthan
-                  </p>
-                  <p className="mt-1 font-serif text-[2rem] font-semibold leading-[1.05] [text-shadow:0_2px_18px_rgba(8,20,15,0.55)] sm:text-[3rem]">
-                    Shri Radha Villa Stay
+                  {/* What pilgrims come for, said plainly: the first darshan of the day is a short walk away. */}
+                  <h1
+                    id="hero-heading"
+                    className="font-serif text-[2.1rem] font-semibold leading-[1.05] [text-shadow:0_2px_18px_rgba(20,10,8,0.55)] sm:text-[3.4rem]"
+                  >
+                    Walk to Mangla darshan in 8 minutes.
+                  </h1>
+                  <p className="mt-2 text-base text-white/90 [text-shadow:0_1px_8px_rgba(20,10,8,0.6)] sm:text-lg">
+                    Shri Radha Villa Stay, Nathdwara. {roomCount} family rooms, AC and non-AC.
                   </p>
                 </div>
-                <div className="mt-3 flex items-center gap-5">
+                <div className="mt-4 flex items-center gap-5">
                   <Link
                     href="/gallery"
-                    className="group/cta inline-flex items-center gap-1.5 border-b border-[#f1d58c]/70 pb-0.5 text-sm font-medium text-[#fff8ea] transition-colors hover:border-[#f1d58c] hover:text-[#f1d58c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
+                    className="group/cta inline-flex items-center gap-1.5 border-b border-[#F6D592]/70 pb-0.5 text-sm font-medium text-[#FFFCF7] transition-colors hover:border-[#F6D592] hover:text-[#F6D592] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
                   >
                     See all photos
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/cta:translate-x-0.5" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    href="/rooms"
-                    className="text-sm font-semibold text-white/90 [text-shadow:0_1px_8px_rgba(8,20,15,0.6)] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-light"
-                  >
-                    All {roomCount} rooms
                   </Link>
                 </div>
               </div>
@@ -233,56 +229,44 @@ export function HomeHero({ fromRate, roomCount }: { fromRate: string | null; roo
           </div>
         </div>
 
-        {/* ── Booking card ── */}
+        {/* ── Booking search: one pill on desktop (dates | guests | search), stacked on phones.
+              The pill dims to cream while a picker is open so the open segment stands out. ── */}
         <form
           id="home-booking"
           onSubmit={search}
           aria-label="Check room availability"
-          className="home-card-in group/form relative z-10 mx-3 -mt-10 max-w-4xl sm:mx-5 md:mx-auto [animation-delay:350ms] rounded-[1.25rem] border border-gold/35 bg-[#fffdf7] p-3 shadow-[0_24px_50px_-28px_rgba(30,60,45,0.45)] transition-[box-shadow,border-color,transform] duration-500 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-[0_32px_60px_-28px_rgba(30,60,45,0.55)] focus-within:border-gold/70 sm:-mt-16 sm:p-4 md:grid md:grid-cols-[1.6fr_1fr_auto] md:items-end md:gap-3"
+          className="home-card-in relative z-10 mx-3 -mt-10 flex max-w-4xl flex-col gap-2 rounded-[1.75rem] border border-ink/10 bg-white p-2 shadow-[0_24px_50px_-28px_rgba(110,31,34,0.45)] transition-[background-color,box-shadow,border-color] duration-500 [animation-delay:350ms] hover:border-ink/15 hover:shadow-[0_32px_60px_-28px_rgba(110,31,34,0.55)] sm:mx-5 sm:-mt-16 md:mx-auto md:flex-row md:items-center md:gap-0 md:rounded-full"
         >
-          <div className="home-field-in relative z-20 [animation-delay:500ms] transition-transform duration-300 hover:-translate-y-0.5 [&_svg]:transition-transform [&_svg]:duration-300 [&:hover_svg]:-rotate-12 [&:hover_svg]:scale-110">
-            <span className="mb-1.5 hidden text-[0.95rem] font-semibold text-ink/85 md:block">Your dates</span>
+          <div className="home-field-in relative z-20 min-w-0 [animation-delay:500ms] md:flex-[1.7]">
             <DateRangePicker
+              appearance="bar"
               checkIn={checkIn}
               checkOut={checkOut}
               onChange={(ci, co) => {
                 setCheckIn(ci);
                 setCheckOut(co);
               }}
-              size="lg"
             />
           </div>
 
-          <label className="home-field-in group/guests mt-3 flex flex-col gap-1.5 transition-transform duration-300 [animation-delay:600ms] hover:-translate-y-0.5 md:mt-0">
-            <span className="hidden text-[0.95rem] font-semibold text-ink/85 md:block">Guests</span>
-            <span className="relative">
-              <Users className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gold-dark transition-transform duration-300 group-hover/guests:scale-110 group-focus-within/guests:scale-110" aria-hidden="true" />
-              <select
-                value={guests}
-                onChange={(e) => setGuests(e.target.value)}
-                aria-label="Guests"
-                className="h-16 w-full appearance-none rounded-lg border border-gold/40 bg-cream-light pl-11 pr-10 text-base font-medium text-ink transition-colors hover:border-gold hover:bg-[#fff8e8] hover:shadow-[0_8px_20px_-14px_rgba(168,132,47,0.6)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:text-[1.05rem]"
-              >
-                {guestOptions.map((g) => (
-                  <option key={g}>{g}</option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/75 transition-transform duration-300 group-hover/guests:translate-y-[-30%] group-focus-within/guests:rotate-180" aria-hidden="true" />
-            </span>
-          </label>
+          <span className="hidden h-9 w-px shrink-0 bg-ink/10 md:block" aria-hidden="true" />
+
+          <div className="home-field-in relative z-20 min-w-0 [animation-delay:600ms] md:flex-1">
+            <GuestSelect appearance="bar" value={guests} options={guestOptions} onChange={setGuests} />
+          </div>
 
           <button
             type="submit"
-            className="home-field-in group/btn relative mt-3 inline-flex h-16 w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-emerald px-7 transition-[transform,box-shadow,background-color] duration-300 [animation-delay:700ms] hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-12px_rgba(30,74,60,0.7)] active:translate-y-0 active:scale-[0.98] text-[0.95rem] font-semibold uppercase tracking-wide text-cream-light shadow-soft transition-colors hover:bg-emerald-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:mt-0 md:w-auto"
+            className="home-field-in group/btn relative inline-flex h-14 w-full shrink-0 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-emerald px-7 text-[0.98rem] font-semibold text-cream-light transition-[transform,box-shadow,background-color] duration-300 [animation-delay:700ms] hover:bg-emerald-dark hover:shadow-[0_14px_28px_-12px_rgba(110,31,34,0.7)] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 md:ml-1 md:w-auto md:rounded-full"
           >
             <span className="home-shine pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent" aria-hidden="true" />
-            <Search className="relative h-4 w-4 group-hover/btn:animate-[ui-wiggle_0.6s_ease-in-out]" aria-hidden="true" />
-            <span className="relative">Check Availability</span>
+            <Search className="relative h-[18px] w-[18px] transition-transform duration-300 group-hover/btn:scale-110" aria-hidden="true" />
+            <span className="relative">Check availability</span>
           </button>
         </form>
 
         {/* ── Stay facts ── */}
-        <dl className="mx-3 mt-5 grid max-w-4xl sm:mx-5 md:mx-auto grid-cols-4 divide-x divide-gold/30 rounded-xl bg-[#f6e9d2] py-3 text-center sm:mt-6 sm:py-4">
+        <dl className="mx-3 mt-5 grid max-w-4xl sm:mx-5 md:mx-auto grid-cols-4 divide-x divide-gold/30 rounded-xl bg-[#F7EFE4] py-3 text-center sm:mt-6 sm:py-4">
           {[
             ["8 min", "walk to Shrinathji"],
             [`${roomCount} rooms`, "AC & non-AC"],
@@ -291,7 +275,7 @@ export function HomeHero({ fromRate, roomCount }: { fromRate: string | null; roo
           ].map(([value, label]) => (
             <div key={label} className="flex flex-col-reverse justify-end px-1">
               <dt className="mt-0.5 text-xs font-medium leading-tight text-ink/80 sm:text-sm">{label}</dt>
-              <dd className="text-lg font-bold leading-tight text-emerald sm:text-[1.6rem]">{value}</dd>
+              <dd className={cn("text-lg font-bold leading-tight sm:text-[1.6rem]", value === fromRate ? "text-sindoor" : "text-ink")}>{value}</dd>
             </div>
           ))}
         </dl>

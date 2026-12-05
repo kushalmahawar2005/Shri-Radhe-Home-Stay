@@ -15,7 +15,7 @@ export async function FindUs() {
         <div className="mt-5 sm:mt-12 grid gap-8 md:grid-cols-2">
           {/* details */}
           <Reveal className="flex flex-col justify-center rounded-2xl border border-gold/30 bg-cream-light p-7 shadow-card">
-            <h3 className="font-serif text-2xl font-semibold text-emerald">
+            <h3 className="font-serif text-2xl font-semibold text-ink">
               {brand.name}
             </h3>
 
@@ -27,11 +27,11 @@ export async function FindUs() {
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-gold-dark" />
                 <span className="flex flex-wrap gap-x-2">
-                  <a className="hover:text-emerald" href={phones.telPrimary}>
+                  <a className="hover:text-ink" href={phones.telPrimary}>
                     {phones.primary}
                   </a>
                   <span aria-hidden="true">·</span>
-                  <a className="hover:text-emerald" href={phones.telSecondary}>
+                  <a className="hover:text-ink" href={phones.telSecondary}>
                     {phones.secondary}
                   </a>
                 </span>
@@ -42,7 +42,7 @@ export async function FindUs() {
                   href={links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-emerald"
+                  className="hover:text-ink"
                 >
                   {links.instagramHandle}
                 </a>

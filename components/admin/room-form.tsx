@@ -144,7 +144,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
 
       {/* 1 ── Basics */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="font-serif text-lg font-semibold text-emerald">1. Room details</h2>
+        <h2 className="font-serif text-lg font-semibold text-ink">1. Room details</h2>
         <p className="mb-4 mt-1 text-sm text-ink/75">Name, price and how many people can stay.</p>
 
         <label className="block text-sm font-medium text-ink/80">Room name
@@ -180,7 +180,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
         </label>
         <div className="mt-2 flex flex-wrap gap-2">
           {BED_SUGGESTIONS.map((b) => (
-            <button key={b} type="button" onClick={() => setBed(b)} className={`min-h-9 rounded-full border px-3 text-xs font-medium transition ${bed === b ? "border-emerald bg-emerald/10 text-emerald" : "border-gold/35 text-ink/75 hover:border-emerald/40"}`}>{b}</button>
+            <button key={b} type="button" onClick={() => setBed(b)} className={`min-h-9 rounded-full border px-3 text-xs font-medium transition ${bed === b ? "border-emerald bg-emerald/10 text-ink" : "border-gold/35 text-ink/75 hover:border-emerald/40"}`}>{b}</button>
           ))}
         </div>
 
@@ -194,7 +194,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
 
       {/* 2 ── Photos */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="font-serif text-lg font-semibold text-emerald">2. Room photos</h2>
+        <h2 className="font-serif text-lg font-semibold text-ink">2. Room photos</h2>
         <p className="mb-4 mt-1 text-sm text-ink/75">The main photo appears on the room card. Add more photos below — guests can swipe through them.</p>
         <ImageField value={image} onChange={setImage} label="Main room photo" />
         <div className="mt-5"><GalleryField value={gallery} onChange={setGallery} label="More room photos" /></div>
@@ -202,7 +202,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
 
       {/* 3 ── Facilities */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <h2 className="font-serif text-lg font-semibold text-emerald">3. What&apos;s included</h2>
+        <h2 className="font-serif text-lg font-semibold text-ink">3. What&apos;s included</h2>
         <p className="mb-4 mt-1 text-sm text-ink/75">Tick everything this room offers. {isAc ? "Air Conditioner" : "Ceiling Fan"} is added automatically from the room type.</p>
         <div className="grid gap-2 sm:grid-cols-2">
           {COMMON_AMENITIES.map((a) => {
@@ -221,7 +221,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
       </section>
 
       <details className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-emerald">More settings <span className="ml-2 text-xs font-normal text-ink/75">(optional — usually not needed)</span></summary>
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-ink">More settings <span className="ml-2 text-xs font-normal text-ink/75">(optional — usually not needed)</span></summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium text-ink/80">Room page link
             <input name="slug" required value={slug} onChange={(event) => { setSlugTouched(true); setSlug(slugify(event.target.value)); }} className={field} placeholder="madhuvan" />

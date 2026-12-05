@@ -90,25 +90,25 @@ export function DiyaGlyph({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 96 64" fill="none" className={className} aria-hidden="true" focusable="false">
       {/* glow */}
-      <ellipse cx="48" cy="24" rx="16" ry="18" fill="#E0C77E" opacity=".28" />
+      <ellipse cx="48" cy="24" rx="16" ry="18" fill="#F0C978" opacity=".28" />
       {/* flame */}
-      <path d="M48 6c5 7 8 11.5 8 16.5 0 4.6-3.6 8-8 8s-8-3.4-8-8C40 17.5 43 13 48 6z" fill="#E0C77E" />
-      <path d="M48 15c2.6 3.6 4 6 4 8.6 0 2.4-1.8 4.2-4 4.2s-4-1.8-4-4.2c0-2.6 1.4-5 4-8.6z" fill="#C7A24A" />
+      <path d="M48 6c5 7 8 11.5 8 16.5 0 4.6-3.6 8-8 8s-8-3.4-8-8C40 17.5 43 13 48 6z" fill="#F0C978" />
+      <path d="M48 15c2.6 3.6 4 6 4 8.6 0 2.4-1.8 4.2-4 4.2s-4-1.8-4-4.2c0-2.6 1.4-5 4-8.6z" fill="#D9A043" />
       {/* wick */}
       <path d="M48 30.5v4" stroke="#5B3A1F" strokeWidth="1.6" strokeLinecap="round" />
       {/* bowl */}
-      <path d="M10 36c4 0 8.5-1.5 14-1.5h48c5.5 0 10 1.5 14 1.5-3 12-18.5 20-38 20S13 48 10 36z" fill="#A8842F" stroke="#5B3A1F" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M86 36c-4.5-2-8.5-6-9.5-10 4 1 8.5 4.6 9.5 10z" fill="#A8842F" stroke="#5B3A1F" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M22 44c8 4.4 18 6 26 6s18-1.6 26-6" stroke="#E0C77E" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="0 5" />
+      <path d="M10 36c4 0 8.5-1.5 14-1.5h48c5.5 0 10 1.5 14 1.5-3 12-18.5 20-38 20S13 48 10 36z" fill="#B07A26" stroke="#5B3A1F" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M86 36c-4.5-2-8.5-6-9.5-10 4 1 8.5 4.6 9.5 10z" fill="#B07A26" stroke="#5B3A1F" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M22 44c8 4.4 18 6 26 6s18-1.6 26-6" stroke="#F0C978" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="0 5" />
     </svg>
   );
 }
 
-/** One frame with a double gold rule, like the border of a Pichwai painting. */
+/** A plain white panel with a hairline border (the name is kept from its earlier gold-framed look). */
 export function PichwaiFrame({ children, className, innerClassName }: { children: React.ReactNode; className?: string; innerClassName?: string }) {
   return (
-    <div className={cn("relative rounded-[22px] border border-gold/50 bg-cream-light p-[7px] shadow-card", className)}>
-      <div className={cn("heritage-wash rounded-[16px] border border-gold/30", innerClassName)}>{children}</div>
+    <div className={cn("relative rounded-[22px] border border-ink/[0.08] bg-white", className)}>
+      <div className={innerClassName}>{children}</div>
     </div>
   );
 }
@@ -130,10 +130,7 @@ export function InvitationBand({
   className?: string;
 }) {
   return (
-    <div className={cn("relative isolate overflow-hidden rounded-[22px] bg-emerald text-cream-light shadow-card", className)}>
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/heritage-jaali.svg')] bg-[length:200px_200px] opacity-90" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_12%_0%,rgba(224,199,126,0.22),transparent_55%)]" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-[7px] rounded-[16px] border border-gold-light/30" aria-hidden="true" />
+    <div className={cn("relative overflow-hidden rounded-[22px] bg-gradient-to-br from-emerald to-emerald-dark text-cream-light", className)}>
       <div className="grid items-center gap-6 px-7 py-9 text-center sm:px-10 md:grid-cols-[auto_1fr_auto] md:gap-8 md:py-10 md:text-left">
         <span className="mx-auto grid h-16 w-16 place-items-center text-gold-light md:mx-0">
           <TempleGlyph className="h-14 w-14" />
@@ -166,11 +163,11 @@ export function RouteLadder({ origin, stops }: { origin: string; stops: Stop[] }
     <ol className="relative">
       <span className="absolute bottom-6 left-[19px] top-6 border-l-2 border-dotted border-gold/60" aria-hidden="true" />
       <li className="relative flex items-center gap-4 pb-5">
-        <span className="grid h-10 w-10 shrink-0 place-items-center bg-cream-light text-emerald">
+        <span className="grid h-10 w-10 shrink-0 place-items-center bg-cream-light text-ink">
           <VillaGlyph className="h-8 w-8" />
         </span>
         <span>
-          <span className="block font-serif text-[1.3rem] font-bold leading-tight text-emerald">{origin}</span>
+          <span className="block font-serif text-[1.3rem] font-bold leading-tight text-ink">{origin}</span>
           <span className="text-sm text-ui-muted">Every distance starts here</span>
         </span>
       </li>
@@ -181,7 +178,7 @@ export function RouteLadder({ origin, stops }: { origin: string; stops: Stop[] }
           <li key={s.place} className="relative flex items-center gap-4">
             <span className="grid w-10 shrink-0 place-items-center">
               {temple ? (
-                <span className="grid h-10 w-10 place-items-center bg-cream-light text-emerald">
+                <span className="grid h-10 w-10 place-items-center bg-cream-light text-ink">
                   <TempleGlyph className="h-8 w-8" />
                 </span>
               ) : (
@@ -192,7 +189,7 @@ export function RouteLadder({ origin, stops }: { origin: string; stops: Stop[] }
               <span className={cn("leading-snug", temple ? "font-serif text-[1.2rem] font-bold text-ink" : "text-[15px] text-ink")}>{s.place}</span>
               <span className="text-right text-sm tabular-nums">
                 <span className="block font-semibold text-ink">{s.distance}</span>
-                <span className={walk ? "font-medium text-emerald" : "text-ui-muted"}>{s.time}</span>
+                <span className={walk ? "font-medium text-ink" : "text-ui-muted"}>{s.time}</span>
               </span>
             </span>
           </li>

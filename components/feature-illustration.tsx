@@ -7,11 +7,11 @@ import { cn } from "@/lib/utils";
  */
 
 const LINE = "#5B3A1F";
-const EMERALD = "#1E4A3C";
-const EMERALD_LIGHT = "#2A5F4D";
-const GOLD = "#C7A24A";
-const GOLD_LIGHT = "#E0C77E";
-const CREAM = "#FBF6EA";
+const EMERALD = "#6E1F22";
+const EMERALD_LIGHT = "#8A2B2E";
+const GOLD = "#D9A043";
+const GOLD_LIGHT = "#F0C978";
+const CREAM = "#FFFCF7";
 const SAFFRON = "#E08A3C";
 const WATER = "#6FA8B5";
 const WATER_LIGHT = "#BFDDE3";

@@ -67,7 +67,7 @@ export function AmenityIcon({
     <span
       className={cn(
         "grid shrink-0 place-items-center",
-        tone === "dark" ? "text-gold-light" : "text-emerald",
+        tone === "dark" ? "text-gold-light" : "text-ink",
         s.box,
         className
       )}

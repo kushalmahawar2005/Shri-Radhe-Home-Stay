@@ -66,7 +66,7 @@ export default async function BookingSuccessPage({
       <section className="bg-cream-gradient pb-8 pt-5 sm:pt-12 md:pb-10 md:pt-16">
         <div className="container max-w-3xl text-center">
           <span className="mx-auto flex h-16 w-16 items-center justify-center">
-            <CheckCircle2 className="h-14 w-14 text-emerald" />
+            <CheckCircle2 className="h-14 w-14 text-ink" />
           </span>
           <h1 className="mt-5 font-serif text-4xl font-bold text-ink sm:text-5xl">
             {review ? "Payment Received" : paid ? "Booking Confirmed!" : "Request Received!"}
@@ -74,7 +74,7 @@ export default async function BookingSuccessPage({
           <p
             className={
               paid
-                ? "mx-auto mt-3 inline-flex rounded-full bg-emerald/10 px-3 py-1 text-sm font-semibold text-emerald"
+                ? "mx-auto mt-3 inline-flex rounded-full bg-emerald/10 px-3 py-1 text-sm font-semibold text-ink"
                 : "mx-auto mt-3 inline-flex rounded-full bg-gold/15 px-3 py-1 text-sm font-semibold text-gold-dark"
             }
           >
@@ -114,10 +114,10 @@ export default async function BookingSuccessPage({
                   className="flex gap-3 rounded-2xl border border-gold/30 bg-cream-light p-4 shadow-soft"
                 >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center">
-                    <s.icon className="h-7 w-7 text-emerald" />
+                    <s.icon className="h-7 w-7 text-ink" />
                   </span>
                   <div>
-                    <h3 className="font-serif text-base font-semibold text-ink">
+                    <h3 className="font-sans text-base font-semibold text-ink">
                       <span className="text-gold-dark">{i + 1}.</span> {s.title}
                     </h3>
                     <p className="mt-0.5 text-sm leading-relaxed text-ink/75">{s.desc}</p>

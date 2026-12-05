@@ -13,8 +13,7 @@ const ARCH = "50% 50% 1rem 1rem / 22% 22% 1rem 1rem";
 export function Nathdwara() {
   const [darshan, ...culture] = siteConfig.divineEnergy;
   return (
-    <section id="nearby" aria-labelledby="nathdwara-heading" className="heritage-wash relative isolate overflow-x-clip bg-cream-alt py-16 lg:py-24">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-cream-alt/75" aria-hidden="true" />
+    <section id="nearby" aria-labelledby="nathdwara-heading" className="relative overflow-x-clip bg-cream-alt py-14 lg:py-20">
       <div className="container">
         <HomeHeading
           id="nathdwara-heading"
@@ -23,7 +22,7 @@ export function Nathdwara() {
           subtitle="Darshan, Pichwai art and day trips, all close by."
         />
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
+        <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
           {/* Shrinathji, framed like the shrine's own arch */}
           <figure className="relative mx-auto w-full max-w-md self-start lg:max-w-none">
             <div className="absolute -inset-2.5 border border-gold/50" style={{ borderRadius: ARCH }} aria-hidden="true" />
@@ -38,7 +37,7 @@ export function Nathdwara() {
 
           <div className="flex flex-col gap-5">
             {culture.map((item, i) => (
-              <Reveal as="figure" variant="right" delay={150 + i * 120} key={item.title} className="grid grid-cols-[7.5rem_1fr] items-center gap-4 rounded-2xl border border-gold/30 bg-cream-light p-3 shadow-soft sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <Reveal as="figure" variant="right" delay={150 + i * 120} key={item.title} className="grid grid-cols-[7.5rem_1fr] items-center gap-4 rounded-2xl border border-ink/[0.08] bg-white p-3 sm:grid-cols-[10rem_1fr] sm:gap-6">
                 <div className="relative aspect-square overflow-hidden rounded-xl bg-cream-alt">
                   <Image src={item.image} alt={item.alt} fill sizes="160px" className="object-cover" />
                 </div>
@@ -50,11 +49,11 @@ export function Nathdwara() {
             ))}
 
             <div className="mt-3">
-              <h3 className="font-serif text-[1.75rem] font-bold text-emerald">Worth the short trip</h3>
+              <h3 className="font-serif text-[1.75rem] font-bold text-ink">Worth the short trip</h3>
               <CreeperDivider className="-ml-2 mt-2 w-48" />
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {siteConfig.nearby.map((place, i) => (
-                  <Reveal as="li" variant="pop" delay={i * 90} key={place.name} className="overflow-hidden rounded-xl border border-gold/30 bg-cream-light shadow-soft">
+                  <Reveal as="li" variant="pop" delay={i * 90} key={place.name} className="overflow-hidden rounded-xl border border-ink/[0.08] bg-white">
                     <div className="relative aspect-[4/3.2] bg-cream-alt">
                       <Image src={place.image} alt={place.alt} fill sizes="(max-width: 640px) 45vw, 180px" placeholder="blur" blurDataURL={BLUR_DATA_URL} className="object-cover" />
                     </div>
@@ -70,10 +69,10 @@ export function Nathdwara() {
               </ul>
               <Link
                 href="/attractions"
-                className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald underline decoration-gold/60 decoration-2 underline-offset-[6px] hover:decoration-emerald"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-gold/60 decoration-2 underline-offset-[6px] hover:decoration-emerald"
               >
                 See all nearby attractions
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

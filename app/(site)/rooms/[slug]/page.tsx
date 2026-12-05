@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight, Phone, Star } from "lucide-react";
-import { siteConfig, about } from "@/lib/site-config";
+import { ArrowLeft, ChevronRight, Clock, Footprints, Phone, Star, UserRound } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 import {
   absoluteUrl,
   breadcrumbSchema,
@@ -26,19 +25,8 @@ import { ShareSave } from "@/components/room/share-save";
 import { AmenitiesSection } from "@/components/room/amenities-section";
 import { ReviewsSection } from "@/components/room/reviews-section";
 import { MobileBookBar } from "@/components/room/mobile-book-bar";
-import { Laurel } from "@/components/room/laurel";
 import { summarizeReviews, formatRating } from "@/components/room/review-summary";
-import { ArchFrame } from "@/components/heritage";
-import {
-  DistanceLadder,
-  MoreRoomCard,
-  RoomStory,
-  SleepFrames,
-  TempleWalk,
-  ThingsToKnow,
-  VillaFacts,
-} from "@/components/room/room-story";
-import { BLUR_DATA_URL } from "@/lib/utils";
+import { DistanceLadder, MoreRoomCard } from "@/components/room/room-story";
 
 export const revalidate = 3600;
 
@@ -81,18 +69,16 @@ export async function generateMetadata({
 const TABS = [
   { id: "overview", label: "Overview" },
   { id: "amenities", label: "Amenities" },
-  { id: "bedroom", label: "Bedroom details" },
   { id: "reviews", label: "Reviews" },
   { id: "location", label: "Location" },
-  { id: "about", label: "About the villa" },
-  { id: "rules", label: "Cancellation & house rules" },
+  { id: "rules", label: "House rules" },
 ];
 
 /** Facilities already covered by every room's own amenity list. */
 const IN_ROOM = /\b(ac|non-ac)\b|water|bath|wi-?fi|parking|tea|coffee|mineral/i;
 
 const SECTION = "border-t border-ui-hair py-10 lg:py-12";
-const H2 = "font-serif text-[28px] font-bold leading-tight text-ui sm:text-[32px]";
+const H2 = "font-serif text-[1.75rem] font-semibold leading-tight text-ink sm:text-[2rem]";
 
 export default async function RoomDetailPage({
   params,
@@ -114,12 +100,10 @@ export default async function RoomDetailPage({
   const isNonAc = room.features.some((f) => /non[\s-]?ac/i.test(f));
   const summary = summarizeReviews(reviews);
   const propertyAmenities = siteConfig.facilities.map((f) => f.label).filter((l) => !IN_ROOM.test(l));
-  const bathroomPhoto = images.find((src) => /bath/i.test(src));
   const facts = [room.guests, "1 room", room.bed, "1 bathroom", room.size].filter(
     (f) => f && f.trim() !== ""
   );
   const kind = `${isNonAc ? "Non-AC" : "AC"} room in ${contact.address.city}, India`;
-  const host = about.hosts[0];
 
   // HotelRoom + Offer makes the nightly rate eligible for rich results, and
   // ties this page back to the site-wide Hotel entity in the root layout.
@@ -179,12 +163,11 @@ export default async function RoomDetailPage({
               <span className="text-ui">{room.name}</span>
             </nav>
             {/* Title centred; share and save keep to the right. */}
-            <div className="mt-3 grid grid-cols-[1fr_auto_1fr] items-end gap-6">
-              <span aria-hidden="true" />
-              <h1 className="text-center font-serif leading-[1.05]">
-                <RoomName name={room.name} className="text-[3.4rem]" />
+            <div className="mt-3 flex items-end justify-between gap-6">
+              <h1 className="font-serif text-[2.8rem] font-semibold leading-[1.05] text-ink">
+                {room.name}
                 {room.tagline ? (
-                  <span className="mt-1 block text-[1.6rem] font-semibold italic text-gold-dark">{room.tagline}</span>
+                  <span className="mt-1.5 block font-sans text-lg font-normal text-ink/70">{room.tagline}</span>
                 ) : null}
               </h1>
               <div className="justify-self-end">
@@ -211,36 +194,13 @@ export default async function RoomDetailPage({
 
           {/* Phones: details sheet that overlaps the bottom of the photo */}
           <div className="relative z-10 -mx-5 -mt-7 rounded-t-[24px] bg-cream px-6 pt-7 text-center md:hidden">
-            <h1 className="font-serif leading-[1.05]">
-              <RoomName name={room.name} className="text-[2.6rem]" />
+            <h1 className="font-serif text-[2.4rem] font-semibold leading-[1.05] text-ink">
+              {room.name}
               {room.tagline ? (
-                <span className="mt-1 block text-[1.3rem] font-semibold italic text-gold-dark">{room.tagline}</span>
+                <span className="mt-1 block font-sans text-base font-normal text-ink/70">{room.tagline}</span>
               ) : null}
             </h1>
-            <p className="mt-4 text-base">{kind}</p>
-            <p className="mt-0.5 text-sm text-ui-muted">{facts.join(" · ")}</p>
-
-            {summary.count ? (
-              <a href="#reviews" className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center border-b border-ui-hair pb-6">
-                <span>
-                  <span className="block font-serif text-2xl font-bold leading-tight">{formatRating(summary.average)}</span>
-                  <Stars className="mt-1 justify-center" />
-                </span>
-                <span className="flex items-center border-x border-ui-hair px-4">
-                  <Laurel className="h-9 w-6 text-gold-dark" />
-                  <span className="font-serif text-lg font-bold leading-[18px]">
-                    {summary.guestFavourite ? (<>Guest<br />favourite</>) : (<>Guest<br />reviews</>)}
-                  </span>
-                  <Laurel side="right" className="h-9 w-6 text-gold-dark" />
-                </span>
-                <span>
-                  <span className="block font-serif text-2xl font-bold leading-tight">{summary.count}</span>
-                  <span className="text-xs font-semibold underline underline-offset-2">
-                    Review{summary.count === 1 ? "" : "s"}
-                  </span>
-                </span>
-              </a>
-            ) : null}
+            <p className="mt-3 text-sm text-ui-muted">{facts.join(", ")}</p>
           </div>
         </div>
       </section>
@@ -254,61 +214,36 @@ export default async function RoomDetailPage({
           <div id="overview" className="min-w-0 pt-6 md:pt-8 lg:col-start-1 lg:row-start-1">
             <div className="hidden md:block">
               <h2 className={H2}>{kind}</h2>
-              <p className="mt-1.5 text-base">{facts.join(" · ")}</p>
+              <p className="mt-1.5 text-base text-ink/75">{facts.join(", ")}</p>
             </div>
-
-            {/* Guest favourite */}
             {summary.count ? (
-              <a
-                href="#reviews"
-                className="mt-8 hidden items-center gap-6 rounded-[16px] border border-ui-line bg-cream-light px-6 py-5 transition-shadow hover:shadow-float md:flex"
-              >
-                <span className="flex shrink-0 items-center">
-                  <Laurel className="h-10 w-7 text-gold-dark" />
-                  <span className="text-center font-serif text-[22px] font-bold leading-[22px]">
-                    {summary.guestFavourite ? (<>Guest<br />favourite</>) : (<>Guest<br />reviews</>)}
-                  </span>
-                  <Laurel side="right" className="h-10 w-7 text-gold-dark" />
-                </span>
-                <span className="flex-1 text-[17px] font-semibold leading-[22px]">
-                  Guests love the clean rooms, warm hosts and the short walk to Shrinathji
-                </span>
-                <span className="flex shrink-0 items-center gap-5">
-                  <span className="text-center">
-                    <span className="block font-serif text-[28px] font-bold leading-tight">{formatRating(summary.average)}</span>
-                    <Stars className="mt-0.5" />
-                  </span>
-                  <span className="h-10 w-px bg-ui-line" aria-hidden="true" />
-                  <span className="text-center">
-                    <span className="block font-serif text-[28px] font-bold leading-tight">{summary.count}</span>
-                    <span className="text-xs font-semibold underline underline-offset-2">
-                      Review{summary.count === 1 ? "" : "s"}
-                    </span>
-                  </span>
+              <a href="#reviews" className="mt-3 inline-flex items-center gap-1.5 text-base text-ink hover:underline">
+                <Star className="h-4 w-4 fill-gold text-gold" aria-hidden="true" />
+                <span className="font-semibold">{formatRating(summary.average)}</span>
+                <span className="text-ink/60">
+                  from {summary.count} review{summary.count === 1 ? "" : "s"}
                 </span>
               </a>
             ) : null}
 
-            {/* Host */}
-            <div className="flex items-center gap-5 border-b border-ui-hair pb-6 md:mt-8 md:border-t md:pt-6">
-              <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-emerald ring-2 ring-gold/40">
-                {brand.logo ? <Image src={brand.logo} alt="" fill sizes="40px" className="object-contain" /> : null}
-              </span>
-              <div>
-                <p className="font-serif text-xl font-bold">Hosted by a local Nathdwara family</p>
-                <p className="text-sm text-ui-muted">{host?.role ?? "Owners & Hosts"} · Guests are family</p>
-              </div>
-            </div>
+            {/* The three things guests ask first. */}
+            <ul className="mt-7 divide-y divide-ui-hair border-y border-ui-hair">
+              {[
+                { icon: Footprints, title: `${brand.templeWalkTime.replace(/^./, (c) => c.toUpperCase())} to Shrinathji Temple`, sub: "1.2 km through the old town, easy for Mangla darshan" },
+                { icon: Clock, title: `Check-in from ${siteConfig.checkInTime}`, sub: `Check-out by ${siteConfig.checkOutTime}` },
+                { icon: UserRound, title: "Hosted by a local Nathdwara family", sub: "We live here and look after every guest ourselves" },
+              ].map((h) => (
+                <li key={h.title} className="flex items-start gap-4 py-4">
+                  <h.icon className="mt-0.5 h-6 w-6 shrink-0 text-ink/70" aria-hidden="true" />
+                  <div>
+                    <p className="text-base font-semibold text-ink">{h.title}</p>
+                    <p className="text-sm text-ink/65">{h.sub}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-            {/* Highlights: the walk to darshan leads, the rest sit quietly beneath it */}
-            <div className="border-b border-ui-hair py-8">
-              <TempleWalk walkTime={brand.templeWalkTime} checkIn={siteConfig.checkInTime} checkOut={siteConfig.checkOutTime} />
-            </div>
-
-            {/* About this room */}
-            <div className="py-9">
-              <RoomStory blurb={room.blurb} />
-            </div>
+            <p className="py-7 text-[1.05rem] leading-8 text-ink/85">{room.blurb}</p>
           </div>
 
           {/* Booking card: beside everything on desktop, after the overview on phones. */}
@@ -340,28 +275,12 @@ export default async function RoomDetailPage({
               </div>
             </section>
 
-            {/* Bedroom */}
-            <section id="bedroom" className={SECTION}>
-              <h2 className={H2}>Where you&apos;ll sleep</h2>
-              <div className="mt-7">
-                <SleepFrames
-                  bedImage={room.image}
-                  bedAlt={room.alt}
-                  bed={room.bed}
-                  guests={room.guests}
-                  bathImage={bathroomPhoto}
-                  bathAlt={`${room.name} attached bathroom`}
-                />
-              </div>
-            </section>
-
             {/* Reviews */}
             <section id="reviews" className={SECTION}>
               <h2 className="sr-only">Reviews</h2>
               <ReviewsSection
                 reviews={reviews}
                 summary={summary}
-                brandName={brand.name}
                 room={{ slug: room.slug, name: room.name }}
                 whatsappNumber={contact.phones.e164Primary.replace("+", "")}
               />
@@ -384,15 +303,14 @@ export default async function RoomDetailPage({
                       href={contact.links.mapsDirections}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1 rounded-full border border-gold/60 px-4 py-2 text-[15px] font-semibold text-emerald transition hover:border-emerald hover:bg-cream-light"
+                      className="mt-4 inline-flex items-center gap-1 rounded-full border border-emerald/70 px-4 py-2 text-[15px] font-semibold text-ink transition-colors hover:bg-[#F6E4E1]"
                     >
                       Get directions <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </div>
                 </div>
-                <div className="relative rounded-[18px] p-[7px] md:self-start">
-                  <div className="pointer-events-none absolute inset-0 rounded-[18px] border border-gold/50" aria-hidden="true" />
-                  <div className="overflow-hidden rounded-[12px] bg-ui-soft">
+                <div className="md:self-start">
+                  <div className="overflow-hidden rounded-[1.25rem] border border-ink/[0.08] bg-ui-soft">
                     <iframe
                       src={contact.links.mapsEmbed}
                       title={`Map showing ${brand.name}`}
@@ -405,57 +323,25 @@ export default async function RoomDetailPage({
               </div>
             </section>
 
-            {/* About the villa */}
-            <section id="about" className={SECTION}>
-              <div className="grid gap-8 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:items-center sm:gap-10">
-                <ArchFrame className="mx-auto w-full max-w-[300px] sm:max-w-none">
-                  <div className="relative aspect-[4/5]">
-                    <Image
-                      src="/images/hero/villa-twilight.webp"
-                      alt={`${brand.name} at dusk, a red Rajasthani building with lit jharokha balconies`}
-                      fill
-                      sizes="(max-width: 640px) 300px, 280px"
-                      placeholder="blur"
-                      blurDataURL={BLUR_DATA_URL}
-                      className="object-cover object-[50%_35%]"
-                    />
-                  </div>
-                </ArchFrame>
-                <div>
-                  <h2 className={H2}>About {brand.name}</h2>
-                  <p className="mt-5 text-base leading-7">{about.intro}</p>
-                  <p className="mt-4 text-base leading-7 text-ui/85">{about.story[1]}</p>
-                  <div className="mt-7">
-                    <VillaFacts
-                      facts={[
-                        { k: "Rooms", v: `${allRooms.length} rooms` },
-                        { k: "Room types", v: "AC & non-AC" },
-                        { k: "Shrinathji Temple", v: brand.templeWalkTime },
-                        { k: "Parking", v: "Private parking" },
-                      ]}
-                    />
-                  </div>
-                  <Link
-                    href="/about"
-                    className="mt-6 inline-flex items-center gap-1 text-base font-semibold text-emerald underline decoration-gold/60 underline-offset-4 hover:decoration-emerald"
-                  >
-                    Read our story <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </div>
-            </section>
-
             {/* Cancellation & house rules */}
             <section id="rules" className={`${SECTION} pb-0 md:pb-0`}>
-              <h2 className={H2}>Things to know</h2>
-              <div className="mt-8">
-                <ThingsToKnow
-                  checkIn={siteConfig.checkInTime}
-                  checkOut={siteConfig.checkOutTime}
-                  guests={room.guests}
-                  advance={siteConfig.advanceAmount}
-                />
-              </div>
+              <h2 className={H2}>House rules</h2>
+              <dl className="mt-6 grid gap-6 sm:grid-cols-3">
+                {[
+                  { k: "Check-in and check-out", v: [`Check-in from ${siteConfig.checkInTime}`, `Check-out by ${siteConfig.checkOutTime}`, `${room.guests} at most`] },
+                  { k: "Cancellation", v: ["Free cancellation up to 24 hours before check-in", "No refund after that"] },
+                  { k: "Payment", v: [`₹${siteConfig.advanceAmount} online to confirm`, "The rest at check-in"] },
+                ].map((r) => (
+                  <div key={r.k}>
+                    <dt className="text-base font-semibold text-ink">{r.k}</dt>
+                    {r.v.map((line) => (
+                      <dd key={line} className="mt-1 text-[0.95rem] text-ink/75">
+                        {line}
+                      </dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
             </section>
           </div>
         </div>
@@ -468,7 +354,7 @@ export default async function RoomDetailPage({
             <h2 className={H2}>More rooms at {brand.shortName}</h2>
             <Link
               href="/rooms"
-              className="hidden shrink-0 text-[15px] font-semibold text-emerald underline decoration-gold/60 underline-offset-4 hover:decoration-emerald sm:inline"
+              className="hidden shrink-0 text-[15px] font-semibold text-ink underline decoration-gold/60 underline-offset-4 hover:decoration-emerald sm:inline"
             >
               Compare all {allRooms.length} rooms
             </Link>
@@ -482,7 +368,7 @@ export default async function RoomDetailPage({
           </ul>
           <Link
             href="/rooms"
-            className="mt-6 inline-block text-[15px] font-semibold text-emerald underline decoration-gold/60 underline-offset-4 sm:hidden"
+            className="mt-6 inline-block text-[15px] font-semibold text-ink underline decoration-gold/60 underline-offset-4 sm:hidden"
           >
             Compare all {allRooms.length} rooms
           </Link>
@@ -491,31 +377,5 @@ export default async function RoomDetailPage({
 
       <MobileBookBar priceNight={room.priceNight} />
     </div>
-  );
-}
-
-/**
- * The room's name as the page's hero: heavy serif in deep emerald with a gold
- * sheen passing over it, set on a soft gold highlighter stroke.
- */
-function RoomName({ name, className }: { name: string; className?: string }) {
-  return (
-    <span className={`relative inline-block font-bold tracking-[-0.01em] ${className ?? ""}`}>
-      <span
-        className="absolute inset-x-[-0.15em] bottom-[0.08em] -z-0 h-[0.32em] -skew-x-6 rounded-full bg-[linear-gradient(90deg,rgba(224,199,126,0.75),rgba(199,162,74,0.45))]"
-        aria-hidden="true"
-      />
-      <span className="ui-text-sheen relative text-emerald">{name}</span>
-    </span>
-  );
-}
-
-function Stars({ className }: { className?: string }) {
-  return (
-    <span className={`flex gap-[2px] ${className ?? ""}`} aria-hidden="true">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="h-3 w-3 fill-gold text-gold" />
-      ))}
-    </span>
   );
 }

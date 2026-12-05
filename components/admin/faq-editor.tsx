@@ -36,9 +36,9 @@ export function FaqEditor({ initial }: { initial: Faq[] }) {
           </div>
         </div>
       ))}
-      <button type="button" onClick={() => setItems((current) => [...current, { q: "", a: "" }])} className="inline-flex min-h-11 w-fit items-center gap-1 rounded-lg border border-emerald/40 px-3 text-sm font-medium text-emerald hover:bg-emerald/10"><Plus className="h-4 w-4" />Add a question</button>
+      <button type="button" onClick={() => setItems((current) => [...current, { q: "", a: "" }])} className="inline-flex min-h-11 w-fit items-center gap-1 rounded-lg border border-emerald/40 px-3 text-sm font-medium text-ink hover:bg-emerald/10"><Plus className="h-4 w-4" />Add a question</button>
       {state.error ? <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{state.error}</p> : null}
-      {state.ok ? <p role="status" className="rounded-lg bg-emerald/10 px-4 py-3 text-sm text-emerald">FAQs saved. Your website is updated.</p> : null}
+      {state.ok ? <p role="status" className="rounded-lg bg-emerald/10 px-4 py-3 text-sm text-ink">FAQs saved. Your website is updated.</p> : null}
       <SaveButton />
     </form>
   );

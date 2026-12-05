@@ -10,7 +10,7 @@ export async function CtaBand() {
   return (
     <section
       aria-label="Book your stay"
-      className="relative overflow-hidden border-y border-gold/40 bg-[radial-gradient(ellipse_at_82%_15%,rgba(199,162,74,0.18),transparent_38%),#1e4a3c] text-cream-light"
+      className="relative overflow-hidden border-y border-gold/40 bg-[radial-gradient(ellipse_at_82%_15%,rgba(217,160,67,0.18),transparent_38%),#6E1F22] text-cream-light"
     >
       <div className="container grid items-center gap-8 py-14 md:grid-cols-2 md:py-16">
         <Reveal>

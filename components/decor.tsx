@@ -90,9 +90,9 @@ export function PeacockFeather({ className }: { className?: string }) {
         strokeWidth="2"
         opacity="0.85"
       />
-      <ellipse cx="60" cy="86" rx="20" ry="34" fill="#1E4A3C" opacity="0.55" />
-      <ellipse cx="60" cy="80" rx="12" ry="20" fill="#C7A24A" opacity="0.9" />
-      <ellipse cx="60" cy="80" rx="6" ry="11" fill="#1E4A3C" />
+      <ellipse cx="60" cy="86" rx="20" ry="34" fill="#6E1F22" opacity="0.55" />
+      <ellipse cx="60" cy="80" rx="12" ry="20" fill="#D9A043" opacity="0.9" />
+      <ellipse cx="60" cy="80" rx="6" ry="11" fill="#6E1F22" />
       {Array.from({ length: 11 }).map((_, i) => {
         const a = (-50 + i * 10) * (Math.PI / 180);
         const x = 60 + Math.sin(a) * 40;
@@ -202,24 +202,24 @@ export function KrishnaIllustration({ className }: { className?: string }) {
       fill="none"
     >
       {/* peacock-feather crown */}
-      <path d="M100 22c-6-14 4-20 10-14M100 22c6-14 18-14 16-4" stroke="#C7A24A" strokeWidth="2" />
-      <ellipse cx="118" cy="14" rx="5" ry="8" fill="#C7A24A" opacity="0.8" />
-      <ellipse cx="118" cy="14" rx="2" ry="3.5" fill="#1E4A3C" />
+      <path d="M100 22c-6-14 4-20 10-14M100 22c6-14 18-14 16-4" stroke="#D9A043" strokeWidth="2" />
+      <ellipse cx="118" cy="14" rx="5" ry="8" fill="#D9A043" opacity="0.8" />
+      <ellipse cx="118" cy="14" rx="2" ry="3.5" fill="#6E1F22" />
       {/* head */}
-      <circle cx="100" cy="54" r="26" fill="#E0C77E" />
-      <path d="M74 50c0-18 12-30 26-30s26 12 26 30" fill="#163528" />
+      <circle cx="100" cy="54" r="26" fill="#F0C978" />
+      <path d="M74 50c0-18 12-30 26-30s26 12 26 30" fill="#4A1517" />
       {/* face crescent */}
-      <circle cx="92" cy="56" r="2.4" fill="#163528" />
-      <circle cx="108" cy="56" r="2.4" fill="#163528" />
-      <path d="M94 66c4 3 8 3 12 0" stroke="#163528" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="92" cy="56" r="2.4" fill="#4A1517" />
+      <circle cx="108" cy="56" r="2.4" fill="#4A1517" />
+      <path d="M94 66c4 3 8 3 12 0" stroke="#4A1517" strokeWidth="1.6" strokeLinecap="round" />
       {/* dhoti / body */}
-      <path d="M70 96c8-10 52-10 60 0l8 120H62z" fill="#C7A24A" />
-      <path d="M70 96c8-10 52-10 60 0l4 60H66z" fill="#E0C77E" opacity="0.9" />
+      <path d="M70 96c8-10 52-10 60 0l8 120H62z" fill="#D9A043" />
+      <path d="M70 96c8-10 52-10 60 0l4 60H66z" fill="#F0C978" opacity="0.9" />
       {/* flute */}
-      <line x1="48" y1="120" x2="150" y2="150" stroke="#A8842F" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="78" cy="129" r="1.6" fill="#163528" />
-      <circle cx="92" cy="133" r="1.6" fill="#163528" />
-      <circle cx="106" cy="137" r="1.6" fill="#163528" />
+      <line x1="48" y1="120" x2="150" y2="150" stroke="#B07A26" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="78" cy="129" r="1.6" fill="#4A1517" />
+      <circle cx="92" cy="133" r="1.6" fill="#4A1517" />
+      <circle cx="106" cy="137" r="1.6" fill="#4A1517" />
     </svg>
   );
 }

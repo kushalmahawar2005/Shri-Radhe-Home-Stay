@@ -3,7 +3,7 @@ import { Instagram, MapPin, MessageCircle, Navigation, Phone } from "lucide-reac
 import type { getContact } from "@/lib/content-store";
 import { HomeHeading } from "@/components/home/home-heading";
 import { Reveal } from "@/components/home/motion";
-import { DeckleEdge, KadambaBranch, LotusPond } from "@/components/home/ornaments";
+import { DeckleEdge, KadambaBranch } from "@/components/home/ornaments";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 type Contact = Awaited<ReturnType<typeof getContact>>;
@@ -29,15 +29,15 @@ export function FindUs({ brandName, contact }: { brandName: string; contact: Con
             <li className="flex items-center gap-4">
               <span className="grid h-6 w-6 shrink-0 place-items-center text-[#8a4f22]"><Phone className="h-5 w-5" aria-hidden="true" /></span>
               <span className="flex flex-wrap gap-x-3 gap-y-1 font-medium">
-                <a className="underline decoration-gold/50 underline-offset-4 hover:text-emerald" href={phones.telPrimary}>{phones.primary}</a>
+                <a className="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={phones.telPrimary}>{phones.primary}</a>
                 {phones.secondary ? (
-                  <a className="underline decoration-gold/50 underline-offset-4 hover:text-emerald" href={phones.telSecondary}>{phones.secondary}</a>
+                  <a className="underline decoration-gold/50 underline-offset-4 hover:text-ink" href={phones.telSecondary}>{phones.secondary}</a>
                 ) : null}
               </span>
             </li>
             <li className="flex items-center gap-4">
               <span className="grid h-6 w-6 shrink-0 place-items-center text-[#8a4f22]"><Instagram className="h-5 w-5" aria-hidden="true" /></span>
-              <a href={links.instagram} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-gold/50 underline-offset-4 hover:text-emerald">
+              <a href={links.instagram} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-gold/50 underline-offset-4 hover:text-ink">
                 {links.instagramHandle}
               </a>
             </li>
@@ -46,10 +46,10 @@ export function FindUs({ brandName, contact }: { brandName: string; contact: Con
             href={links.mapsDirections}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-auto mt-8 flex h-12 w-fit items-center gap-2 rounded-full border-2 border-gold px-7 text-sm font-semibold uppercase tracking-wide text-emerald transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="mx-auto mt-8 flex h-12 w-fit items-center gap-2 rounded-full border-2 border-gold px-7 text-sm font-semibold text-ink transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             <Navigation className="h-4 w-4" aria-hidden="true" />
-            Get Directions
+            Get directions
           </a>
         </div>
 
@@ -68,18 +68,26 @@ export function FindUs({ brandName, contact }: { brandName: string; contact: Con
   );
 }
 
-/** The closing invitation, over a lotus pond. */
+/** The four things Nathdwara is best known for, with one plain line each. */
+const FAMOUS: [string, string][] = [
+  ["Shrinathji Temple", "Eight darshans a day"],
+  ["Statue of Belief", "369 ft statue of Shiva"],
+  ["Pichwai paintings", "The town's own art"],
+  ["Annakut utsav", "The day after Diwali"],
+];
+
+/** The closing invitation. */
 export function ClosingCta({ contact, above }: { contact: Contact; above: string }) {
   const { phones, links } = contact;
   return (
-    <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-emerald text-cream-light">
+    <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-gradient-to-b from-emerald from-60% to-emerald-dark text-cream-light">
       <DeckleEdge fill={above} />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_20%,rgba(224,199,126,0.18),transparent_42%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_78%_20%,rgba(240,201,120,0.18),transparent_42%)]" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-6 top-2 w-[180px] -scale-x-100 sm:w-[280px] md:hidden xl:block">
         <KadambaBranch className="home-sway w-full" />
       </div>
 
-      <div className="container relative grid items-center gap-10 pb-[max(6.5rem,calc(14.3vw+2rem))] pt-14 lg:pt-20 md:grid-cols-[1.1fr_0.9fr]">
+      <div className="container relative grid items-center gap-10 pb-14 pt-14 lg:pb-20 lg:pt-20 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <HomeHeading
             id="cta-heading"
@@ -93,18 +101,31 @@ export function ClosingCta({ contact, above }: { contact: Contact; above: string
               href={links.whatsappPrimary}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 text-[0.95rem] font-semibold uppercase tracking-wide text-ink shadow-soft transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light focus-visible:ring-offset-2 focus-visible:ring-offset-emerald"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gold px-7 text-[0.95rem] font-semibold text-ink shadow-soft transition-colors hover:bg-gold-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light focus-visible:ring-offset-2 focus-visible:ring-offset-emerald"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              WhatsApp Us
+              WhatsApp us
             </a>
             <a
               href={phones.telPrimary}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-cream-light/70 px-7 text-[0.95rem] font-semibold uppercase tracking-wide text-cream-light transition-colors hover:bg-cream-light/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light focus-visible:ring-offset-2 focus-visible:ring-offset-emerald"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border-2 border-cream-light/70 px-7 text-[0.95rem] font-semibold text-cream-light transition-colors hover:bg-cream-light/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream-light focus-visible:ring-offset-2 focus-visible:ring-offset-emerald"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               Call {phones.primary}
             </a>
+          </Reveal>
+
+          {/* What Nathdwara is known for: only the four things most visitors come for. */}
+          <Reveal delay={420} className="mt-10 border-t border-cream-light/15 pt-7">
+            <p className="text-center font-serif text-xl font-semibold text-cream-light">Famous in Nathdwara</p>
+            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-5 text-center lg:grid-cols-4">
+              {FAMOUS.map(([name, note]) => (
+                <li key={name}>
+                  <p className="text-[0.95rem] font-semibold leading-snug text-cream-light">{name}</p>
+                  <p className="mt-0.5 text-[0.82rem] leading-snug text-cream-light/70">{note}</p>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
 
@@ -122,11 +143,6 @@ export function ClosingCta({ contact, above }: { contact: Contact; above: string
             />
           </Reveal>
         </div>
-      </div>
-
-      {/* Holds still: its water ends in the footer's colour, so any movement would open a seam. */}
-      <div className="pointer-events-none absolute inset-x-0 -bottom-px">
-        <LotusPond className="block" />
       </div>
     </section>
   );

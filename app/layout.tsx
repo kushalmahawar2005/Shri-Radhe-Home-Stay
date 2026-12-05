@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Mukta } from "next/font/google";
+import { Cormorant_Garamond, Figtree, Mukta } from "next/font/google";
 import { siteConfig } from "@/lib/site-config";
 import { getBrand } from "@/lib/content-store";
 import { ALL_KEYWORDS } from "@/lib/seo";
@@ -11,6 +11,14 @@ const cormorant = Cormorant_Garamond({
   weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-cormorant",
+  display: "swap",
+});
+
+// UI and body text. Figtree has no Devanagari, so Mukta stays loaded as the
+// Hindi fallback in the `font-sans` stack.
+const figtree = Figtree({
+  subsets: ["latin"],
+  variable: "--font-figtree",
   display: "swap",
 });
 
@@ -96,7 +104,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1E4A3C",
+  themeColor: "#6E1F22",
   width: "device-width",
   initialScale: 1,
 };
@@ -107,7 +115,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${mukta.variable}`}>
+    <html lang="en-IN" className={`${cormorant.variable} ${figtree.variable} ${mukta.variable}`}>
       <body>
         {children}
         <JsonLd />

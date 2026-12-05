@@ -33,7 +33,7 @@ export function ListInput({
         {value.map((item, i) => (
           <span
             key={`${item}-${i}`}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-sm text-emerald"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-emerald/10 px-3 py-1 text-sm text-ink"
           >
             {item}
             <button
@@ -62,7 +62,7 @@ export function ListInput({
         <button
           type="button"
           onClick={add}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg border border-emerald/40 px-3 text-sm font-medium text-emerald hover:bg-emerald/10"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-lg border border-emerald/40 px-3 text-sm font-medium text-ink hover:bg-emerald/10"
         >
           <Plus className="h-4 w-4" /> Add
         </button>

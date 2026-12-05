@@ -101,13 +101,13 @@ export function WriteReview({
               >
                 <motion.svg
                   viewBox="0 0 64 64"
-                  className="h-20 w-20 text-emerald"
+                  className="h-20 w-20 text-ink"
                   initial={reduced ? false : { scale: 0.6, rotate: -20 }}
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: "spring", stiffness: 260, damping: 16 }}
                   aria-hidden="true"
                 >
-                  <circle cx="32" cy="32" r="30" fill="#E0C77E" opacity="0.35" />
+                  <circle cx="32" cy="32" r="30" fill="#F0C978" opacity="0.35" />
                   <motion.path
                     d="M19 33l9 9 18-20"
                     fill="none"
@@ -120,7 +120,7 @@ export function WriteReview({
                     transition={{ duration: 0.5, delay: 0.2 }}
                   />
                 </motion.svg>
-                <Dialog.Title className="mt-5 font-serif text-[2rem] font-bold text-emerald">Thank you!</Dialog.Title>
+                <Dialog.Title className="mt-5 font-serif text-[2rem] font-bold text-ink">Thank you!</Dialog.Title>
                 <p className="mt-2 max-w-sm text-base text-ui-muted">
                   WhatsApp has opened with your review for {room.name}. Tap send there so it reaches the host.
                 </p>
@@ -131,7 +131,7 @@ export function WriteReview({
             ) : (
               <motion.form key="form" onSubmit={onSubmit} noValidate exit={reduced ? undefined : { opacity: 0, y: -8 }}>
                 <Dialog.Title className="pr-10 font-serif text-[2rem] font-bold leading-tight">
-                  How was your stay in <span className="text-emerald">{room.name}</span>?
+                  How was your stay in <span className="text-ink">{room.name}</span>?
                 </Dialog.Title>
                 <p className="mt-1 text-sm text-ui-muted">Your review helps other families plan their darshan.</p>
 

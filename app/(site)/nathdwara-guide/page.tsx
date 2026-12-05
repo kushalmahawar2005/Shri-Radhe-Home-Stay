@@ -171,7 +171,7 @@ export default async function NathdwaraGuidePage() {
           <Reveal className="flex flex-col items-center gap-4 text-center">
             <Eyebrow>Travel Guide</Eyebrow>
             <h1 className="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
-              <span className="text-emerald">Nathdwara</span> Travel Guide
+              <span className="text-ink">Nathdwara</span> Travel Guide
             </h1>
             <p className="max-w-xl text-lg font-semibold leading-8 text-ink/85">
               Darshan timings, how to reach, what to see and where to stay.
@@ -229,7 +229,7 @@ export default async function NathdwaraGuidePage() {
                 key={r.mode}
                 className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft"
               >
-                <r.icon className="h-7 w-7 text-emerald" />
+                <r.icon className="h-7 w-7 text-ink" />
                 <h3 className="mt-4 font-sans text-lg font-bold text-ink">
                   {r.mode}
                 </h3>
@@ -258,7 +258,7 @@ export default async function NathdwaraGuidePage() {
                 <h3 className="mt-4 font-sans text-lg font-bold text-ink">
                   {s.season}
                 </h3>
-                <p className="mt-0.5 text-sm font-bold uppercase tracking-wide text-emerald">
+                <p className="mt-0.5 text-sm font-bold uppercase tracking-wide text-ink">
                   {s.verdict}
                 </p>
                 <p className="mt-2 font-medium leading-relaxed text-ink/85">{s.body}</p>
@@ -323,7 +323,7 @@ export default async function NathdwaraGuidePage() {
           <p className="mt-8 text-center">
             <Link
               href="/attractions"
-              className="font-medium text-emerald underline underline-offset-4 hover:text-gold-dark"
+              className="font-medium text-ink underline underline-offset-4 hover:text-gold-dark"
             >
               See all nearby attractions with travel times →
             </Link>
@@ -366,7 +366,7 @@ export default async function NathdwaraGuidePage() {
             </h2>
             <p className="text-lg font-medium leading-8 text-ink/85">
               {brand.name} is an{" "}
-              <strong className="font-bold text-emerald">8 minute walk</strong> from
+              <strong className="font-bold text-ink">8 minute walk</strong> from
               Shrinathji Temple. AC &amp; non-AC rooms, hot water, WiFi and parking.
             </p>
             <div className="mt-2 flex flex-wrap gap-3">

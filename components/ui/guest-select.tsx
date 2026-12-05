@@ -15,14 +15,18 @@ export function GuestSelect({
   options,
   onChange,
   label = "Guests",
+  appearance = "clean",
   className,
 }: {
   value: string;
   options: readonly string[];
   onChange: (value: string) => void;
   label?: string;
+  /** "bar": borderless segment for the home page search pill. */
+  appearance?: "clean" | "bar";
   className?: string;
 }) {
+  const bar = appearance === "bar";
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(() => Math.max(0, options.indexOf(value)));
   const ref = useRef<HTMLDivElement>(null);
@@ -114,19 +118,32 @@ export function GuestSelect({
         aria-labelledby={`${labelId} ${id}-value`}
         aria-activedescendant={open ? `${id}-opt-${active}` : undefined}
         className={cn(
-          "relative -mt-px flex w-full flex-col gap-0.5 rounded-b-[10px] border bg-cream-light px-3 py-2.5 pr-10 text-left transition-colors focus-visible:outline-none",
-          open ? "z-10 border-emerald ring-1 ring-emerald" : "border-gold/50 focus-visible:z-10 focus-visible:border-emerald focus-visible:ring-1 focus-visible:ring-emerald"
+          bar
+            ? cn(
+                "relative flex w-full flex-col gap-0.5 rounded-2xl px-5 py-3 pr-12 text-left transition-[background-color,box-shadow] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold md:rounded-full md:px-7 md:py-2.5",
+                open
+                  ? "bg-cream-alt"
+                  : "bg-cream-light/70 hover:bg-cream-light md:bg-transparent md:hover:bg-cream-light"
+              )
+            : cn(
+                "relative -mt-px flex w-full flex-col gap-0.5 rounded-b-[10px] border bg-cream-light px-3 py-2.5 pr-10 text-left transition-colors focus-visible:outline-none",
+                open ? "z-10 border-emerald ring-1 ring-emerald" : "border-gold/50 focus-visible:z-10 focus-visible:border-emerald focus-visible:ring-1 focus-visible:ring-emerald"
+              )
         )}
       >
-        <span id={labelId} className="text-[10px] font-extrabold uppercase tracking-[0.04em]">
+        <span
+          id={labelId}
+          className={bar ? "text-[0.8rem] font-semibold leading-5 text-ui-muted" : "text-xs font-semibold"}
+        >
           {label}
         </span>
-        <span id={`${id}-value`} className="text-sm">
+        <span id={`${id}-value`} className={bar ? "text-[0.98rem] font-medium leading-6 text-ink" : "text-sm"}>
           {value}
         </span>
         <ChevronDown
           className={cn(
-            "pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 transition-transform duration-200",
+            "pointer-events-none absolute top-1/2 h-5 w-5 -translate-y-1/2 transition-transform duration-200",
+            bar ? "right-5 text-ink/60" : "right-3",
             open && "rotate-180"
           )}
           aria-hidden="true"
@@ -139,7 +156,10 @@ export function GuestSelect({
           id={listId}
           role="listbox"
           aria-labelledby={labelId}
-          className="absolute inset-x-0 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-[16px] border border-ui-line bg-cream-light p-1.5 shadow-float"
+          className={cn(
+            "absolute inset-x-0 top-full z-30 max-h-72 overflow-y-auto rounded-[16px] border p-1.5 shadow-float",
+            bar ? "mt-3 min-w-[14rem] rounded-[18px] border-ui-line bg-white shadow-[0_24px_48px_-20px_rgba(110,31,34,0.35)]" : "mt-2 border-ui-line bg-cream-light"
+          )}
         >
           {options.map((o, i) => {
             const selected = o === value;
@@ -156,11 +176,11 @@ export function GuestSelect({
                 className={cn(
                   "flex cursor-pointer items-center justify-between gap-3 rounded-[10px] px-3 py-2.5 text-sm transition-colors",
                   i === active && "bg-ui-soft",
-                  selected && "font-semibold text-emerald"
+                  selected && "font-semibold text-ink"
                 )}
               >
                 {o}
-                {selected ? <Check className="h-4 w-4 shrink-0 text-emerald" aria-hidden="true" /> : null}
+                {selected ? <Check className="h-4 w-4 shrink-0 text-ink" aria-hidden="true" /> : null}
               </li>
             );
           })}

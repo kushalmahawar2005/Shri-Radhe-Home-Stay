@@ -73,7 +73,7 @@ export function GalleryAddForm({
         <SubmitBtn count={srcs.length} />
       </div>
       {state.ok ? (
-        <p role="status" className="rounded-xl bg-emerald/10 px-3 py-2 text-sm font-medium text-emerald">
+        <p role="status" className="rounded-xl bg-emerald/10 px-3 py-2 text-sm font-medium text-ink">
           {state.added === 1 ? "Photo added" : `${state.added} photos added`} to the room page and the gallery.
         </p>
       ) : null}

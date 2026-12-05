@@ -111,12 +111,12 @@ export function BookingSummary({ rooms }: { rooms: SummaryRoom[] }) {
             {paid ? (
               <div className="flex justify-between gap-3">
                 <dt className="text-ink/75">Advance paid</dt>
-                <dd className="font-medium text-emerald">− {rupees(advance)}</dd>
+                <dd className="font-medium text-ink">− {rupees(advance)}</dd>
               </div>
             ) : null}
             <div className="flex justify-between gap-3 border-t border-gold/25 pt-2">
               <dt className="font-semibold text-ink">{paid ? "Pay at check-in" : "Pay at the villa"}</dt>
-              <dd className={cn("text-lg font-bold text-emerald")}>{rupees(balance)}</dd>
+              <dd className={cn("text-lg font-bold text-ink")}>{rupees(balance)}</dd>
             </div>
           </dl>
         ) : null}
