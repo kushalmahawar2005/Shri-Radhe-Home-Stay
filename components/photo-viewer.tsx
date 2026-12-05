@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -26,6 +27,8 @@ export function PhotoViewer({
   onClose: () => void;
 }) {
   const [i, setI] = useState(start);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   useEffect(() => {
     if (open) setI(start);
   }, [open, start]);
@@ -53,7 +56,11 @@ export function PhotoViewer({
   const arrow =
     "absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-cream-light transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
-  return (
+  if (!mounted) return null;
+
+  // Portal to <body> so a transformed/sticky ancestor can't trap the viewer
+  // under the site header (which hid the close button on mobile).
+  return createPortal(
     <AnimatePresence>
       {open && photo ? (
         <motion.div
@@ -68,7 +75,7 @@ export function PhotoViewer({
           className="fixed inset-0 z-[70] flex flex-col bg-[#120a08]"
           onClick={onClose}
         >
-          <div className="flex items-center justify-between px-5 py-4 text-cream-light" onClick={(e) => e.stopPropagation()}>
+          <div className="flex items-center justify-between px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] text-cream-light" onClick={(e) => e.stopPropagation()}>
             <p className="text-sm">
               <span className="font-serif text-lg font-semibold">{title}</span>
               <span className="ml-3 tabular-nums text-cream-light/60">
@@ -101,6 +108,7 @@ export function PhotoViewer({
           </div>
         </motion.div>
       ) : null}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
