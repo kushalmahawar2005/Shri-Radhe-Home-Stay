@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
+import { RouteProgress } from "@/components/route-progress";
 import { getBrand, getContact } from "@/lib/content-store";
 
 export default async function SiteLayout({
@@ -17,6 +18,7 @@ export default async function SiteLayout({
       >
         Skip to content
       </a>
+      <RouteProgress />
       <Navbar
         brand={{
           name: brand.name,

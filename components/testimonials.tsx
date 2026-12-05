@@ -46,7 +46,7 @@ export function Testimonials({
                       <Star key={s} className="h-4 w-4 fill-gold text-gold" />
                     ))}
                   </div>
-                  <blockquote className="font-serif text-lg italic leading-relaxed text-ink/85">
+                  <blockquote className="text-[1.05rem] font-medium leading-7 text-ink">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <figcaption className="mt-4">

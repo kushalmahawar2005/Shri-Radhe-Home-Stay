@@ -13,14 +13,14 @@ const ARCH = "50% 50% 1rem 1rem / 22% 22% 1rem 1rem";
 export function Nathdwara() {
   const [darshan, ...culture] = siteConfig.divineEnergy;
   return (
-    <section id="nearby" aria-labelledby="nathdwara-heading" className="heritage-wash relative isolate overflow-x-clip bg-cream-alt py-16 sm:py-24">
+    <section id="nearby" aria-labelledby="nathdwara-heading" className="heritage-wash relative isolate overflow-x-clip bg-cream-alt py-16 lg:py-24">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-cream-alt/75" aria-hidden="true" />
       <div className="container">
         <HomeHeading
           id="nathdwara-heading"
           hindi="श्रीनाथजी की नगरी"
           title="A town filled with art and devotion"
-          subtitle="From the first darshan to the colours of Pichwai, Nathdwara has a beauty all its own."
+          subtitle="Darshan, Pichwai art and day trips, all close by."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10">
@@ -30,8 +30,8 @@ export function Nathdwara() {
             <Reveal variant="arch" duration={1400} className="relative aspect-[4/5] overflow-hidden bg-[#1c2550] shadow-card" style={{ borderRadius: ARCH }}>
               <Image src={darshan.image} alt={darshan.alt} fill sizes="(max-width: 1024px) 90vw, 40vw" className="object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#101a33]/90 via-[#101a33]/50 to-transparent px-6 pb-6 pt-16 text-cream-light">
-                <span className="block font-serif text-2xl font-semibold">{darshan.title}</span>
-                <span className="mt-1 block text-sm text-cream/80">{darshan.caption}</span>
+                <span className="block font-serif text-[1.75rem] font-bold">{darshan.title}</span>
+                <span className="mt-1 block text-[0.95rem] font-medium text-cream-light/95">{darshan.caption}</span>
               </figcaption>
             </Reveal>
           </figure>
@@ -43,14 +43,14 @@ export function Nathdwara() {
                   <Image src={item.image} alt={item.alt} fill sizes="160px" className="object-cover" />
                 </div>
                 <figcaption className="pr-2">
-                  <span className="block font-serif text-xl font-semibold leading-tight text-ink sm:text-2xl">{item.title}</span>
-                  <span className="mt-1.5 block text-sm leading-6 text-ink/70">{item.caption}</span>
+                  <span className="block font-serif text-[1.4rem] font-bold leading-tight text-ink sm:text-[1.65rem]">{item.title}</span>
+                  <span className="mt-1.5 block text-[0.95rem] font-medium leading-6 text-ink/80">{item.caption}</span>
                 </figcaption>
               </Reveal>
             ))}
 
             <div className="mt-3">
-              <h3 className="font-serif text-2xl font-semibold text-emerald">Worth the short trip</h3>
+              <h3 className="font-serif text-[1.75rem] font-bold text-emerald">Worth the short trip</h3>
               <CreeperDivider className="-ml-2 mt-2 w-48" />
               <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {siteConfig.nearby.map((place, i) => (
@@ -60,7 +60,7 @@ export function Nathdwara() {
                     </div>
                     <div className="px-2.5 py-2">
                       <p className="truncate text-sm font-semibold text-ink">{place.name}</p>
-                      <p className="mt-0.5 flex items-center gap-1 text-xs text-[#9a5b2a]">
+                      <p className="mt-0.5 flex items-center gap-1 text-xs font-semibold text-[#8a4f22]">
                         <MapPin className="h-3 w-3" aria-hidden="true" />
                         {place.distance}
                       </p>

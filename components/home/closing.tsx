@@ -14,20 +14,20 @@ const ARCH = "50% 50% 1rem 1rem / 24% 24% 1rem 1rem";
 export function FindUs({ brandName, contact }: { brandName: string; contact: Contact }) {
   const { address, phones, links } = contact;
   return (
-    <section id="find-us" aria-labelledby="find-heading" className="overflow-x-clip bg-cream-light py-16 sm:py-24">
+    <section id="find-us" aria-labelledby="find-heading" className="overflow-x-clip bg-cream-light py-16 lg:py-24">
       <div className="container grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-14">
         <div>
-          <HomeHeading id="find-heading" align="left" hindi="पता" title="Find us in Nathdwara" />
-          <Reveal as="ul" delay={150} className="mt-7 block space-y-5 text-ink/85">
+          <HomeHeading id="find-heading" hindi="पता" title="Find us in Nathdwara" />
+          <Reveal as="ul" delay={150} className="mx-auto mt-7 block w-fit space-y-5 text-ink/85">
             <li className="flex gap-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/45 text-[#9a5b2a]"><MapPin className="h-4 w-4" aria-hidden="true" /></span>
-              <span className="pt-2 leading-6">
+              <span className="grid h-6 w-6 shrink-0 place-items-center text-[#8a4f22]"><MapPin className="h-5 w-5" aria-hidden="true" /></span>
+              <span className="leading-6">
                 <span className="block font-semibold text-ink">{brandName}</span>
                 {address.full}
               </span>
             </li>
             <li className="flex items-center gap-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/45 text-[#9a5b2a]"><Phone className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="grid h-6 w-6 shrink-0 place-items-center text-[#8a4f22]"><Phone className="h-5 w-5" aria-hidden="true" /></span>
               <span className="flex flex-wrap gap-x-3 gap-y-1 font-medium">
                 <a className="underline decoration-gold/50 underline-offset-4 hover:text-emerald" href={phones.telPrimary}>{phones.primary}</a>
                 {phones.secondary ? (
@@ -36,7 +36,7 @@ export function FindUs({ brandName, contact }: { brandName: string; contact: Con
               </span>
             </li>
             <li className="flex items-center gap-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-gold/45 text-[#9a5b2a]"><Instagram className="h-4 w-4" aria-hidden="true" /></span>
+              <span className="grid h-6 w-6 shrink-0 place-items-center text-[#8a4f22]"><Instagram className="h-5 w-5" aria-hidden="true" /></span>
               <a href={links.instagram} target="_blank" rel="noopener noreferrer" className="font-medium underline decoration-gold/50 underline-offset-4 hover:text-emerald">
                 {links.instagramHandle}
               </a>
@@ -46,7 +46,7 @@ export function FindUs({ brandName, contact }: { brandName: string; contact: Con
             href={links.mapsDirections}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full border-2 border-gold px-7 text-sm font-semibold uppercase tracking-wide text-emerald transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+            className="mx-auto mt-8 flex h-12 w-fit items-center gap-2 rounded-full border-2 border-gold px-7 text-sm font-semibold uppercase tracking-wide text-emerald transition-colors hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
           >
             <Navigation className="h-4 w-4" aria-hidden="true" />
             Get Directions
@@ -79,17 +79,16 @@ export function ClosingCta({ contact, above }: { contact: Contact; above: string
         <KadambaBranch className="home-sway w-full" />
       </div>
 
-      <div className="container relative grid items-center gap-10 pb-[max(6.5rem,calc(14.3vw+2rem))] pt-14 sm:pt-20 md:grid-cols-[1.1fr_0.9fr]">
+      <div className="container relative grid items-center gap-10 pb-[max(6.5rem,calc(14.3vw+2rem))] pt-14 lg:pt-20 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <HomeHeading
             id="cta-heading"
             tone="dark"
-            align="left"
             hindi="जय श्री कृष्ण"
             title="Planning your Nathdwara visit?"
-            subtitle="Rooms fill up fast around festival and darshan days. Reach out on a call or WhatsApp and we'll hold the right room for you."
+            subtitle="Rooms fill fast on festival days. Call or WhatsApp to hold yours."
           />
-          <Reveal delay={320} className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Reveal delay={320} className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <a
               href={links.whatsappPrimary}
               target="_blank"

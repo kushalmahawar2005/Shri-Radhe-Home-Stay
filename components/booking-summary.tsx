@@ -24,11 +24,15 @@ function nightsBetween(a: string | null, b: string | null) {
 
 const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-export function BookingSummary() {
+export type SummaryRoom = { slug: string; name: string; image: string; alt: string; priceNight: string };
+
+export function BookingSummary({ rooms }: { rooms: SummaryRoom[] }) {
   const search = useSearchParams();
 
-  const roomName = search.get("room") ?? "Room on request";
-  const matched = siteConfig.rooms.find((r) => r.name === roomName);
+  // The live rooms come from the server, so a renamed room still finds its photo and rate.
+  const roomParam = search.get("room");
+  const matched = rooms.find((r) => r.name === roomParam || r.slug === roomParam);
+  const roomName = matched?.name ?? roomParam ?? "Room on request";
   const checkIn = search.get("checkin");
   const checkOut = search.get("checkout");
   const nights = nightsBetween(checkIn, checkOut);
@@ -63,7 +67,7 @@ export function BookingSummary() {
           </p>
           <p className="mt-1 font-serif text-2xl font-bold text-ink">{roomName}</p>
           {matched?.priceNight ? (
-            <p className="text-sm text-ink/60">{matched.priceNight} / night</p>
+            <p className="text-sm text-ink/75">{matched.priceNight} / night</p>
           ) : null}
         </div>
       </div>
@@ -71,18 +75,18 @@ export function BookingSummary() {
       {/* Stay */}
       <div className="grid gap-px bg-gold/15 sm:grid-cols-3">
         <div className="bg-cream-light p-4 sm:p-5">
-          <p className="flex items-center gap-1.5 text-xs text-ink/55"><CalendarDays className="h-3.5 w-3.5" /> Check-in</p>
+          <p className="flex items-center gap-1.5 text-xs text-ink/75"><CalendarDays className="h-3.5 w-3.5" /> Check-in</p>
           <p className="mt-1 font-semibold text-ink">{formatDate(checkIn)}</p>
         </div>
         <div className="bg-cream-light p-4 sm:p-5">
-          <p className="flex items-center gap-1.5 text-xs text-ink/55"><CalendarDays className="h-3.5 w-3.5" /> Check-out</p>
+          <p className="flex items-center gap-1.5 text-xs text-ink/75"><CalendarDays className="h-3.5 w-3.5" /> Check-out</p>
           <p className="mt-1 font-semibold text-ink">{formatDate(checkOut)}</p>
         </div>
         <div className="bg-cream-light p-4 sm:p-5">
-          <p className="flex items-center gap-1.5 text-xs text-ink/55"><Users className="h-3.5 w-3.5" /> Guests</p>
+          <p className="flex items-center gap-1.5 text-xs text-ink/75"><Users className="h-3.5 w-3.5" /> Guests</p>
           <p className="mt-1 font-semibold text-ink">
             {search.get("guests") || "—"}
-            {nights ? <span className="font-normal text-ink/60"> · {nights} night{nights === 1 ? "" : "s"}</span> : null}
+            {nights ? <span className="font-normal text-ink/75"> · {nights} night{nights === 1 ? "" : "s"}</span> : null}
           </p>
         </div>
       </div>
@@ -92,7 +96,7 @@ export function BookingSummary() {
         <dl className="space-y-2 text-sm">
           {guestRows.map((r) => (
             <div key={r.label} className="flex justify-between gap-3">
-              <dt className="text-ink/55">{r.label}</dt>
+              <dt className="text-ink/75">{r.label}</dt>
               <dd className="text-right font-medium text-ink">{r.value}</dd>
             </div>
           ))}
@@ -101,12 +105,12 @@ export function BookingSummary() {
         {total ? (
           <dl className="space-y-2 rounded-xl bg-cream p-4 text-sm">
             <div className="flex justify-between gap-3">
-              <dt className="text-ink/55">Total for stay</dt>
+              <dt className="text-ink/75">Total for stay</dt>
               <dd className="font-medium text-ink">{rupees(total)}</dd>
             </div>
             {paid ? (
               <div className="flex justify-between gap-3">
-                <dt className="text-ink/55">Advance paid</dt>
+                <dt className="text-ink/75">Advance paid</dt>
                 <dd className="font-medium text-emerald">− {rupees(advance)}</dd>
               </div>
             ) : null}

@@ -28,8 +28,8 @@ export function GreenBand() {
               variants={fadeUpVariants}
               className="flex items-center gap-3 border-l border-[#e1c57f]/35 pl-3 sm:pl-4"
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#e1c57f]/40 bg-white/[0.06] text-[#f0d487]">
-                <Icon name={highlight.icon} className="h-5 w-5" />
+              <span className="grid h-8 w-8 shrink-0 place-items-center text-[#f0d487]">
+                <Icon name={highlight.icon} className="h-7 w-7" />
               </span>
               <span>
                 <span className="block font-serif text-base font-semibold leading-tight text-[#fff8e9] sm:text-lg">

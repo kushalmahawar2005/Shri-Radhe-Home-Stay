@@ -44,11 +44,11 @@ export default async function ContentPage({ searchParams }: { searchParams: { se
     <div>
       <p className="text-sm font-semibold text-emerald">Manage your website</p>
       <h1 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">Website content</h1>
-      <p className="mt-1 text-sm text-ink/55">Choose what you want to update.</p>
+      <p className="mt-1 text-sm text-ink/75">Choose what you want to update.</p>
 
       <nav aria-label="Website content sections" className="mt-5 grid grid-cols-3 gap-1 rounded-2xl border border-gold/20 bg-cream-light p-1.5 sm:gap-2 sm:p-2">
         {tabs.map((tab) => (
-          <Link key={tab.id} href={`/admin/content?section=${tab.id}`} aria-current={section === tab.id ? "page" : undefined} className={`flex min-h-11 items-center justify-center rounded-xl px-1 text-center text-xs font-semibold sm:px-3 sm:text-sm ${section === tab.id ? "bg-emerald text-white" : "text-ink/65 hover:bg-emerald/10"}`}>
+          <Link key={tab.id} href={`/admin/content?section=${tab.id}`} aria-current={section === tab.id ? "page" : undefined} className={`flex min-h-11 items-center justify-center rounded-xl px-1 text-center text-xs font-semibold sm:px-3 sm:text-sm ${section === tab.id ? "bg-emerald text-white" : "text-ink/75 hover:bg-emerald/10"}`}>
             {tab.label}
           </Link>
         ))}
@@ -56,8 +56,8 @@ export default async function ContentPage({ searchParams }: { searchParams: { se
 
       <div className="mt-5">
         {section === "business" ? <BasicsForm data={basics} /> : null}
-        {section === "faqs" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Frequently asked questions</h2><p className="mb-4 text-sm text-ink/55">Add or edit the answers guests see on your website.</p><FaqEditor initial={faqs ?? defaultFaqs} /></section> : null}
-        {section === "reviews" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Guest reviews</h2><p className="mb-4 text-sm text-ink/55">Manage the reviews shown on your website.</p><TestimonialEditor initial={testimonials ?? [...siteConfig.testimonials]} /></section> : null}
+        {section === "faqs" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Frequently asked questions</h2><p className="mb-4 text-sm text-ink/75">Add or edit the answers guests see on your website.</p><FaqEditor initial={faqs ?? defaultFaqs} /></section> : null}
+        {section === "reviews" ? <section><h2 className="mb-1 font-serif text-xl font-bold text-ink">Guest reviews</h2><p className="mb-4 text-sm text-ink/75">Manage the reviews shown on your website.</p><TestimonialEditor initial={testimonials ?? [...siteConfig.testimonials]} /></section> : null}
       </div>
     </div>
   );

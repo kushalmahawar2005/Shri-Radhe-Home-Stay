@@ -1,47 +1,44 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { siteConfig } from "@/lib/site-config";
-import { Icon } from "@/components/icon";
 import { SectionHeading } from "@/components/section-heading";
-import { RevealGroup, fadeUpVariants } from "@/components/reveal";
+import { AmenityIcon } from "@/components/amenity-icon";
+import { PichwaiFrame } from "@/components/heritage";
+import { cn } from "@/lib/utils";
 
-function Tile({ icon, label }: { icon: string; label: string }) {
-  return (
-    <motion.div
-      variants={fadeUpVariants}
-      className="flex flex-col items-center gap-2 rounded-xl border border-gold/30 bg-cream-light px-2 py-4 text-center shadow-soft transition-colors hover:border-gold/70"
-    >
-      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gold/15">
-        <Icon name={icon} className="h-5 w-5 text-gold-dark" />
-      </span>
-      <span className="text-xs font-medium leading-tight text-ink/80">
-        {label}
-      </span>
-    </motion.div>
-  );
-}
+/** Comforts that come with the room itself; everything else belongs to the villa. */
+const IN_ROOM = /\bac\b|water|bath|wi-?fi|tea|coffee|mineral/i;
 
+/**
+ * "Our Facilities", set as one framed list rather than a wall of tiles: a
+ * double gold rule like the border of a Pichwai, the comforts split into what
+ * is in your room and what the villa shares, each with its line icon.
+ */
 export function Facilities({ compact = false }: { compact?: boolean }) {
+  const groups = [
+    { title: "In every room", items: siteConfig.facilities.filter((f) => IN_ROOM.test(f.label)) },
+    { title: "Around the villa", items: siteConfig.facilities.filter((f) => !IN_ROOM.test(f.label)) },
+  ].filter((g) => g.items.length);
+
   return (
     <div id="facilities">
-      <SectionHeading
-        eyebrow="Amenities"
-        title="Our Facilities"
-        highlight="Facilities"
-        align={compact ? "left" : "center"}
-      />
+      <SectionHeading title="Our Facilities" align={compact ? "left" : "center"} />
 
-      <RevealGroup
-        className={`mt-8 grid gap-3 ${
-          compact ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
-        }`}
-        stagger={0.05}
-      >
-        {siteConfig.facilities.map((f) => (
-          <Tile key={f.label} icon={f.icon} label={f.label} />
-        ))}
-      </RevealGroup>
+      <PichwaiFrame className="mx-auto mt-6 max-w-4xl lg:mt-10" innerClassName="px-5 py-7 sm:px-10 sm:py-9">
+          <div className={cn("grid gap-x-12 gap-y-9", !compact && "md:grid-cols-2")}>
+            {groups.map((g) => (
+              <section key={g.title} aria-label={g.title}>
+                <h3 className="font-serif text-[1.45rem] font-bold leading-tight text-emerald">{g.title}</h3>
+                <ul className="mt-3 divide-y divide-ui-hair">
+                  {g.items.map((f) => (
+                    <li key={f.label} className="flex items-center gap-4 py-3">
+                      <AmenityIcon label={f.label} />
+                      <span className="text-[15.5px] text-ink">{f.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+      </PichwaiFrame>
     </div>
   );
 }

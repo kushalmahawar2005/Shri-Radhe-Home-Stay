@@ -44,6 +44,10 @@ export type Testimonial = {
   author: string;
   location: string;
   rating: number;
+  /** ISO date the review was written, shown as "March 2026". */
+  date?: string;
+  /** The host's public reply, if any. */
+  hostReply?: string;
 };
 
 const PHONE_PRIMARY = "8619301401";
@@ -99,8 +103,9 @@ export const siteConfig = {
   tagline: "Stay With Peace & Devotion",
   description:
     "Book a family-friendly homestay in Nathdwara, an 8-minute walk from Shrinathji Temple. 7 AC & non-AC rooms with attached bathrooms, free tea & coffee, Wi-Fi and parking at Shri Radha Villa Stay.",
+  // The home page's welcome line (admin: Website content → Business → Welcome message).
   intro:
-    "Experience a comfortable stay near Shrinathji Temple with modern amenities, spiritual surroundings and authentic Nathdwara hospitality.",
+    "Clean AC & non-AC rooms, hot water 24x7 and free WiFi — 8 minutes on foot from Shrinathji Temple.",
 
   // ── Public site URL (override via NEXT_PUBLIC_SITE_URL) ──
   url: resolveSiteUrl(),
@@ -108,7 +113,7 @@ export const siteConfig = {
   // ── Transparent brand emblem used in the navbar, footer and structured data ──
   // Drop your file in /public and put its path here, e.g. "/logo.png".
   // Set to null to fall back to the built-in gold feather/leaf mark.
-  logo: "/logo-brand.webp" as string | null,
+  logo: "/logo-villa-stay.webp" as string | null,
 
   // ── NAP (Name / Address / Phone) ──
   address: {
@@ -159,6 +164,13 @@ export const siteConfig = {
 
   // ₹ advance amount for online booking confirmation
   advanceAmount: 500,
+
+  // The same room's nightly price on another booking site, shown struck
+  // through beside ours with the % saved. Only add prices you have actually
+  // seen listed there, and update `checked` when you look again. Rooms left
+  // out show no comparison. Example:
+  //   "radha-rani": { site: "Booking.com", price: 5400, checked: "Dec 2026" },
+  otaRates: {} as Record<string, { site: string; price: number; checked: string }>,
 
   // ── Navigation ──
   nav: [
@@ -487,7 +499,7 @@ export const attractions: Attraction[] = [
     name: "Shrinathji Temple",
     category: "Temple",
     blurb:
-      "The heart of devotion in Nathdwara. Dedicated to Lord Shrinathji (Krishna), this sacred temple is one of the most important pilgrimage sites for Vaishnav devotees.",
+      "Lord Shrinathji's temple — the reason Nathdwara exists.",
     image: "/images/shrinathji-temple-photo.webp",
     alt: "Entrance to Shrinathji Temple in Nathdwara",
     byCar: "1.2 km",
@@ -499,9 +511,9 @@ export const attractions: Attraction[] = [
     name: "Statue of Belief",
     category: "Spiritual",
     blurb:
-      "A symbol of faith and inspiration — the tallest statue of Lord Shiva in the world, standing 351 feet tall on the outskirts of Nathdwara.",
-    image: "/images/nearby-statue-illustration.webp",
-    alt: "AI-created watercolor illustration inspired by the Statue of Belief in Nathdwara",
+      "The world's tallest Shiva statue, 351 ft high.",
+    image: "/images/statue-of-belief-photo.webp",
+    alt: "The Statue of Belief in Nathdwara: Lord Shiva seated, with his trishul",
     byCar: "4.5 km",
     byBike: "10 Min",
     byWalk: "—",
@@ -511,9 +523,9 @@ export const attractions: Attraction[] = [
     name: "Haldighati",
     category: "Historical",
     blurb:
-      "The historic land of bravery, famous for the battle of Maharana Pratap and Chetak. This place is a symbol of Rajput valour and pride.",
-    image: "/images/nearby-haldighati-illustration.webp",
-    alt: "AI-created watercolor illustration of the Aravalli landscape at Haldighati",
+      "Battlefield of Maharana Pratap and Chetak.",
+    image: "/images/haldighati-pass-photo.webp",
+    alt: "The narrow Haldighati pass, cut between walls of turmeric-coloured rock",
     byCar: "18 km",
     byBike: "30 Min",
     byWalk: "—",
@@ -523,7 +535,7 @@ export const attractions: Attraction[] = [
     name: "Kumbhalgarh Fort",
     category: "Historical",
     blurb:
-      "A UNESCO World Heritage Site and a magnificent fort with massive walls, running rivers and a rich history of Mewar.",
+      "UNESCO fort with one of the world's longest walls.",
     image: "/images/nearby-kumbhalgarh-illustration.webp",
     alt: "AI-created watercolor illustration inspired by Kumbhalgarh Fort",
     byCar: "48 km",
@@ -535,7 +547,7 @@ export const attractions: Attraction[] = [
     name: "Eklingji Temple",
     category: "Temple",
     blurb:
-      "A divine abode of Lord Shiva — an ancient temple dedicated to Lord Eklingji, the presiding deity of Mewar.",
+      "Ancient Shiva temple, deity of the Mewar kings.",
     image: "/images/eklingji-temple-photo.webp",
     alt: "Eklingji Temple near Nathdwara",
     byCar: "22 km",
@@ -547,7 +559,7 @@ export const attractions: Attraction[] = [
     name: "Udaipur",
     category: "City & Culture",
     blurb:
-      "The City of Lakes — a beautiful city known for its lakes, palaces, gardens and royal heritage, perfect for a day trip from Nathdwara.",
+      "City of Lakes — palaces and lakes, an easy day trip.",
     image: "/images/udaipur-lake-pichola.webp",
     alt: "Lake Pichola and Jag Mandir in Udaipur",
     byCar: "48 km",
@@ -572,11 +584,10 @@ export const attractionCategories: ("All Places" | AttractionCategory)[] = [
 export const about = {
   tagline: "A Home, Where Devotion Meets Comfort.",
   intro:
-    "Shri Radha Villa Stay is a humble initiative born out of love, devotion and a desire to provide a peaceful and comfortable stay for devotees visiting the holy town of Nathdwara.",
+    "A family-run home stay in Nathdwara, 8 minutes on foot from Shrinathji Temple.",
   story: [
-    "Nathdwara is not just a destination, it is an emotion for every devotee of Lord Shrinathji. Over the years, we realised that visitors come here not only for darshan but also for peace, blessings and a break from their busy lives.",
-    "With this thought, we opened the doors of our home to guests, creating them like family and ensuring they feel the same warmth, care and positivity that we value in our own lives.",
-    "Today, Shri Radha Villa Stay is more than just a place to stay — it is an experience of devotion, comfort and heartfelt hospitality.",
+    "We are a Nathdwara family. We opened our home so devotees get a clean, quiet room close to Shrinathji.",
+    "We look after every guest ourselves, like family.",
   ],
   storyBadges: [
     { icon: "Footprints", title: "Close to Shrinathji Temple", sub: "Just 8 Minutes Walk" },

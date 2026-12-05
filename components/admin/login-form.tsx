@@ -26,7 +26,7 @@ export function LoginForm({ from }: { from?: string }) {
   const [state, formAction] = useFormState<LoginState, FormData>(loginAction, {});
 
   const inputCls =
-    "w-full rounded-lg border border-gold/40 bg-white px-4 py-2.5 text-ink placeholder:text-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+    "w-full rounded-lg border border-gold/40 bg-white px-4 py-2.5 text-ink placeholder:text-ink/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
   return (
     <form action={formAction} className="flex flex-col gap-4">
@@ -64,7 +64,7 @@ export function LoginForm({ from }: { from?: string }) {
 
       <SubmitButton />
 
-      <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-ink/50">
+      <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-ink/75">
         <Lock className="h-3 w-3" /> Secure admin area
       </p>
     </form>

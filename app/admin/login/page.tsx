@@ -26,7 +26,7 @@ export default async function AdminLoginPage({
           <p className="font-serif text-2xl font-bold text-emerald">
             Shri Radha Villa Stay
           </p>
-          <p className="mt-1 text-sm text-ink/55">Admin Panel</p>
+          <p className="mt-1 text-sm text-ink/75">Admin Panel</p>
         </div>
 
         <div className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-card">

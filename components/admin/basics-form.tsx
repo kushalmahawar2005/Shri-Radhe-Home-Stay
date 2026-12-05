@@ -24,7 +24,7 @@ function Input({ label, name, value = "", type = "text", placeholder }: { label:
 
 function SaveButton() {
   const { pending } = useFormStatus();
-  return <button type="submit" disabled={pending} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald px-5 text-sm font-semibold text-white disabled:opacity-60">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{pending ? "Saving…" : "Save business details"}</button>;
+  return <button type="submit" disabled={pending} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald px-5 text-sm font-semibold text-white disabled:opacity-60 sm:w-fit">{pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}{pending ? "Saving…" : "Save business details"}</button>;
 }
 
 export function BasicsForm({ data }: { data: BasicsData }) {
@@ -38,7 +38,7 @@ export function BasicsForm({ data }: { data: BasicsData }) {
     <form action={formAction} className="space-y-4">
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
         <h2 className="font-serif text-lg font-semibold text-emerald">Phone & address</h2>
-        <p className="mb-4 mt-1 text-sm text-ink/55">These details appear on your website and booking buttons.</p>
+        <p className="mb-4 mt-1 text-sm text-ink/75">These details appear on your website and booking buttons.</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="Main phone number *" name="phonePrimary" value={phones.primary} placeholder="8619301401" />
           <Input label="Second phone number (optional)" name="phoneSecondary" value={phones.secondary} placeholder="9799496789" />
@@ -54,7 +54,7 @@ export function BasicsForm({ data }: { data: BasicsData }) {
       </section>
 
       <details className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-emerald">More website details <span className="ml-2 text-xs font-normal text-ink/50">(optional)</span></summary>
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-emerald">More website details <span className="ml-2 text-xs font-normal text-ink/75">(optional)</span></summary>
         <div className="mt-4 space-y-5">
           <section>
             <h3 className="mb-3 font-semibold text-ink">Business information</h3>
@@ -63,7 +63,7 @@ export function BasicsForm({ data }: { data: BasicsData }) {
               <Input label="Short name" name="shortName" value={brand.shortName} />
               <Input label="Tagline" name="tagline" value={brand.tagline} />
               <Input label="Walk time to temple" name="templeWalkTime" value={brand.templeWalkTime} />
-              <Input label="Logo file path" name="logo" value={brand.logo ?? ""} placeholder="/logo-brand.webp" />
+              <Input label="Logo file path" name="logo" value={brand.logo ?? ""} placeholder="/logo-villa-stay.webp" />
             </div>
             <label className="mt-4 block text-sm font-medium text-ink/80">Short description
               <textarea name="description" rows={2} defaultValue={brand.description ?? ""} className={field} />

@@ -4,7 +4,9 @@ import { getSession } from "@/lib/auth/session";
 
 export const runtime = "nodejs";
 
-const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
+// Vercel refuses request bodies over 4.5 MB; the admin pickers shrink big
+// photos in the browser to stay under this.
+const MAX_BYTES = 4.5 * 1024 * 1024;
 const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
 /**
@@ -44,7 +46,7 @@ export async function POST(req: Request) {
   }
   if (file.size > MAX_BYTES) {
     return NextResponse.json(
-      { error: "Image is too large (max 8 MB)." },
+      { error: "This photo is too large (over 4 MB). Please choose a smaller photo." },
       { status: 400 }
     );
   }

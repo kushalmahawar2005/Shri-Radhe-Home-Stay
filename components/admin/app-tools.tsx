@@ -138,7 +138,7 @@ function InstallHelp({ onClose }: { onClose: () => void }) {
       <div className="w-full max-w-sm rounded-2xl bg-cream-light p-5 shadow-card" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <h2 id="install-help-title" className="font-serif text-lg font-semibold text-emerald">Install the admin app</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-1 text-ink/60 hover:bg-cream"><X className="h-5 w-5" /></button>
+          <button type="button" onClick={onClose} aria-label="Close" className="rounded-md p-1 text-ink/75 hover:bg-cream"><X className="h-5 w-5" /></button>
         </div>
         {ios ? (
           <ol className="mt-3 space-y-2 text-sm text-ink/75">
@@ -253,13 +253,13 @@ export function NotificationsCard() {
   return (
     <div>
       <div className="flex items-center gap-2">
-        {state === "on" ? <BellRing className="h-5 w-5 text-emerald" /> : state === "blocked" ? <BellOff className="h-5 w-5 text-red-600" /> : <Bell className="h-5 w-5 text-ink/60" />}
+        {state === "on" ? <BellRing className="h-5 w-5 text-emerald" /> : state === "blocked" ? <BellOff className="h-5 w-5 text-red-600" /> : <Bell className="h-5 w-5 text-ink/75" />}
         <p className="font-semibold text-ink">
           {state === "on" ? "Booking alerts are ON" : state === "loading" ? "Checking…" : "Booking alerts are off"}
         </p>
       </div>
 
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-ink/75">
         {state === "on" && "You'll get a notification on this device for every new booking."}
         {state === "off" && "Get a notification on this phone or computer the moment a guest books."}
         {state === "blocked" && "Notifications are blocked for this site. Allow them in your browser or phone settings, then reload this page."}
@@ -279,7 +279,7 @@ export function NotificationsCard() {
             <button type="button" onClick={sendTest} disabled={busy} className={cn(btn, "bg-emerald text-white hover:bg-emerald-dark")}>
               {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <BellRing className="h-4 w-4" />} Send test alert
             </button>
-            <button type="button" onClick={turnOff} disabled={busy} className={cn(btn, "border border-gold/40 text-ink/70 hover:bg-cream")}>
+            <button type="button" onClick={turnOff} disabled={busy} className={cn(btn, "border border-gold/40 text-ink/80 hover:bg-cream")}>
               Turn off
             </button>
           </>
@@ -298,7 +298,7 @@ export function AdminAppCard() {
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald/10"><Smartphone className="h-5 w-5 text-emerald" /></span>
         <div>
           <h2 className="font-serif text-lg font-semibold text-emerald">Phone app & booking alerts</h2>
-          <p className="mt-0.5 text-sm text-ink/60">Install this admin panel like an app and get notified about every new booking.</p>
+          <p className="mt-0.5 text-sm text-ink/75">Install this admin panel like an app and get notified about every new booking.</p>
         </div>
       </div>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">

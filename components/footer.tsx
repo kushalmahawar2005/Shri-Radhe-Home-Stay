@@ -35,11 +35,10 @@ export async function Footer() {
             shortName={brand.shortName}
             logo={brand.logo}
           />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/70">
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/85">
             {brand.tagline}. A peaceful villa near Shrinathji Temple,
             Nathdwara.
           </p>
-          <Lotus className="mt-5 h-7 w-12 text-gold-light" />
         </div>
 
         {/* quick links */}
@@ -111,34 +110,34 @@ export async function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 transition-colors hover:bg-gold hover:text-emerald-dark"
+              className="flex h-9 w-9 items-center justify-center text-cream-light transition-colors hover:text-gold-light"
             >
-              <Facebook className="h-4 w-4" />
+              <Facebook className="h-6 w-6" />
             </a>
             <a
               href={links.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 transition-colors hover:bg-gold hover:text-emerald-dark"
+              className="flex h-9 w-9 items-center justify-center text-cream-light transition-colors hover:text-gold-light"
             >
-              <Instagram className="h-4 w-4" />
+              <Instagram className="h-6 w-6" />
             </a>
             <a
               href={links.whatsappPrimary}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="WhatsApp"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/40 transition-colors hover:bg-gold hover:text-emerald-dark"
+              className="flex h-9 w-9 items-center justify-center text-cream-light transition-colors hover:text-gold-light"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-6 w-6" />
             </a>
           </div>
         </div>
       </div>
 
       <div className="border-t border-cream/15">
-        <div className="container flex flex-col items-center justify-between gap-2 py-5 text-xs text-cream/60 sm:flex-row">
+        <div className="container flex flex-col items-center justify-between gap-2 py-5 text-xs text-cream/85 sm:flex-row">
           <p>
             © {year} {brand.name}. All rights reserved.
           </p>
@@ -146,6 +145,13 @@ export async function Footer() {
             Made with devotion in Nathdwara · {links.instagramHandle}
           </p>
         </div>
+      </div>
+
+      {/* The lotus closes the page, set between two gold hairlines. */}
+      <div className="container flex items-center justify-center gap-4 pb-8 pt-1" aria-hidden="true">
+        <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold-light/50 sm:w-24" />
+        <Lotus className="h-7 w-12 text-gold-light" />
+        <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold-light/50 sm:w-24" />
       </div>
     </footer>
   );

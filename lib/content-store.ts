@@ -24,7 +24,6 @@ import {
 } from "@/lib/db/schema";
 import {
   siteConfig,
-  galleryImages as defaultGallery,
   faqs as defaultFaqs,
   type GalleryImage,
   type Testimonial,
@@ -143,22 +142,72 @@ export const getBlockedRanges = cache(
 );
 
 /* ── Gallery ────────────────────────────────────────────────────────── */
+/** "Radha Rani" → "radha-rani": the same shape as a room's page link. */
+export function slugOf(value: string): string {
+  return value.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/** Every photo of a room, main photo first: the same set its room page shows. */
+export function roomPhotos(room: { image: string; gallery: string[] }): string[] {
+  return Array.from(new Set([room.image, ...room.gallery].filter(Boolean)));
+}
+
+/**
+ * The /gallery photos, grouped by room in room order.
+ *
+ * Room photos come straight from each room (main photo + "More room photos"),
+ * so a renamed, re-photographed, hidden or new room shows up as it is now.
+ * Rows in `gallery_images` are added on top: a row filed under a room (by its
+ * current name, an older name that still matches its link, or its link) joins
+ * that room; a row filed under anything else becomes its own section.
+ */
 export const getGallery = cache(async (): Promise<GalleryImage[]> => {
-  if (!isDbConfigured()) return defaultGallery;
+  const [rooms, brand] = await Promise.all([getRooms(), getBrand()]);
+  const byRoom = new Map<string, GalleryImage[]>(
+    rooms.map((room) => [
+      room.slug,
+      roomPhotos(room).map((src, i) => ({
+        src,
+        alt: `${room.name} room at ${brand.name}, photo ${i + 1}`,
+        category: room.name,
+      })),
+    ])
+  );
+  const flatten = (others: GalleryImage[] = []) => [
+    ...rooms.flatMap((room) => byRoom.get(room.slug) ?? []),
+    ...others,
+  ];
+  if (!isDbConfigured()) return flatten();
+
   try {
-    const rows = await db
-      .select()
-      .from(galleryTable)
-      .orderBy(asc(galleryTable.sortOrder), asc(galleryTable.id));
-    return rows.length
-      ? rows.map((g) => ({
-          src: g.src,
-          alt: g.alt,
-          category: g.category as GalleryImage["category"],
-        }))
-      : defaultGallery;
+    const [rows, allRooms] = await Promise.all([
+      db.select().from(galleryTable).orderBy(asc(galleryTable.sortOrder), asc(galleryTable.id)),
+      db.select({ slug: roomsTable.slug, name: roomsTable.name }).from(roomsTable),
+    ]);
+    const roomFor = new Map<string, string>();
+    for (const r of allRooms) {
+      roomFor.set(r.slug, r.slug);
+      roomFor.set(slugOf(r.name), r.slug);
+    }
+    const seen = new Set(rooms.flatMap((room) => roomPhotos(room)));
+    const others: GalleryImage[] = [];
+    for (const row of rows) {
+      if (seen.has(row.src)) continue;
+      const slug = roomFor.get(slugOf(row.category));
+      if (slug) {
+        const list = byRoom.get(slug);
+        // A hidden room's photos stay hidden with it.
+        if (!list) continue;
+        const room = rooms.find((r) => r.slug === slug)!;
+        list.push({ src: row.src, alt: row.alt || `${room.name} room at ${brand.name}`, category: room.name });
+      } else {
+        others.push({ src: row.src, alt: row.alt, category: row.category });
+      }
+      seen.add(row.src);
+    }
+    return flatten(others);
   } catch {
-    return defaultGallery;
+    return flatten();
   }
 });
 
@@ -258,7 +307,12 @@ export const getBrand = cache(async (): Promise<BrandView> => {
   const raw = await getContent<Partial<BrandView>>("brand", fallback);
   const brand = { ...fallback, ...raw };
   // A saved pre-redesign default should follow the current source logo.
-  if (brand.logo === "/logo.jpg" || brand.logo === "/images/logo.jpg") {
+  if (
+    brand.logo === "/logo.jpg" ||
+    brand.logo === "/images/logo.jpg" ||
+    brand.logo === "/logo-brand.webp" ||
+    brand.logo === "/logo-villa.webp"
+  ) {
     brand.logo = fallback.logo;
   }
   return brand;

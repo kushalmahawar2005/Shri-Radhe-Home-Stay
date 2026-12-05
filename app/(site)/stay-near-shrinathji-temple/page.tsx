@@ -24,6 +24,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/decor";
+import { PichwaiFrame, RouteLadder } from "@/components/heritage";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 export const revalidate = 3600;
@@ -59,22 +60,22 @@ const WALKING_BENEFITS = [
   {
     icon: Clock,
     title: "Mangla darshan without a taxi",
-    body: "The first darshan of the day starts before sunrise. From here you simply walk — no waiting for an auto at 5 AM, no parking hunt near the temple.",
+    body: "Walk to the pre-dawn darshan. No 5 AM auto hunt.",
   },
   {
     icon: Footprints,
     title: "Come back and rest between darshans",
-    body: "Shrinathji opens for darshan in short slots through the day. Being 8 minutes away means you can return to your room, freshen up and go again.",
+    body: "Darshan comes in short slots. Pop back to your room in between.",
   },
   {
     icon: MapPin,
     title: "Easy for elders and children",
-    body: "The route to the temple is flat and busy with other devotees. Families travelling with elderly parents or small children manage it comfortably.",
+    body: "Flat, busy route — easy for elders and kids.",
   },
   {
     icon: IndianRupee,
     title: "No daily travel cost",
-    body: "Guests staying on the highway spend ₹200–400 a day on autos. Staying inside the temple town removes that cost entirely.",
+    body: "Save the ₹200–400 a day highway guests spend on autos.",
   },
 ];
 
@@ -150,20 +151,18 @@ export default async function StayNearTemplePage() {
       {/* ── hero ── */}
       <section className="bg-cream-gradient py-5 sm:py-14 md:py-20">
         <div className="container grid items-center gap-10 lg:grid-cols-2">
-          <Reveal className="flex flex-col gap-4">
+          <Reveal className="flex flex-col items-center gap-4 text-center">
             <Eyebrow>Nathdwara, Rajasthan</Eyebrow>
             <h1 className="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
               Stay Near <span className="text-emerald">Shrinathji Temple</span>{" "}
               — an 8 Minute Walk Away
             </h1>
-            <p className="max-w-xl leading-relaxed text-ink/75">
-              {brand.name} is a family-run home stay inside Nathdwara temple
-              town, about 1.2 km from the Shrinathji Temple. Clean AC and non-AC rooms
-              with attached bathrooms, 24x7 hot water, free tea and coffee, free
-              WiFi and private parking —
-              so you can walk to every darshan instead of arranging transport.
+            <p className="max-w-xl text-lg font-medium leading-8 text-ink/85">
+              Family-run home stay,{" "}
+              <strong className="font-bold text-emerald">1.2 km from Shrinathji Temple</strong>.
+              Clean AC &amp; non-AC rooms — walk to every darshan.
             </p>
-            <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-2 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center">
               <Button asChild variant="primary" size="lg">
                 <Link href="/booking">Check Availability</Link>
               </Button>
@@ -203,7 +202,7 @@ export default async function StayNearTemplePage() {
             eyebrow="Why Location Matters"
             title="Why Devotees Choose a Stay Within Walking Distance"
             highlight="Walking"
-            subtitle="Nathdwara is a temple town, and the difference between staying inside it and staying on the highway shows up on every single darshan."
+            subtitle="Inside the temple town beats the highway, every darshan."
           />
 
           <div className="mt-5 sm:mt-12 grid gap-6 md:grid-cols-2">
@@ -214,10 +213,10 @@ export default async function StayNearTemplePage() {
               >
                 <b.icon className="mt-1 h-6 w-6 shrink-0 text-emerald" />
                 <div>
-                  <h3 className="font-serif text-xl font-semibold text-ink">
+                  <h3 className="font-sans text-lg font-bold text-ink">
                     {b.title}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-ink/70">{b.body}</p>
+                  <p className="mt-1 font-medium leading-relaxed text-ink/85">{b.body}</p>
                 </div>
               </Reveal>
             ))}
@@ -234,47 +233,11 @@ export default async function StayNearTemplePage() {
             highlight="Far"
           />
 
-          <div className="mx-auto mt-5 sm:mt-10 max-w-3xl overflow-x-auto rounded-2xl border border-gold/30 bg-cream-light shadow-card">
-            <table className="w-full min-w-[30rem] text-left text-sm">
-              <caption className="sr-only">
-                Distances and travel times from {brand.name} to Shrinathji
-                Temple and other landmarks in and around Nathdwara
-              </caption>
-              <thead className="bg-emerald text-cream-light">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Place
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Distance
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Travel time
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {DISTANCES.map((d, i) => (
-                  <tr
-                    key={d.place}
-                    className={i % 2 ? "bg-cream/50" : undefined}
-                  >
-                    <th
-                      scope="row"
-                      className="px-5 py-3 font-medium text-ink"
-                    >
-                      {d.place}
-                    </th>
-                    <td className="px-5 py-3 text-ink/70">{d.distance}</td>
-                    <td className="px-5 py-3 text-ink/70">{d.time}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-ink/55">
-            Distances are approximate and measured from {siteConfig.address.full}
-            . Message us and we will send the exact Google Maps pin.
+          <PichwaiFrame className="mx-auto mt-10 max-w-3xl sm:mt-14" innerClassName="px-5 py-6 sm:px-9 sm:py-8">
+            <RouteLadder origin={brand.name} stops={DISTANCES} />
+          </PichwaiFrame>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-sm font-medium text-ink/80">
+            Approximate distances. Message us for the exact map pin.
           </p>
         </div>
       </section>
@@ -286,7 +249,7 @@ export default async function StayNearTemplePage() {
             eyebrow="Rooms & Rates"
             title="Rooms Near Shrinathji Temple"
             highlight="Rooms"
-            subtitle={`Choose from 7 AC and non-AC rooms, each with an attached bathroom and geyser, 24x7 hot and cold water, free WiFi, mineral water and complimentary tea, coffee and milk. Rates start at ${cheapest.priceNight} a night.`}
+            subtitle={`${rooms.length} AC & non-AC rooms with attached bath. From ${cheapest.priceNight} a night.`}
           />
 
           <div className="mt-5 sm:mt-12 grid gap-6 md:grid-cols-3">
@@ -311,15 +274,12 @@ export default async function StayNearTemplePage() {
                   <h3 className="font-serif text-2xl font-bold text-ink">
                     {room.name}
                   </h3>
-                  <p className="mt-1 text-sm text-gold-dark">
+                  <p className="mt-1 flex-1 text-sm font-semibold text-gold-dark">
                     {[room.guests, room.bed, room.size].filter(Boolean).join(" · ")}
                   </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70">
-                    {room.blurb}
-                  </p>
-                  <p className="mt-4 font-serif text-2xl font-bold text-emerald">
+                  <p className="mt-4 text-2xl font-bold text-emerald">
                     {room.priceNight}
-                    <span className="text-sm font-normal text-ink/60">
+                    <span className="text-sm font-medium text-ink/80">
                       {" "}
                       / night
                     </span>
@@ -346,7 +306,7 @@ export default async function StayNearTemplePage() {
             {siteConfig.facilities.map((f) => (
               <li
                 key={f.label}
-                className="flex items-center gap-3 rounded-xl border border-gold/30 bg-cream-light px-4 py-3 text-ink/80 shadow-soft"
+                className="flex items-center gap-3 rounded-xl border border-gold/30 bg-cream-light px-4 py-3 font-semibold text-ink shadow-soft"
               >
                 <Check className="h-5 w-5 shrink-0 text-emerald" />
                 {f.label}
@@ -374,9 +334,8 @@ export default async function StayNearTemplePage() {
           <h2 className="font-serif text-3xl font-bold text-cream-light sm:text-4xl">
             Book Your Stay Near Shrinathji Temple
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-cream/80">
-            Rooms fill up fast around festivals, Annakut and weekends. Call or
-            WhatsApp us for today&apos;s availability and the best direct rate.
+          <p className="mx-auto mt-3 max-w-xl text-lg font-medium text-cream-light/90">
+            Rooms fill fast on festivals and weekends. Call or WhatsApp for the best direct rate.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Button asChild variant="gold" size="lg">

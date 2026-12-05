@@ -112,7 +112,7 @@ export function Hero({
             className="text-balance font-serif text-[2.5rem] font-bold leading-[1.03] tracking-[-0.03em] text-emerald sm:text-[3.4rem] lg:text-[3.6rem] xl:text-[4rem]"
           >
             Stay close to Shrinathji.
-            <span className="mt-1.5 block font-medium italic text-[#9a7428]">
+            <span className="mt-1.5 block font-medium italic text-gold-dark">
               Feel at home in Nathdwara.
             </span>
           </h1>
@@ -137,7 +137,7 @@ export function Hero({
             </Button>
           </div>
 
-          <p className="mt-4 text-sm text-ink/70">
+          <p className="mt-4 text-sm text-ink/80">
             Prefer to talk?{" "}
             <a
               href={telHref}
@@ -188,7 +188,7 @@ export function Hero({
                     placeholder="blur"
                     blurDataURL={BLUR_DATA_URL}
                     className={cn(
-                      "object-cover transition-[opacity,transform] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                      "object-cover transition-[opacity,transform] [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]",
                       active
                         ? "scale-100 opacity-100 [transition-duration:900ms,7000ms]"
                         : "scale-[1.045] opacity-0 [transition-duration:900ms,0ms] [transition-delay:0ms,900ms]"
@@ -263,11 +263,11 @@ export function Hero({
         {/* Stay timings — the one planning detail guests ask before booking. */}
         <dl className="mx-auto grid w-full max-w-sm animate-fade-up grid-cols-2 border-y border-gold/30 py-4 text-center [animation-delay:200ms] lg:col-start-1 lg:row-start-3 lg:mx-0 lg:max-w-[22rem] lg:text-left">
           <div className="px-2 lg:pl-0">
-            <dt className="text-xs font-medium text-ink/70">Check-in</dt>
+            <dt className="text-xs font-medium text-ink/80">Check-in</dt>
             <dd className="mt-0.5 font-serif text-lg font-semibold text-emerald sm:text-xl">{siteConfig.checkInTime}</dd>
           </div>
           <div className="border-l border-gold/25 px-2 lg:pl-6">
-            <dt className="text-xs font-medium text-ink/70">Check-out</dt>
+            <dt className="text-xs font-medium text-ink/80">Check-out</dt>
             <dd className="mt-0.5 font-serif text-lg font-semibold text-emerald sm:text-xl">{siteConfig.checkOutTime}</dd>
           </div>
         </dl>

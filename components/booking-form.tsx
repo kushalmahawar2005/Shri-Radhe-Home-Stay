@@ -101,7 +101,7 @@ export function BookingForm({
   }, [room]);
 
   const inputCls =
-    "w-full rounded-lg border border-gold/40 bg-cream-light px-4 py-2.5 text-ink placeholder:text-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
+    "w-full rounded-lg border border-gold/40 bg-cream-light px-4 py-2.5 text-ink placeholder:text-ink/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold";
 
   function buildSummaryParams(bookingId?: number) {
     const id =
@@ -327,9 +327,9 @@ export function BookingForm({
           {dateError ? (
             <p role="alert" className="mt-3 flex items-start gap-1.5 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700"><AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{dateError}</p>
           ) : (
-            <p className="mt-3 text-xs text-ink/50">
+            <p className="mt-3 text-xs text-ink/75">
               Greyed-out dates are already booked for{" "}
-              <span className="font-medium text-ink/70">
+              <span className="font-medium text-ink/80">
                 {selectedRoom.name}
               </span>
               .
@@ -387,11 +387,11 @@ export function BookingForm({
                       {r.name}
                     </p>
                     {acLabel && (
-                      <p className="text-xs font-medium text-ink/55">{acLabel} room</p>
+                      <p className="text-xs font-medium text-ink/75">{acLabel} room</p>
                     )}
                     <p className="mt-auto pt-1 text-sm font-semibold text-gold-dark">
                       {r.priceNight}{" "}
-                      <span className="font-normal text-ink/50">/ night</span>
+                      <span className="font-normal text-ink/75">/ night</span>
                     </p>
                   </div>
                 </button>
@@ -486,7 +486,7 @@ export function BookingForm({
               />
               <div>
                 <p className="font-semibold text-ink">Pay ₹{siteConfig.advanceAmount} Advance (Online)</p>
-                <p className="text-xs text-ink/60">Confirm your booking instantly via Razorpay. Remaining amount at check-in.</p>
+                <p className="text-xs text-ink/75">Confirm your booking instantly via Razorpay. Remaining amount at check-in.</p>
               </div>
             </label>
             <label className={cn(
@@ -505,7 +505,7 @@ export function BookingForm({
               />
               <div>
                 <p className="font-semibold text-ink">Pay at Villa</p>
-                <p className="text-xs text-ink/60">Request a booking and pay when you arrive. Subject to confirmation.</p>
+                <p className="text-xs text-ink/75">Request a booking and pay when you arrive. Subject to confirmation.</p>
               </div>
             </label>
           </div>
@@ -538,8 +538,8 @@ export function BookingForm({
             </a>
           </Button>
         </div>
-        <p className="text-center text-xs text-ink/50">
-          Choose <span className="font-medium text-ink/70">Pay at Villa</span>{" "}
+        <p className="text-center text-xs text-ink/75">
+          Choose <span className="font-medium text-ink/80">Pay at Villa</span>{" "}
           to request a booking with no advance, or pay a ₹
           {siteConfig.advanceAmount} advance online to confirm instantly. We
           &apos;ll always reach out over a call or WhatsApp to finalise details.
@@ -602,7 +602,7 @@ export function BookingForm({
 function Row({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div className={cn("flex items-center justify-between gap-3", highlight && "border-t border-gold/30 pt-3 mt-1")}>
-      <dt className={cn("text-ink/55", highlight && "font-semibold text-ink")}>{label}</dt>
+      <dt className={cn("text-ink/75", highlight && "font-semibold text-ink")}>{label}</dt>
       <dd className={cn("font-medium text-ink", highlight && "text-lg text-emerald")}>{value}</dd>
     </div>
   );

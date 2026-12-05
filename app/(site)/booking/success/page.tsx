@@ -9,7 +9,7 @@ import {
   MessageCircle,
   Home,
 } from "lucide-react";
-import { getBrand, getContact } from "@/lib/content-store";
+import { getBrand, getContact, getRooms } from "@/lib/content-store";
 import { Button } from "@/components/ui/button";
 import { BookingSummary } from "@/components/booking-summary";
 import { siteConfig } from "@/lib/site-config";
@@ -57,7 +57,7 @@ export default async function BookingSuccessPage({
 }: {
   searchParams: { paymentStatus?: string; review?: string };
 }) {
-  const [brand, contact] = await Promise.all([getBrand(), getContact()]);
+  const [brand, contact, rooms] = await Promise.all([getBrand(), getContact(), getRooms()]);
   const paid = searchParams?.paymentStatus === "paid";
   const review = paid && searchParams?.review === "1";
   const steps = nextSteps(paid);
@@ -65,8 +65,8 @@ export default async function BookingSuccessPage({
     <>
       <section className="bg-cream-gradient pb-8 pt-5 sm:pt-12 md:pb-10 md:pt-16">
         <div className="container max-w-3xl text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald/10">
-            <CheckCircle2 className="h-10 w-10 text-emerald" />
+          <span className="mx-auto flex h-16 w-16 items-center justify-center">
+            <CheckCircle2 className="h-14 w-14 text-emerald" />
           </span>
           <h1 className="mt-5 font-serif text-4xl font-bold text-ink sm:text-5xl">
             {review ? "Payment Received" : paid ? "Booking Confirmed!" : "Request Received!"}
@@ -80,7 +80,7 @@ export default async function BookingSuccessPage({
           >
             {paid ? `₹${siteConfig.advanceAmount} advance paid` : "Awaiting confirmation · pay at the villa"}
           </p>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-ink/70">
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-ink/80">
             Thank you for choosing {brand.name}.{" "}
             {review
               ? "Your payment is safe with us, but someone booked these dates a moment before you. We'll call you right away to offer another room or a full refund."
@@ -96,9 +96,11 @@ export default async function BookingSuccessPage({
           <div>
             <h2 className="mb-3 font-serif text-2xl font-bold text-ink">Booking Summary</h2>
             <Suspense fallback={<div className="h-64 rounded-2xl border border-gold/30 bg-cream-light" />}>
-              <BookingSummary />
+              <BookingSummary
+                rooms={rooms.map(({ slug, name, image, alt, priceNight }) => ({ slug, name, image, alt, priceNight }))}
+              />
             </Suspense>
-            <p className="mt-3 text-xs text-ink/55">
+            <p className="mt-3 text-xs text-ink/75">
               Keep your booking ID handy — share it when you call or WhatsApp us.
             </p>
           </div>
@@ -111,14 +113,14 @@ export default async function BookingSuccessPage({
                   key={s.title}
                   className="flex gap-3 rounded-2xl border border-gold/30 bg-cream-light p-4 shadow-soft"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald/10">
-                    <s.icon className="h-5 w-5 text-emerald" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center">
+                    <s.icon className="h-7 w-7 text-emerald" />
                   </span>
                   <div>
                     <h3 className="font-serif text-base font-semibold text-ink">
                       <span className="text-gold-dark">{i + 1}.</span> {s.title}
                     </h3>
-                    <p className="mt-0.5 text-sm leading-relaxed text-ink/65">{s.desc}</p>
+                    <p className="mt-0.5 text-sm leading-relaxed text-ink/75">{s.desc}</p>
                   </div>
                 </li>
               ))}
@@ -135,7 +137,7 @@ export default async function BookingSuccessPage({
               <h2 className="font-serif text-2xl font-bold text-ink">
                 Need Immediate Assistance?
               </h2>
-              <p className="mt-1 text-ink/70">
+              <p className="mt-1 text-ink/80">
                 Call or WhatsApp us anytime — we&apos;re here to help.
               </p>
             </div>

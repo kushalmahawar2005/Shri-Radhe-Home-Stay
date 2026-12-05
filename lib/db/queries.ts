@@ -289,6 +289,24 @@ export async function deleteGalleryImage(id: number) {
   await db.delete(galleryImages).where(eq(galleryImages.id, id));
 }
 
+/** Refile gallery photos when a room is renamed: old label → new label. */
+export async function renameGalleryCategory(from: string, to: string) {
+  if (!from || from === to) return;
+  await db.update(galleryImages).set({ category: to }).where(eq(galleryImages.category, from));
+}
+
+/** Remove the gallery rows filed under any of these labels (used when a room is deleted). */
+export async function deleteGalleryCategories(labels: string[]) {
+  const list = labels.filter(Boolean);
+  if (!list.length) return;
+  await db.delete(galleryImages).where(inArray(galleryImages.category, list));
+}
+
+/** Remove one photo from the gallery rows, wherever it is filed. */
+export async function deleteGalleryBySrc(src: string) {
+  await db.delete(galleryImages).where(eq(galleryImages.src, src));
+}
+
 /* ── Site content ───────────────────────────────────────────────────── */
 export async function getContentRow<T = unknown>(key: string): Promise<T | null> {
   const [row] = await db

@@ -43,9 +43,9 @@ export default async function ContactPage() {
       />
 
       <section className="bg-cream-gradient pb-3 pt-5 sm:pb-6 sm:pt-10 md:pt-12">
-        <div className="container">
+        <div className="container text-center">
           <h1 className="font-serif text-3xl font-bold leading-tight text-emerald sm:text-4xl">Contact &amp; Location</h1>
-          <p className="mt-1 text-sm leading-5 text-ink/65 sm:mt-2 sm:text-base">Ask about rooms, dates or your Nathdwara visit.</p>
+          <p className="mt-1 text-sm leading-5 text-ink/75 sm:mt-2 sm:text-base">Ask about rooms, dates or your Nathdwara visit.</p>
         </div>
       </section>
 
@@ -143,11 +143,11 @@ export default async function ContactPage() {
                 key={faq.q}
                 className="group rounded-[1rem] border border-gold/30 bg-cream-light p-4 shadow-soft sm:rounded-2xl sm:p-5 [&_summary]:list-none"
               >
-                <summary className="flex cursor-pointer items-center justify-between gap-3 font-serif text-base font-semibold leading-5 text-ink sm:text-lg">
+                <summary className="flex cursor-pointer items-center justify-between gap-3 text-base font-bold leading-snug text-ink sm:text-[1.05rem]">
                   {faq.q}
                   <Plus className="h-5 w-5 shrink-0 text-emerald transition-transform duration-200 group-open:rotate-45" />
                 </summary>
-                <p className="mt-3 text-sm leading-6 text-ink/70 sm:text-base">{faq.a}</p>
+                <p className="mt-3 text-sm leading-6 text-ink/85 sm:text-base">{faq.a}</p>
               </details>
             ))}
           </div>

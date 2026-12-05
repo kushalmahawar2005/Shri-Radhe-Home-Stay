@@ -2,6 +2,8 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   darkMode: ["class"],
+  // Phones fire hover on tap and then leave it stuck; hover styles only apply where a real pointer can hover.
+  future: { hoverOnlyWhenSupported: true },
   content: [
     "./app/**/*.{ts,tsx}",
     "./components/**/*.{ts,tsx}",
@@ -28,10 +30,18 @@ const config: Config = {
         },
         gold: {
           DEFAULT: "#C7A24A", // borders, dividers, icons
-          dark: "#A8842F",
+          dark: "#7E5F17", // text-safe gold: 4.5:1+ on every cream
           light: "#E0C77E",
         },
         ink: "#33291E", // body text
+        // Room-page text and line scale, drawn from the homepage palette.
+        ui: {
+          DEFAULT: "#33291E", // primary text (ink)
+          muted: "#625544", // secondary text, 4.5:1+ on cream
+          line: "#E2D5B5", // borders on inputs and cards
+          hair: "#EADFC6", // section dividers
+          soft: "#EFE6D0", // quiet fills (cream-alt)
+        },
       },
       fontFamily: {
         serif: ["var(--font-cormorant)", "Georgia", "serif"],
@@ -41,6 +51,8 @@ const config: Config = {
         card: "0 10px 30px -12px rgba(51, 41, 30, 0.18)",
         nav: "0 6px 24px -10px rgba(51, 41, 30, 0.20)",
         soft: "0 4px 18px -8px rgba(51, 41, 30, 0.15)",
+        float: "0 8px 24px -8px rgba(51, 41, 30, 0.18)",
+        ring: "0 0 0 1px rgba(199, 162, 74, 0.35), 0 2px 6px rgba(51, 41, 30, 0.08)",
       },
       borderRadius: {
         lg: "1rem",

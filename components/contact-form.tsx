@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 /** Opens the guest's enquiry directly in WhatsApp for review and sending. */
 export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
   const inputCls =
-    "w-full min-w-0 rounded-[0.75rem] border border-gold/40 bg-[#fffdf7] px-3 py-2.5 text-base text-ink placeholder:text-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
+    "w-full min-w-0 rounded-[0.75rem] border border-gold/40 bg-[#fffdf7] px-3 py-2.5 text-base text-ink placeholder:text-ink/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,7 +58,7 @@ export function ContactForm({ whatsappNumber }: { whatsappNumber: string }) {
       <Button type="submit" variant="primary" className="mt-4 w-full gap-1.5 px-3 text-xs sm:mt-5 sm:text-sm">
         <MessageCircle className="h-4 w-4" /> Send Enquiry on WhatsApp
       </Button>
-      <p className="mt-2 text-center text-xs leading-4 text-ink/55">
+      <p className="mt-2 text-center text-xs leading-4 text-ink/75">
         WhatsApp opens with your enquiry ready to send.
       </p>
     </form>

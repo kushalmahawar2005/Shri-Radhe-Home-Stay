@@ -41,7 +41,7 @@ export function DivineEnergy() {
                 <h3 className="font-serif text-xl font-semibold leading-tight text-[#33291e] sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-ink/70">{item.caption}</p>
+                <p className="mt-2 text-sm leading-6 text-ink/80">{item.caption}</p>
               </figcaption>
             </motion.figure>
           ))}

@@ -36,7 +36,7 @@ const empty: RoomFormData = {
   bed: "", size: "", features: [], amenities: [...COMMON_AMENITIES], highlights: [], gallery: [], published: true,
 };
 
-const field = "mt-1 w-full rounded-xl border border-gold/40 bg-white px-3 py-3 text-base text-ink placeholder:text-ink/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
+const field = "mt-1 w-full rounded-xl border border-gold/40 bg-white px-3 py-3 text-base text-ink placeholder:text-ink/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
 
 const BED_SUGGESTIONS = ["Double Bed", "2 Double Beds", "Double Bed + Single Bed", "Double Bed + Extra Bedding"];
 
@@ -73,7 +73,7 @@ function initialPrice(data: RoomFormData) {
 function SaveButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-emerald px-5 text-sm font-semibold text-white transition hover:bg-emerald-dark disabled:opacity-60">
+    <button type="submit" disabled={pending} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald px-5 text-sm font-semibold text-white transition hover:bg-emerald-dark disabled:opacity-60 sm:flex-none">
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
       {pending ? "Saving…" : "Save room"}
     </button>
@@ -145,7 +145,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
       {/* 1 ── Basics */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
         <h2 className="font-serif text-lg font-semibold text-emerald">1. Room details</h2>
-        <p className="mb-4 mt-1 text-sm text-ink/55">Name, price and how many people can stay.</p>
+        <p className="mb-4 mt-1 text-sm text-ink/75">Name, price and how many people can stay.</p>
 
         <label className="block text-sm font-medium text-ink/80">Room name
           <input name="name" required defaultValue={data.name} onChange={(event) => { if (!slugTouched) setSlug(slugify(event.target.value)); }} className={field} placeholder="e.g. Madhuvan" />
@@ -159,17 +159,18 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
           </div>
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_auto_auto] sm:items-end">
-          <label className="text-sm font-medium text-ink/80">Price per night (₹)
+        {/* Price on its own row on phones, with Adults and Children side by side below. */}
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-[1fr_auto_auto] sm:items-end">
+          <label className="col-span-2 text-sm font-medium text-ink/80 sm:col-span-1">Price per night (₹)
             <div className="relative">
-              <span className="pointer-events-none absolute left-3 top-1/2 mt-0.5 -translate-y-1/2 text-ink/50">₹</span>
+              <span className="pointer-events-none absolute left-3 top-1/2 mt-0.5 -translate-y-1/2 text-ink/75">₹</span>
               <input type="number" inputMode="numeric" min="0" step="50" value={price ?? ""} onChange={(e) => setPrice(e.target.value ? Number(e.target.value) : null)} className={`${field} pl-7`} placeholder="4000" />
             </div>
           </label>
           <Stepper label="Adults" value={adults} min={1} onChange={(n) => setCapacity({ adults: n, children })} />
           <Stepper label="Children" value={children} min={0} onChange={(n) => setCapacity({ adults, children: n })} />
         </div>
-        <p className="mt-2 text-sm text-ink/55">
+        <p className="mt-2 text-sm text-ink/75">
           Website will show: <strong className="text-ink">{guests}</strong>{price ? <> · <strong className="text-ink">{formatRupees(price)}</strong> / night</> : null} · <strong className="text-ink">{isAc ? "AC" : "Non-AC"}</strong>
         </p>
 
@@ -179,7 +180,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
         </label>
         <div className="mt-2 flex flex-wrap gap-2">
           {BED_SUGGESTIONS.map((b) => (
-            <button key={b} type="button" onClick={() => setBed(b)} className={`min-h-9 rounded-full border px-3 text-xs font-medium transition ${bed === b ? "border-emerald bg-emerald/10 text-emerald" : "border-gold/35 text-ink/65 hover:border-emerald/40"}`}>{b}</button>
+            <button key={b} type="button" onClick={() => setBed(b)} className={`min-h-9 rounded-full border px-3 text-xs font-medium transition ${bed === b ? "border-emerald bg-emerald/10 text-emerald" : "border-gold/35 text-ink/75 hover:border-emerald/40"}`}>{b}</button>
           ))}
         </div>
 
@@ -194,7 +195,7 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
       {/* 2 ── Photos */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
         <h2 className="font-serif text-lg font-semibold text-emerald">2. Room photos</h2>
-        <p className="mb-4 mt-1 text-sm text-ink/55">The main photo appears on the room card. Add more photos below — guests can swipe through them.</p>
+        <p className="mb-4 mt-1 text-sm text-ink/75">The main photo appears on the room card. Add more photos below — guests can swipe through them.</p>
         <ImageField value={image} onChange={setImage} label="Main room photo" />
         <div className="mt-5"><GalleryField value={gallery} onChange={setGallery} label="More room photos" /></div>
       </section>
@@ -202,12 +203,12 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
       {/* 3 ── Facilities */}
       <section className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
         <h2 className="font-serif text-lg font-semibold text-emerald">3. What&apos;s included</h2>
-        <p className="mb-4 mt-1 text-sm text-ink/55">Tick everything this room offers. {isAc ? "Air Conditioner" : "Ceiling Fan"} is added automatically from the room type.</p>
+        <p className="mb-4 mt-1 text-sm text-ink/75">Tick everything this room offers. {isAc ? "Air Conditioner" : "Ceiling Fan"} is added automatically from the room type.</p>
         <div className="grid gap-2 sm:grid-cols-2">
           {COMMON_AMENITIES.map((a) => {
             const on = amenities.includes(a);
             return (
-              <button key={a} type="button" role="checkbox" aria-checked={on} onClick={() => toggleAmenity(a)} className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 text-left text-sm transition ${on ? "border-emerald/60 bg-emerald/5 text-ink" : "border-gold/30 bg-white text-ink/60"}`}>
+              <button key={a} type="button" role="checkbox" aria-checked={on} onClick={() => toggleAmenity(a)} className={`flex min-h-12 items-center gap-3 rounded-xl border px-3 text-left text-sm transition ${on ? "border-emerald/60 bg-emerald/5 text-ink" : "border-gold/30 bg-white text-ink/75"}`}>
                 <span className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${on ? "border-emerald bg-emerald text-white" : "border-gold/50 bg-white"}`}>{on ? <Check className="h-3.5 w-3.5" /> : null}</span>
                 {a}
               </button>
@@ -220,11 +221,11 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
       </section>
 
       <details className="rounded-2xl border border-gold/25 bg-cream-light p-4 sm:p-5">
-        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-emerald">More settings <span className="ml-2 text-xs font-normal text-ink/50">(optional — usually not needed)</span></summary>
+        <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-emerald">More settings <span className="ml-2 text-xs font-normal text-ink/75">(optional — usually not needed)</span></summary>
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
           <label className="text-sm font-medium text-ink/80">Room page link
             <input name="slug" required value={slug} onChange={(event) => { setSlugTouched(true); setSlug(slugify(event.target.value)); }} className={field} placeholder="madhuvan" />
-            <span className="mt-1 block text-xs font-normal text-ink/50">shreeradhehomestay.in/rooms/{slug || "…"}</span>
+            <span className="mt-1 block text-xs font-normal text-ink/75">shreeradhehomestay.in/rooms/{slug || "…"}</span>
           </label>
           <label className="text-sm font-medium text-ink/80">Room size
             <input name="size" defaultValue={data.size} className={field} placeholder="e.g. 180 sq. ft." />
@@ -242,9 +243,10 @@ export function RoomForm({ initial }: { initial?: RoomFormData }) {
         </div>
       </details>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-col gap-2 border-t border-gold/25 bg-cream/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:flex-row sm:items-center sm:border-0 sm:bg-transparent sm:p-0">
+      {/* Save stays in reach at the bottom of the screen on phones, in one slim row. */}
+      <div className="sticky bottom-0 z-10 -mx-4 flex items-center gap-2 border-t border-gold/25 bg-cream/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
+        <Link href="/admin/rooms" className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/80 hover:bg-cream sm:order-last sm:px-5">Cancel</Link>
         <SaveButton />
-        <Link href="/admin/rooms" className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gold/40 px-5 text-sm font-medium text-ink/70 hover:bg-cream">Cancel</Link>
       </div>
     </form>
   );

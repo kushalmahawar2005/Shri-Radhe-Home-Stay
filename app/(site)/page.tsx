@@ -23,6 +23,9 @@ export const revalidate = 3600;
 const CREAM_LIGHT = "#FBF6EA";
 const CREAM_ALT = "#EFE6D0";
 
+/** The darshan walk section is hidden for now; set to true to bring it back. */
+const SHOW_DARSHAN_WALK = false;
+
 export default async function HomePage() {
   const [rooms, testimonials, faqs, contact, brand] = await Promise.all([
     getRooms(),
@@ -47,16 +50,16 @@ export default async function HomePage() {
 
       <HomeStyles />
       <HomeHero fromRate={fromRate} roomCount={rooms.length} />
-      <Welcome />
-      <DarshanWalk />
-      <Comforts above={CREAM_ALT} below={CREAM_LIGHT} />
-      <HomeRooms rooms={rooms} />
+      <Welcome intro={brand.intro} walkTime={brand.templeWalkTime} />
+      <HomeRooms rooms={rooms} whatsappHref={contact.links.whatsappPrimary} telHref={contact.phones.telPrimary} walkTime={brand.templeWalkTime} />
+      <Comforts above={CREAM_LIGHT} below={CREAM_ALT} whatsappHref={contact.links.whatsappPrimary} />
+      {SHOW_DARSHAN_WALK ? <DarshanWalk /> : null}
       <Nathdwara />
       <GuestWords items={testimonials} />
       <SeoIntro />
 
       {faqs.length ? (
-        <section aria-labelledby="faq-heading" className="bg-cream py-16 sm:py-24">
+        <section aria-labelledby="faq-heading" className="bg-cream py-16 lg:py-24">
           <div className="container">
             <HomeHeading id="faq-heading" hindi="प्रश्न" title="Before you book" />
             <div className="mt-10">

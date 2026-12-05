@@ -134,14 +134,14 @@ export function AvailabilityManager({
     <div className="grid gap-5 lg:grid-cols-[1.35fr_1fr] lg:items-start">
       {/* Calendar */}
       <div>
-        <ol className="mb-3 grid gap-2 text-sm text-ink/70 sm:grid-cols-3">
+        <ol className="mb-3 grid gap-2 text-sm text-ink/80 sm:grid-cols-3">
           <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-emerald">1.</strong> Tap the first night</li>
           <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-emerald">2.</strong> Tap the last night</li>
           <li className="rounded-xl bg-cream-light px-3 py-2"><strong className="text-emerald">3.</strong> Press <em>Not available</em></li>
         </ol>
 
         <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-ink/65" aria-label="Calendar key">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-ink/75" aria-label="Calendar key">
             <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-white ring-1 ring-gold/30" />Free</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-amber-300" />Guest booking</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-3.5 w-3.5 rounded bg-red-500" />Not available</span>
@@ -162,7 +162,7 @@ export function AvailabilityManager({
             return (
               <div key={`${year}-${month}`} className={cn("rounded-2xl border border-gold/25 bg-cream-light p-3", i === 1 && "hidden sm:block")}>
                 <p className="mb-2 text-center font-serif text-lg font-semibold text-emerald">{MONTHS[month]} {year}</p>
-                <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink/45">
+                <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-ink/75">
                   {WEEKDAYS.map((d) => <span key={d}>{d.slice(0, 2)}</span>)}
                 </div>
                 <div className="mt-1 grid grid-cols-7 gap-1">
@@ -211,9 +211,9 @@ export function AvailabilityManager({
             </p>
             <p className="mt-1 font-serif text-xl font-semibold text-ink">
               {nice(picked.checkIn)} – {nice(addDays(picked.checkOut, -1))}
-              <span className="ml-2 text-sm font-normal text-ink/55">({nightsBetween(picked.checkIn, picked.checkOut)} night{nightsBetween(picked.checkIn, picked.checkOut) === 1 ? "" : "s"})</span>
+              <span className="ml-2 text-sm font-normal text-ink/75">({nightsBetween(picked.checkIn, picked.checkOut)} night{nightsBetween(picked.checkIn, picked.checkOut) === 1 ? "" : "s"})</span>
             </p>
-            {picked.notes ? <p className="mt-1 text-sm text-ink/60">Note: {picked.notes}</p> : null}
+            {picked.notes ? <p className="mt-1 text-sm text-ink/75">Note: {picked.notes}</p> : null}
             <div className="mt-4 flex flex-wrap gap-2">
               {picked.kind === "block" ? (
                 <button type="button" onClick={() => unblock(picked)} disabled={pending} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald px-4 text-sm font-semibold text-white hover:bg-emerald-dark disabled:opacity-60">
@@ -224,7 +224,7 @@ export function AvailabilityManager({
                   <CalendarCheck2 className="h-4 w-4" /> Open in Bookings
                 </Link>
               )}
-              <button type="button" onClick={() => setPicked(null)} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/70 hover:bg-cream">Close</button>
+              <button type="button" onClick={() => setPicked(null)} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/80 hover:bg-cream">Close</button>
             </div>
           </section>
         ) : start ? (
@@ -232,15 +232,15 @@ export function AvailabilityManager({
             <p className="text-xs font-semibold uppercase tracking-wider text-emerald">Selected for {roomName}</p>
             <p className="mt-1 font-serif text-xl font-semibold text-ink">
               {nice(start)}{lastNight && lastNight !== start ? ` – ${nice(lastNight)}` : ""}
-              <span className="ml-2 text-sm font-normal text-ink/55">({nights} night{nights === 1 ? "" : "s"})</span>
+              <span className="ml-2 text-sm font-normal text-ink/75">({nights} night{nights === 1 ? "" : "s"})</span>
             </p>
-            {!end ? <p className="mt-1 text-sm text-ink/55">Tap another date to choose more nights, or block just this one.</p> : null}
+            {!end ? <p className="mt-1 text-sm text-ink/75">Tap another date to choose more nights, or block just this one.</p> : null}
             {clash ? <p className="mt-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">Some of these nights already have a booking or block. Choose only free (white) dates.</p> : null}
 
-            <p className="mt-4 text-sm font-medium text-ink/75">Why? <span className="font-normal text-ink/50">(optional)</span></p>
+            <p className="mt-4 text-sm font-medium text-ink/75">Why? <span className="font-normal text-ink/75">(optional)</span></p>
             <div className="mt-1.5 flex flex-wrap gap-2">
               {REASONS.map((r) => (
-                <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("min-h-10 rounded-full border px-3 text-sm transition", reason === r ? "border-emerald bg-emerald/10 font-semibold text-emerald" : "border-gold/35 text-ink/65 hover:border-emerald/40")}>{r}</button>
+                <button key={r} type="button" onClick={() => setReason(reason === r ? "" : r)} className={cn("min-h-10 rounded-full border px-3 text-sm transition", reason === r ? "border-emerald bg-emerald/10 font-semibold text-emerald" : "border-gold/35 text-ink/75 hover:border-emerald/40")}>{r}</button>
               ))}
             </div>
 
@@ -248,11 +248,11 @@ export function AvailabilityManager({
               <button type="button" onClick={block} disabled={pending || clash} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50">
                 {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Ban className="h-4 w-4" />} Not available
               </button>
-              <button type="button" onClick={clearSelection} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/70 hover:bg-cream">Cancel</button>
+              <button type="button" onClick={clearSelection} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-gold/40 px-4 text-sm font-medium text-ink/80 hover:bg-cream">Cancel</button>
             </div>
           </section>
         ) : (
-          <section className="rounded-2xl border border-dashed border-gold/40 bg-cream-light p-4 text-sm text-ink/60 sm:p-5">
+          <section className="rounded-2xl border border-dashed border-gold/40 bg-cream-light p-4 text-sm text-ink/75 sm:p-5">
             <p className="font-semibold text-ink">Room full for some days?</p>
             <p className="mt-1">Tap the dates on the calendar to stop online bookings for those nights. Tap a <span className="font-semibold text-red-600">red</span> date to open it again.</p>
           </section>

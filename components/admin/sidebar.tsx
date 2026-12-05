@@ -45,7 +45,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
               "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition",
               active
                 ? "bg-emerald text-cream-light"
-                : "text-ink/70 hover:bg-emerald/10 hover:text-emerald"
+                : "text-ink/80 hover:bg-emerald/10 hover:text-emerald"
             )}
           >
             <item.icon className="h-4 w-4" />
@@ -63,13 +63,13 @@ function AccountActions({ email }: { email: string }) {
       <Link
         href="/"
         target="_blank"
-        className="mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink/70 transition hover:bg-emerald/10 hover:text-emerald"
+        className="mb-1 flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-ink/80 transition hover:bg-emerald/10 hover:text-emerald"
       >
         <ExternalLink className="h-4 w-4" />
         View website
       </Link>
       <InstallAppButton compact className="mb-1 w-full" />
-      <p className="truncate px-3 pb-1 pt-2 text-xs text-ink/45" title={email}>
+      <p className="truncate px-3 pb-1 pt-2 text-xs text-ink/75" title={email}>
         {email}
       </p>
       <form action={logoutAction}>
@@ -92,7 +92,7 @@ export function AdminSidebar({ email }: { email: string }) {
     <>
       <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between border-b border-gold/20 bg-cream-light px-4 shadow-sm md:hidden">
         <Link href="/admin" className="font-serif text-lg font-bold text-emerald">
-          Shri Radha <span className="font-sans text-xs font-medium text-ink/50">Admin</span>
+          Shri Radha <span className="font-sans text-xs font-medium text-ink/75">Admin</span>
         </Link>
         <button
           type="button"
@@ -108,7 +108,7 @@ export function AdminSidebar({ email }: { email: string }) {
       <aside className="hidden w-60 shrink-0 flex-col border-r border-gold/20 bg-cream-light md:flex">
         <div className="border-b border-gold/20 px-5 py-5">
           <p className="font-serif text-lg font-bold text-emerald">Shri Radha</p>
-          <p className="text-xs text-ink/50">Admin panel</p>
+          <p className="text-xs text-ink/75">Admin panel</p>
         </div>
         <NavLinks />
         <AccountActions email={email} />
@@ -126,13 +126,13 @@ export function AdminSidebar({ email }: { email: string }) {
             <div className="flex items-center justify-between border-b border-gold/20 px-5 py-4">
               <div>
                 <p className="font-serif text-lg font-bold text-emerald">Shri Radha</p>
-                <p className="text-xs text-ink/50">Admin panel</p>
+                <p className="text-xs text-ink/75">Admin panel</p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close admin menu"
-                className="flex h-11 w-11 items-center justify-center rounded-lg text-ink/70 hover:bg-emerald/10"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-ink/80 hover:bg-emerald/10"
               >
                 <X className="h-5 w-5" />
               </button>

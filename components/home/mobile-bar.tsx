@@ -39,7 +39,7 @@ export function MobileBookingBar({ whatsappHref, telHref }: { whatsappHref: stri
         aria-label="Quick booking"
         aria-hidden={!shown}
         className={cn(
-          "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 grid grid-cols-2 gap-2 rounded-[1.25rem] border border-gold/45 bg-cream-light/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(30,60,45,0.45)] backdrop-blur-md transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] lg:hidden",
+          "fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 grid grid-cols-2 gap-2 rounded-[1.25rem] border border-gold/45 bg-cream-light/95 p-1.5 shadow-[0_18px_40px_-14px_rgba(30,60,45,0.45)] backdrop-blur-md transition-[transform,opacity] duration-500 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)] lg:hidden",
           shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-[calc(100%+1.5rem)] opacity-0"
         )}
       >
@@ -50,8 +50,8 @@ export function MobileBookingBar({ whatsappHref, telHref }: { whatsappHref: stri
           tabIndex={shown ? undefined : -1}
           className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-[0.9rem] bg-white text-[0.95rem] font-semibold text-emerald ring-1 ring-emerald/15 transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#25D366] text-white">
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <span className="grid place-items-center text-[#1DA851]">
+            <MessageCircle className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
           </span>
           WhatsApp
         </a>
@@ -60,8 +60,8 @@ export function MobileBookingBar({ whatsappHref, telHref }: { whatsappHref: stri
           tabIndex={shown ? undefined : -1}
           className="inline-flex h-12 items-center justify-center gap-2.5 rounded-[0.9rem] bg-emerald text-[0.95rem] font-semibold text-cream-light transition-transform active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
         >
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-gold/90 text-emerald-dark">
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+          <span className="grid place-items-center text-gold-light">
+            <Phone className="h-5 w-5" strokeWidth={2.2} aria-hidden="true" />
           </span>
           Call Now
         </a>

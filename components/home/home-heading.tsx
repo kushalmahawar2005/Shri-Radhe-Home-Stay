@@ -15,6 +15,10 @@ export function HomeHeading({
   align = "center",
   tone = "light",
   className,
+  titleClassName,
+  hindiClassName,
+  divider = true,
+  dividerOnTop = false,
 }: {
   id?: string;
   hindi?: string;
@@ -23,16 +27,37 @@ export function HomeHeading({
   align?: "center" | "left";
   tone?: "light" | "dark";
   className?: string;
+  /** Extra classes for the h2 itself, e.g. a larger size. */
+  titleClassName?: string;
+  /** Extra classes for the Devanagari line above the title. */
+  hindiClassName?: string;
+  /** Show the creeper border under the heading. */
+  divider?: boolean;
+  /** Put a larger creeper border above the heading instead of below it. */
+  dividerOnTop?: boolean;
 }) {
   const dark = tone === "dark";
+  const creeper = (top: boolean) => (
+    <Reveal variant="draw" delay={top ? 0 : 180} duration={1100}>
+      <CreeperDivider
+        className={cn(
+          top ? "mb-5 w-[18rem] sm:w-[26rem]" : "mt-4 w-[15rem] sm:w-[18rem]",
+          align === "center" ? "mx-auto" : "-ml-2",
+          dark && "opacity-90"
+        )}
+      />
+    </Reveal>
+  );
   return (
     <div className={cn(align === "center" ? "mx-auto text-center" : "text-left", "max-w-2xl", className)}>
+      {divider && dividerOnTop ? creeper(true) : null}
       <Reveal>
         <h2
           id={id}
           className={cn(
             "font-serif text-[2rem] font-semibold leading-[1.08] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[2.9rem]",
-            dark ? "text-cream-light" : "text-emerald"
+            dark ? "text-cream-light" : "text-emerald",
+            titleClassName
           )}
         >
           {hindi ? (
@@ -40,7 +65,8 @@ export function HomeHeading({
               lang="hi"
               className={cn(
                 "mb-1.5 block font-sans text-lg font-medium tracking-normal sm:text-xl",
-                dark ? "text-gold-light" : "text-[#7f5520]"
+                dark ? "text-gold-light" : "text-[#7f5520]",
+                hindiClassName
               )}
             >
               {hindi}
@@ -49,14 +75,10 @@ export function HomeHeading({
           {title}
         </h2>
       </Reveal>
-      <Reveal variant="draw" delay={180} duration={1100}>
-        <CreeperDivider
-          className={cn("mt-4 w-[15rem] sm:w-[18rem]", align === "center" ? "mx-auto" : "-ml-2", dark && "opacity-90")}
-        />
-      </Reveal>
+      {divider && !dividerOnTop ? creeper(false) : null}
       {subtitle ? (
         <Reveal delay={260}>
-          <p className={cn("mt-4 text-pretty text-base leading-7 sm:text-[1.05rem]", dark ? "text-cream/80" : "text-ink/75")}>
+          <p className={cn("mt-4 text-pretty text-base font-medium leading-7 sm:text-[1.08rem]", dark ? "text-cream-light/90" : "text-ink/85")}>
             {subtitle}
           </p>
         </Reveal>

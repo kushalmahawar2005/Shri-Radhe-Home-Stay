@@ -62,13 +62,21 @@ export function DateRangePicker({
   onChange,
   blocked = [],
   className,
+  appearance = "default",
+  size = "default",
 }: {
   checkIn: string;
   checkOut: string;
   onChange: (checkIn: string, checkOut: string) => void;
   blocked?: BlockedRange[];
   className?: string;
+  /** "clean": neutral, booking-site styling with a squared bottom edge, for stacking a field below. */
+  appearance?: "default" | "clean";
+  /** "lg": larger labels and dates, for the home page booking card. */
+  size?: "default" | "lg";
 }) {
+  const clean = appearance === "clean";
+  const lg = size === "lg" && !clean;
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState("");
   const [view, setView] = useState(() =>
@@ -137,7 +145,7 @@ export function DateRangePicker({
   const nightCount = nights(checkIn, checkOut);
 
   return (
-    <div ref={ref} className={cn("relative", className)}>
+    <div ref={ref} className={cn("relative", open && "z-40", className)}>
       {/* trigger — two field pills */}
       <button
         type="button"
@@ -146,34 +154,47 @@ export function DateRangePicker({
         aria-expanded={open}
         aria-controls={popId}
         className={cn(
-          "grid w-full grid-cols-2 overflow-hidden rounded-lg border bg-cream-light text-left transition-colors",
-          open ? "border-gold ring-2 ring-gold/40" : "border-gold/40 hover:border-gold"
+          "grid w-full grid-cols-2 overflow-hidden border text-left transition-colors",
+          clean
+            ? cn("rounded-t-[10px] bg-cream-light", open ? "border-emerald ring-1 ring-emerald" : "border-gold/50")
+            : cn("rounded-lg bg-cream-light", open ? "border-gold ring-2 ring-gold/40" : "border-gold/40 hover:border-gold")
         )}
       >
-        <span className="flex flex-col gap-0.5 border-r border-gold/30 px-4 py-2.5">
-          <span className="text-xs font-medium text-ink/55">Check In</span>
+        {[
+          { label: clean ? "Check-in" : "Check In", value: checkIn },
+          { label: clean ? "Checkout" : "Check Out", value: checkOut },
+        ].map((f, i) => (
           <span
+            key={f.label}
             className={cn(
-              "flex items-center gap-2 text-sm",
-              checkIn ? "font-medium text-ink" : "text-ink/40"
+              "flex flex-col gap-0.5",
+              clean ? "px-3 py-2.5" : lg ? "px-4 py-2" : "px-4 py-2.5",
+              i === 0 && (clean ? "border-r border-gold/50" : "border-r border-gold/30")
             )}
           >
-            <CalendarDays className="h-4 w-4 shrink-0 text-gold-dark" />
-            {fmtPretty(checkIn) || "Add date"}
+            <span
+              className={
+                clean
+                  ? "text-[10px] font-extrabold uppercase tracking-[0.04em] text-ui"
+                  : lg
+                    ? "text-sm font-semibold leading-5 text-ink/80"
+                    : "text-xs font-medium text-ink/75"
+              }
+            >
+              {f.label}
+            </span>
+            <span
+              className={cn(
+                "flex items-center gap-2",
+                lg ? "text-[1.05rem] leading-6" : "text-sm",
+                clean ? (f.value ? "text-ui" : "text-ui-muted") : f.value ? "font-medium text-ink" : "text-ink/75"
+              )}
+            >
+              {clean ? null : <CalendarDays className={cn("shrink-0 text-gold-dark", lg ? "h-[18px] w-[18px]" : "h-4 w-4")} />}
+              {fmtPretty(f.value) || "Add date"}
+            </span>
           </span>
-        </span>
-        <span className="flex flex-col gap-0.5 px-4 py-2.5">
-          <span className="text-xs font-medium text-ink/55">Check Out</span>
-          <span
-            className={cn(
-              "flex items-center gap-2 text-sm",
-              checkOut ? "font-medium text-ink" : "text-ink/40"
-            )}
-          >
-            <CalendarDays className="h-4 w-4 shrink-0 text-gold-dark" />
-            {fmtPretty(checkOut) || "Add date"}
-          </span>
-        </span>
+        ))}
       </button>
 
       {/* popover */}
@@ -182,7 +203,12 @@ export function DateRangePicker({
           id={popId}
           role="dialog"
           aria-label="Choose check-in and check-out dates"
-          className="absolute left-0 top-full z-30 mt-2 w-[19rem] max-w-[calc(100vw-3rem)] rounded-2xl border border-gold/30 bg-cream-light p-4 shadow-card"
+          className={cn(
+            "absolute left-0 top-full z-30 mt-2 w-[19rem] max-w-[calc(100vw-3rem)] p-4",
+            clean
+              ? "rounded-[16px] border border-ui-line bg-cream-light shadow-float"
+              : "rounded-2xl border border-gold/30 bg-cream-light shadow-card"
+          )}
         >
           {/* month nav */}
           <div className="flex items-center justify-between">
@@ -191,7 +217,7 @@ export function DateRangePicker({
               onClick={() =>
                 setView(new Date(view.getFullYear(), view.getMonth() - 1, 1))
               }
-              className="flex h-8 w-8 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-gold/15 disabled:opacity-30"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-ink/80 transition-colors hover:bg-gold/15 disabled:opacity-30"
               disabled={
                 view.getFullYear() === startOfToday().getFullYear() &&
                 view.getMonth() <= startOfToday().getMonth()
@@ -200,7 +226,7 @@ export function DateRangePicker({
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
-            <p className="font-serif text-sm font-semibold text-emerald">
+            <p className={clean ? "font-serif text-lg font-bold text-emerald" : "font-serif text-sm font-semibold text-emerald"}>
               {MONTHS[view.getMonth()]} {view.getFullYear()}
             </p>
             <button
@@ -208,7 +234,7 @@ export function DateRangePicker({
               onClick={() =>
                 setView(new Date(view.getFullYear(), view.getMonth() + 1, 1))
               }
-              className="flex h-8 w-8 items-center justify-center rounded-full text-ink/70 transition-colors hover:bg-gold/15"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-ink/80 transition-colors hover:bg-gold/15"
               aria-label="Next month"
             >
               <ChevronRight className="h-5 w-5" />
@@ -216,7 +242,7 @@ export function DateRangePicker({
           </div>
 
           {/* weekday header */}
-          <div className="mt-3 grid grid-cols-7 text-center text-[0.7rem] font-medium text-ink/45">
+          <div className="mt-3 grid grid-cols-7 text-center text-[0.7rem] font-medium text-ink/75">
             {WEEKDAYS.map((d, i) => (
               <span key={i}>{d}</span>
             ))}
@@ -243,11 +269,11 @@ export function DateRangePicker({
                   key={key}
                   className={cn(
                     "flex justify-center",
-                    (isStart && previewEnd) || inRange
-                      ? "bg-emerald/10"
-                      : isEnd
+                    (isStart && previewEnd) || inRange || isEnd
+                      ? clean
                         ? "bg-emerald/10"
-                        : "",
+                        : "bg-emerald/10"
+                      : "",
                     isStart && previewEnd && "rounded-l-full",
                     isEnd && "rounded-r-full"
                   )}
@@ -272,8 +298,10 @@ export function DateRangePicker({
                                 "cursor-not-allowed text-ink/30",
                                 booked && "line-through"
                               )
-                            : "text-ink hover:bg-gold/20",
-                      isToday && !isStart && !isEnd && "ring-1 ring-gold"
+                            : clean
+                              ? "font-medium text-ui hover:bg-gold/20"
+                              : "text-ink hover:bg-gold/20",
+                      isToday && !isStart && !isEnd && (clean ? "underline underline-offset-4" : "ring-1 ring-gold")
                     )}
                   >
                     {d.getDate()}
@@ -284,9 +312,9 @@ export function DateRangePicker({
           </div>
 
           {/* legend + footer */}
-          <div className="mt-3 flex items-center gap-3 border-t border-gold/20 pt-3 text-[0.7rem] text-ink/55">
+          <div className="mt-3 flex items-center gap-3 border-t border-gold/20 pt-3 text-[0.7rem] text-ink/75">
             <span className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald" /> Selected
+              <span className={cn("h-2.5 w-2.5 rounded-full", "bg-emerald")} /> Selected
             </span>
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-ink/20" /> Booked
@@ -294,7 +322,7 @@ export function DateRangePicker({
           </div>
 
           <div className="mt-3 flex items-center justify-between">
-            <p className="text-xs text-ink/60">
+            <p className="text-xs text-ink/75">
               {nightCount > 0
                 ? `${nightCount} night${nightCount > 1 ? "s" : ""}`
                 : selectingCheckout
@@ -309,7 +337,7 @@ export function DateRangePicker({
                     onChange("", "");
                     setHovered("");
                   }}
-                  className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink/60 hover:bg-gold/15"
+                  className="flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink/75 hover:bg-gold/15"
                 >
                   <X className="h-3.5 w-3.5" /> Clear
                 </button>

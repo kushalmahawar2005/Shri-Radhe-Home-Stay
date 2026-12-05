@@ -11,6 +11,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { Reveal } from "@/components/reveal";
 import { Eyebrow } from "@/components/decor";
+import { DarshanDay } from "@/components/darshan-day";
 import { BLUR_DATA_URL } from "@/lib/utils";
 
 export const revalidate = 3600;
@@ -48,31 +49,31 @@ export const metadata: Metadata = {
  * are fixed — guests should always confirm on the day.
  */
 const DARSHAN = [
-  { name: "Mangla", time: "Early morning, around 5:30 – 6:15 AM", note: "The first darshan of the day" },
-  { name: "Shringar", time: "Around 7:15 – 8:00 AM", note: "Shrinathji adorned for the day" },
-  { name: "Gwal", time: "Around 9:15 – 9:30 AM", note: "Short darshan" },
-  { name: "Rajbhog", time: "Around 11:15 AM – 12:15 PM", note: "The main midday darshan" },
-  { name: "Uthapan", time: "Around 3:45 – 4:15 PM", note: "After the afternoon rest" },
-  { name: "Bhog", time: "Around 4:45 – 5:00 PM", note: "Short darshan" },
-  { name: "Aarti", time: "Around 5:15 – 6:00 PM", note: "Evening aarti" },
-  { name: "Shayan", time: "Around 6:30 – 7:00 PM", note: "The final darshan of the day" },
+  { name: "Mangla", time: "Early morning, around 5:30 – 6:15 AM", note: "The first darshan of the day", from: 5.5, to: 6.25 },
+  { name: "Shringar", time: "Around 7:15 – 8:00 AM", note: "Shrinathji adorned for the day", from: 7.25, to: 8 },
+  { name: "Gwal", time: "Around 9:15 – 9:30 AM", note: "Short darshan", from: 9.25, to: 9.5 },
+  { name: "Rajbhog", time: "Around 11:15 AM – 12:15 PM", note: "The main midday darshan", from: 11.25, to: 12.25 },
+  { name: "Uthapan", time: "Around 3:45 – 4:15 PM", note: "After the afternoon rest", from: 15.75, to: 16.25 },
+  { name: "Bhog", time: "Around 4:45 – 5:00 PM", note: "Short darshan", from: 16.75, to: 17 },
+  { name: "Aarti", time: "Around 5:15 – 6:00 PM", note: "Evening aarti", from: 17.25, to: 18 },
+  { name: "Shayan", time: "Around 6:30 – 7:00 PM", note: "The final darshan of the day", from: 18.5, to: 19 },
 ];
 
 const ROUTES = [
   {
     icon: Plane,
     mode: "By air",
-    body: "Maharana Pratap Airport, Udaipur (UDR) is the nearest airport, roughly 65 km away — about 1 hour 30 minutes by taxi. It has direct flights from Delhi, Mumbai, Ahmedabad, Bengaluru and Hyderabad.",
+    body: "Udaipur Airport (UDR), 65 km — about 1.5 hours by taxi.",
   },
   {
     icon: TrainFront,
     mode: "By train",
-    body: "Nathdwara has its own railway station a short drive from the temple town. Mavli Junction (about 30 km) and Udaipur City station (about 48 km) are the other common railheads, both with taxis and buses onward to Nathdwara.",
+    body: "Nathdwara station is close by. Also Mavli Junction (30 km) or Udaipur City (48 km).",
   },
   {
     icon: Bus,
     mode: "By road",
-    body: "Nathdwara sits just off NH-48 on the Udaipur–Ajmer highway. It is about 48 km from Udaipur (1 hour), 105 km from Ajmer, 165 km from Jodhpur and roughly 285 km from Jaipur. RSRTC and private buses run through the day.",
+    body: "On NH-48. Udaipur 48 km (1 hr), Ajmer 105 km, Jaipur 285 km. Buses all day.",
   },
 ];
 
@@ -80,17 +81,17 @@ const SEASONS = [
   {
     season: "October – March",
     verdict: "Best time to visit",
-    body: "Pleasant days between 10°C and 27°C — ideal for walking to darshan and for day trips to Kumbhalgarh and Haldighati. This is also festival season, so book your room well in advance.",
+    body: "10°C – 27°C. Best weather and festival season — book early.",
   },
   {
     season: "July – September",
     verdict: "Green and quiet",
-    body: "The monsoon turns the Aravalli hills green and crowds thin out. Expect occasional heavy rain; carry an umbrella for the walk to the temple.",
+    body: "Green hills, small crowds. Carry an umbrella.",
   },
   {
     season: "April – June",
     verdict: "Hot but least crowded",
-    body: "Daytime temperatures cross 38°C. Plan Mangla and evening darshans, rest in an AC room through the afternoon, and keep sightseeing for early morning.",
+    body: "Above 38°C. Go for Mangla and evening darshan, rest in an AC room midday.",
   },
 ];
 
@@ -167,20 +168,13 @@ export default async function NathdwaraGuidePage() {
       {/* ── hero ── */}
       <section className="bg-cream-gradient py-5 sm:py-14 md:py-20">
         <div className="container grid items-center gap-10 lg:grid-cols-2">
-          <Reveal className="flex flex-col gap-4">
+          <Reveal className="flex flex-col items-center gap-4 text-center">
             <Eyebrow>Travel Guide</Eyebrow>
             <h1 className="font-serif text-4xl font-bold leading-tight text-ink sm:text-5xl">
               <span className="text-emerald">Nathdwara</span> Travel Guide
             </h1>
-            <p className="font-serif text-xl italic text-gold-dark">
+            <p className="max-w-xl text-lg font-semibold leading-8 text-ink/85">
               Darshan timings, how to reach, what to see and where to stay.
-            </p>
-            <p className="max-w-xl leading-relaxed text-ink/75">
-              Nathdwara, in Rajasthan&apos;s Rajsamand district, is home to
-              Shrinathji — a seven-year-old form of Lord Krishna, brought here
-              from Vrindavan in the 17th century. It is one of the most visited
-              Vaishnav pilgrimage towns in India, and it is small enough to see
-              on foot. Here is everything a first-time visitor needs.
             </p>
           </Reveal>
 
@@ -208,46 +202,15 @@ export default async function NathdwaraGuidePage() {
             eyebrow="Shrinathji Temple"
             title="Darshan Timings"
             highlight="Darshan"
-            subtitle="Shrinathji is not open all day. The deity is shown in eight short darshans, and the temple closes in between — so plan your day around these slots."
+            subtitle="Eight short darshans a day. The temple closes in between."
           />
 
-          <div className="mx-auto mt-5 sm:mt-10 max-w-3xl overflow-x-auto rounded-2xl border border-gold/30 bg-cream-light shadow-card">
-            <table className="w-full min-w-[32rem] text-left text-sm">
-              <caption className="sr-only">
-                The eight daily darshans of Shrinathji at Nathdwara with
-                approximate timings
-              </caption>
-              <thead className="bg-emerald text-cream-light">
-                <tr>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Darshan
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Approximate time
-                  </th>
-                  <th scope="col" className="px-5 py-3 font-semibold">
-                    Notes
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {DARSHAN.map((d, i) => (
-                  <tr key={d.name} className={i % 2 ? "bg-cream/50" : undefined}>
-                    <th scope="row" className="px-5 py-3 font-medium text-ink">
-                      {d.name}
-                    </th>
-                    <td className="px-5 py-3 text-ink/70">{d.time}</td>
-                    <td className="px-5 py-3 text-ink/70">{d.note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="mx-auto mt-10 max-w-5xl sm:mt-14">
+            <DarshanDay darshans={DARSHAN} />
           </div>
 
-          <p className="mx-auto mt-4 max-w-3xl text-center text-sm text-ink/55">
-            Timings shift with the season and during festivals, and each darshan
-            can last only a few minutes. Staying with us? Ask us the night
-            before and we will tell you the exact slots for the next morning.
+          <p className="mx-auto mt-4 max-w-3xl text-center text-sm font-medium text-ink/80">
+            Timings change with season and festivals. Staying with us? We will tell you the next day&apos;s slots.
           </p>
         </div>
       </section>
@@ -267,10 +230,10 @@ export default async function NathdwaraGuidePage() {
                 className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft"
               >
                 <r.icon className="h-7 w-7 text-emerald" />
-                <h3 className="mt-4 font-serif text-xl font-semibold text-ink">
+                <h3 className="mt-4 font-sans text-lg font-bold text-ink">
                   {r.mode}
                 </h3>
-                <p className="mt-2 leading-relaxed text-ink/70">{r.body}</p>
+                <p className="mt-1.5 font-medium leading-relaxed text-ink/85">{r.body}</p>
               </Reveal>
             ))}
           </div>
@@ -292,22 +255,22 @@ export default async function NathdwaraGuidePage() {
                 className="rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft"
               >
                 <Sun className="h-7 w-7 text-gold-dark" />
-                <h3 className="mt-4 font-serif text-xl font-semibold text-ink">
+                <h3 className="mt-4 font-sans text-lg font-bold text-ink">
                   {s.season}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-emerald">
+                <p className="mt-0.5 text-sm font-bold uppercase tracking-wide text-emerald">
                   {s.verdict}
                 </p>
-                <p className="mt-2 leading-relaxed text-ink/70">{s.body}</p>
+                <p className="mt-2 font-medium leading-relaxed text-ink/85">{s.body}</p>
               </Reveal>
             ))}
           </div>
 
           <div className="mx-auto mt-5 sm:mt-10 max-w-3xl rounded-2xl border border-gold/30 bg-cream-light p-6 shadow-soft">
-            <h3 className="font-serif text-xl font-semibold text-ink">
+            <h3 className="font-sans text-lg font-bold text-ink">
               Festivals worth planning around
             </h3>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-ink/70">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 font-medium leading-relaxed text-ink/85">
               {FESTIVALS.map((f) => (
                 <li key={f}>{f}</li>
               ))}
@@ -323,7 +286,7 @@ export default async function NathdwaraGuidePage() {
             eyebrow="Sightseeing"
             title="Places to Visit In and Around Nathdwara"
             highlight="Visit"
-            subtitle="Everything below is an easy half-day or day trip from the temple town."
+            subtitle="Easy half-day or day trips from the temple."
           />
           <div className="mt-5 sm:mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {attractions.map((a) => (
@@ -344,13 +307,13 @@ export default async function NathdwaraGuidePage() {
                   />
                 </figure>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-serif text-xl font-semibold text-ink">
+                  <h3 className="font-serif text-[1.4rem] font-bold text-ink">
                     {a.name}
                   </h3>
-                  <p className="mt-1 text-sm text-gold-dark">
+                  <p className="mt-1 text-sm font-semibold text-gold-dark">
                     {a.byCar} · {a.byBike} by road
                   </p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/70">
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/80">
                     {a.blurb}
                   </p>
                 </div>
@@ -364,6 +327,17 @@ export default async function NathdwaraGuidePage() {
             >
               See all nearby attractions with travel times →
             </Link>
+          </p>
+          <p className="mt-6 text-center text-xs leading-5 text-ink/75">
+            Photo credits: <a href="https://commons.wikimedia.org/wiki/File:Gateway_To_Temple,_Nathdwara.jpg" className="underline" target="_blank" rel="noopener noreferrer">Shrinathji entrance — Papertree, public domain</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Belief.jpg" className="underline" target="_blank" rel="noopener noreferrer">Statue of Belief — WikiAnchor10</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Entry_to_Haldi_Ghati_(2).jpg" className="underline" target="_blank" rel="noopener noreferrer">Haldighati — Hemant Shesh</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:EklingJi_Temple.jpg" className="underline" target="_blank" rel="noopener noreferrer">Eklingji — Karora23</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Lake_Pichola,_Udaipur.jpg" className="underline" target="_blank" rel="noopener noreferrer">Udaipur — Clément Bardot</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Images resized and cropped for display.
           </p>
         </div>
       </section>
@@ -390,13 +364,10 @@ export default async function NathdwaraGuidePage() {
             <h2 className="font-serif text-3xl font-bold text-ink sm:text-4xl">
               Stay Within Walking Distance of the Temple
             </h2>
-            <p className="leading-relaxed text-ink/75">
-              Because darshan happens in short slots from before dawn to early
-              evening, where you stay decides how much of the day you spend in
-              transport. {brand.name} is an 8 minute walk from Shrinathji
-              Temple — AC and non-AC rooms with attached bathrooms, 24x7 hot
-              water, free tea and coffee, WiFi, private parking and a family that will help you plan darshan,
-              taxis and sightseeing.
+            <p className="text-lg font-medium leading-8 text-ink/85">
+              {brand.name} is an{" "}
+              <strong className="font-bold text-emerald">8 minute walk</strong> from
+              Shrinathji Temple. AC &amp; non-AC rooms, hot water, WiFi and parking.
             </p>
             <div className="mt-2 flex flex-wrap gap-3">
               <Button asChild variant="primary" size="lg">

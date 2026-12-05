@@ -9,8 +9,11 @@ import { Schema } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/icon";
 import { Reveal } from "@/components/reveal";
-import { Eyebrow, Flourish } from "@/components/decor";
-import { BLUR_DATA_URL } from "@/lib/utils";
+import { Eyebrow } from "@/components/decor";
+import { SectionHeading } from "@/components/section-heading";
+import { ArchFrame, DiyaGlyph, PichwaiFrame } from "@/components/heritage";
+import { CreeperDivider } from "@/components/home/ornaments";
+import { BLUR_DATA_URL, cn } from "@/lib/utils";
 
 export const revalidate = 3600;
 
@@ -26,6 +29,19 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
 };
 
+/**
+ * Hairlines between the six promises, so they read as one lattice at every
+ * width: one column on phones, two on tablets, three on desktop.
+ */
+const LATTICE = [
+  "",
+  "border-t sm:border-t-0 sm:border-l",
+  "border-t lg:border-t-0 lg:border-l",
+  "border-t sm:border-l lg:border-l-0",
+  "border-t lg:border-l",
+  "border-t sm:border-l",
+];
+
 export default async function AboutPage() {
   const [brand, contact] = await Promise.all([getBrand(), getContact()]);
   return (
@@ -40,15 +56,15 @@ export default async function AboutPage() {
       {/* ── page header ── */}
       <section className="bg-cream-gradient py-5 sm:py-10 md:py-14">
         <div className="container grid items-center gap-5 sm:gap-8 lg:grid-cols-2">
-          <Reveal className="flex flex-col gap-2 sm:gap-4">
+          <Reveal className="flex flex-col items-center gap-2 text-center sm:gap-4">
             <Eyebrow className="hidden sm:flex">About Us</Eyebrow>
             <h1 className="font-serif text-3xl font-bold leading-tight text-ink sm:text-5xl">
               About <span className="text-emerald">Us</span>
             </h1>
-            <p className="font-serif text-base italic text-gold-dark sm:text-xl">
+            <p className="text-lg font-semibold text-[#8a4f22] sm:text-xl">
               {about.tagline}
             </p>
-            <p className="max-w-xl text-sm leading-6 text-ink/75 sm:text-base">{about.intro}</p>
+            <p className="max-w-xl text-base font-medium leading-7 text-ink/85 sm:text-lg">{about.intro}</p>
           </Reveal>
 
           <Reveal delay={0.1}>
@@ -69,151 +85,162 @@ export default async function AboutPage() {
       </section>
 
       {/* ── our story ── */}
-      <section className="bg-cream py-6 sm:py-10 md:py-14">
+      <section className="bg-cream py-14 sm:py-20">
         <div className="container">
-          <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Our Story</h2>
+          <SectionHeading title="Our Story" />
 
-          <div className="mt-4 grid items-center gap-4 sm:mt-8 sm:gap-8 lg:grid-cols-2">
+          <div className="mx-auto mt-10 grid max-w-5xl items-center gap-10 sm:mt-14 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-14">
             <Reveal>
-              <figure className="relative aspect-[3/2] overflow-hidden rounded-[1rem] sm:aspect-[4/3] sm:rounded-2xl border border-gold/30 shadow-card">
-                <Image
-                  src="/images/rooms/madhuvan/03.webp"
-                  alt="Bright Madhuvan room with two double beds at Shri Radha Villa Stay"
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  placeholder="blur"
-                  blurDataURL={BLUR_DATA_URL}
-                  className="object-cover object-[center_65%]"
-                />
-              </figure>
+              <ArchFrame className="mx-auto w-full max-w-[360px] md:max-w-none">
+                <div className="relative aspect-[4/5]">
+                  <Image
+                    src="/images/rooms/madhuvan/03.webp"
+                    alt="Bright Madhuvan room with two double beds at Shri Radha Villa Stay"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 360px, 40vw"
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
+                    className="object-cover object-[center_65%]"
+                  />
+                </div>
+              </ArchFrame>
             </Reveal>
 
-            <Reveal delay={0.1} className="flex flex-col gap-2 text-sm text-ink/80 sm:gap-4 sm:text-base">
-              {about.story.map((p) => (
-                <p key={p} className="leading-relaxed">
+            <Reveal delay={0.1} className="max-w-[62ch]">
+              <p className="font-serif text-[1.5rem] font-semibold leading-[1.45] text-ink first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-serif first-letter:text-[3.7rem] first-letter:font-bold first-letter:leading-[0.8] first-letter:text-gold-dark sm:text-[1.55rem]">
+                {about.story[0]}
+              </p>
+              {about.story.slice(1).map((p) => (
+                <p key={p} className="mt-5 text-lg font-medium leading-8 text-ink/85">
                   {p}
                 </p>
               ))}
             </Reveal>
           </div>
 
-          {/* story badges */}
-          <div className="mt-5 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-4">
-            {about.storyBadges.map((b, i) => (
-              <Reveal
-                key={b.title}
-                delay={i * 0.06}
-                className="flex min-w-0 flex-col items-center gap-1.5 rounded-[1rem] border border-gold/30 bg-cream-light p-3 text-center shadow-soft sm:gap-2 sm:rounded-2xl sm:px-5 sm:py-6"
-              >
-                <Icon name={b.icon} className="h-6 w-6 text-gold-dark sm:h-8 sm:w-8" />
-                <h3 className="font-serif text-base font-semibold leading-5 text-emerald">
-                  {b.title}
-                </h3>
-                <p className="text-[11px] leading-4 text-ink/60 sm:text-xs">{b.sub}</p>
-              </Reveal>
-            ))}
+          {/* story badges, set into one emerald band like the home page's comforts */}
+          <div className="relative isolate mx-auto mt-14 max-w-5xl overflow-hidden rounded-[20px] bg-emerald text-cream-light shadow-card sm:mt-16">
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/heritage-jaali.svg')] bg-[length:200px_200px] opacity-90" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(224,199,126,0.18),transparent_60%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-[7px] rounded-[14px] border border-gold-light/30" aria-hidden="true" />
+            <ul className="grid grid-cols-2 lg:grid-cols-4">
+              {about.storyBadges.map((b, i) => (
+                <li
+                  key={b.title}
+                  className={cn(
+                    "flex flex-col items-center px-4 py-7 text-center sm:px-6 sm:py-9",
+                    i % 2 === 1 && "border-l border-gold-light/20",
+                    i > 1 && "border-t border-gold-light/20 lg:border-t-0",
+                    i === 2 && "lg:border-l"
+                  )}
+                >
+                  <span className="grid h-10 w-10 place-items-center text-gold-light">
+                    <Icon name={b.icon} className="h-8 w-8" />
+                  </span>
+                  <h3 className="mt-4 font-sans text-base font-bold leading-tight sm:text-[1.1rem]">{b.title}</h3>
+                  <p className="mt-1.5 text-sm font-medium leading-5 text-cream-light/90">{b.sub}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* ── meet your hosts ── */}
-      <section className="bg-cream-alt py-6 sm:py-10 md:py-14">
+      {/* ── meet your hosts: the family's creed, set large ── */}
+      <section className="bg-cream-alt py-14 sm:py-20">
         <div className="container">
-          <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Meet Your Hosts</h2>
+          <SectionHeading title="Meet Your Hosts" />
 
-          <div className="mt-4 grid items-center gap-4 sm:mt-8 sm:gap-8 lg:grid-cols-[1.2fr_1fr]">
-            <Reveal>
-              <figure className="relative aspect-[16/9] overflow-hidden rounded-[1rem] sm:aspect-[16/10] sm:rounded-2xl border border-gold/30 shadow-card">
-                <Image
-                  src={about.hosts[0].image}
-                  alt="The host family of Shri Radha Villa Stay"
-                  fill
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  placeholder="blur"
-                  blurDataURL={BLUR_DATA_URL}
-                  className="object-cover object-[center_65%]"
-                />
-              </figure>
-            </Reveal>
-
-            <Reveal delay={0.1} className="rounded-[1rem] border border-gold/30 bg-cream-light p-4 shadow-card sm:rounded-2xl sm:p-7">
-              <Flourish className="ml-0 hidden sm:block" />
-              <h3 className="font-serif text-xl font-semibold text-emerald sm:mt-3 sm:text-2xl">
+          <div className="mx-auto mt-10 grid max-w-5xl items-center gap-10 sm:mt-14 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-14">
+            <Reveal className="text-center md:order-2 md:text-left">
+              <DiyaGlyph className="mx-auto h-14 w-20 md:mx-0" />
+              <p lang="sa" className="mt-4 font-sans text-[2.6rem] font-semibold leading-[1.15] text-[#7f5520] sm:text-[3.2rem]">
+                अतिथि देवो भव
+              </p>
+              <h3 className="mt-2 font-serif text-[1.75rem] font-bold leading-tight text-emerald sm:text-[2rem]">
                 Atithi Devo Bhava
               </h3>
-              <p className="text-sm font-medium text-gold-dark">
-                (Guest is God)
+              <p className="mt-1 text-base font-semibold text-[#8a4f22]">(Guest is God)</p>
+              <CreeperDivider className="mx-auto mt-5 w-[13rem] md:-ml-2 md:mr-0" />
+              <p className="mx-auto mt-5 max-w-[44ch] text-lg font-medium leading-8 text-ink/85 md:mx-0">
+                A local Nathdwara family. We look after every guest{" "}
+                <strong className="font-bold text-emerald">personally</strong>.
               </p>
-              <p className="mt-2 text-sm leading-6 text-ink/75 sm:mt-4 sm:text-base">
-                We are a local family from Nathdwara, deeply connected to the
-                temple town and its traditions. Hospitality is not just what we
-                do, it is a part of who we are. We personally look after every
-                guest and make your visit comfortable, peaceful and memorable.
-              </p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="md:order-1">
+              <ArchFrame className="mx-auto w-full max-w-[380px] md:max-w-none">
+                <div className="relative aspect-[4/4.6]">
+                  <Image
+                    src={about.hosts[0].image}
+                    alt="The host family of Shri Radha Villa Stay"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 380px, 45vw"
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
+                    className="object-cover object-[center_60%]"
+                  />
+                </div>
+              </ArchFrame>
             </Reveal>
           </div>
         </div>
       </section>
 
-      {/* ── hospitality promise ── */}
-      <section className="bg-cream py-6 sm:py-10 md:py-14">
+      {/* ── hospitality promise: six vows in one framed lattice ── */}
+      <section className="bg-cream py-14 sm:py-20">
         <div className="container">
-          <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Our Hospitality Promise</h2>
+          <SectionHeading title="Our Hospitality Promise" />
 
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-4 lg:grid-cols-3">
-            {about.promises.map((p, i) => (
-              <Reveal
-                key={p.title}
-                delay={i * 0.05}
-                className="flex min-w-0 flex-col items-start gap-2 rounded-[1rem] border border-gold/30 bg-cream-light p-3 shadow-soft sm:flex-row sm:gap-4 sm:rounded-2xl sm:p-6"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12 bg-emerald/10">
-                  <Icon name={p.icon} className="h-5 w-5 text-emerald sm:h-6 sm:w-6" />
-                </span>
-                <div>
-                  <h3 className="font-serif text-base font-semibold leading-5 text-ink sm:text-lg">
-                    {p.title}
-                  </h3>
-                  <p className="mt-1 text-xs leading-4 text-ink/65 sm:text-sm sm:leading-5">{p.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <PichwaiFrame className="mx-auto mt-10 max-w-5xl sm:mt-14" innerClassName="overflow-hidden">
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3">
+              {about.promises.map((p, i) => (
+                <li
+                  key={p.title}
+                  className={cn(
+                    "flex items-start gap-4 border-ui-hair px-5 py-6 sm:px-7 sm:py-8",
+                    LATTICE[i]
+                  )}
+                >
+                  <span className="grid h-8 w-8 shrink-0 place-items-center text-emerald">
+                    <Icon name={p.icon} className="h-7 w-7" />
+                  </span>
+                  <div>
+                    <h3 className="font-sans text-[1.05rem] font-bold leading-tight text-ink">{p.title}</h3>
+                    <p className="mt-1 text-[15px] font-medium leading-6 text-ink/80">{p.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </PichwaiFrame>
         </div>
       </section>
 
       {/* ── guest experience / CTA ── */}
-      <section className="bg-cream-alt py-6 sm:py-10 md:py-14">
-        <div className="container grid items-center gap-5 sm:gap-8 lg:grid-cols-2">
-          <Reveal className="rounded-[1rem] border border-gold/30 bg-cream-light p-4 shadow-card sm:rounded-2xl sm:p-8">
-            <Eyebrow>Guest Experience</Eyebrow>
-            <h2 className="mt-2 font-serif text-2xl font-bold text-ink sm:mt-3 sm:text-3xl">
+      <section className="bg-cream-alt py-14 sm:py-20">
+        <div className="container mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:gap-14">
+          <Reveal className="text-center md:text-left">
+            <h2 className="font-serif text-[1.9rem] font-semibold leading-[1.1] tracking-[-0.02em] text-emerald sm:text-[2.5rem]">
               Blessings & Comfort, Together
             </h2>
-            <p className="mt-2 text-sm leading-6 text-ink/75 sm:mt-4 sm:text-base">
-              The smiles, blessings and happiness of our guests motivate us to
-              keep doing better every day.
+            <CreeperDivider className="mx-auto mt-4 w-[14rem] md:-ml-2 md:mr-0" />
+            <p className="mx-auto mt-5 max-w-[48ch] text-lg font-medium leading-8 text-ink/85 md:mx-0">
+              Your blessings keep us going.
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:mt-5 sm:gap-2">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-1.5 md:justify-start">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-5 w-5 fill-gold text-gold" />
+                <Star key={i} className="h-5 w-5 fill-gold text-gold" aria-hidden="true" />
               ))}
-              <span className="ml-2 text-sm font-medium text-ink/70">
-                5 / 5 · Happy Guests
-              </span>
+              <span className="ml-2 text-sm font-bold text-ink">5 / 5 · Happy Guests</span>
             </div>
-            <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
-              <Button asChild variant="primary" size="sm">
+            <div className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
+              <Button asChild variant="primary">
                 <Link href="/booking">Book Your Stay</Link>
               </Button>
-              <Button asChild variant="gold" size="sm">
-                <a
-                  href={contact.links.whatsappPrimary}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+              <Button asChild variant="gold">
+                <a href={contact.links.whatsappPrimary} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="h-4 w-4" /> WhatsApp Us
                 </a>
               </Button>
@@ -221,18 +248,20 @@ export default async function AboutPage() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <figure className="relative aspect-[3/2] overflow-hidden rounded-[1rem] sm:aspect-[4/3] sm:rounded-2xl border border-gold/30 shadow-card">
-              <Image
-                src="/images/rooms/makhan-chor/01.webp"
-                alt="Makhan Chor room with two double beds and Rajasthani artwork"
-                fill
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                placeholder="blur"
-                blurDataURL={BLUR_DATA_URL}
-                className="object-cover object-[center_65%]"
-              />
-            </figure>
+            <ArchFrame className="mx-auto w-full max-w-[380px] md:max-w-none">
+              <div className="relative aspect-[4/4.4]">
+                <Image
+                  src="/images/rooms/makhan-chor/01.webp"
+                  alt="Makhan Chor room with two double beds and Rajasthani artwork"
+                  fill
+                  loading="lazy"
+                  sizes="(max-width: 768px) 380px, 40vw"
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
+                  className="object-cover object-[center_65%]"
+                />
+              </div>
+            </ArchFrame>
           </Reveal>
         </div>
       </section>

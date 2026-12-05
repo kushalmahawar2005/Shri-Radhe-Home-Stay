@@ -8,7 +8,7 @@ import { Reveal } from "@/components/home/motion";
 export function GuestWords({ items }: { items: Testimonial[] }) {
   if (!items.length) return null;
   return (
-    <section id="testimonials" aria-labelledby="reviews-heading" className="relative overflow-hidden bg-cream py-16 sm:py-24">
+    <section id="testimonials" aria-labelledby="reviews-heading" className="relative overflow-hidden bg-cream py-16 lg:py-24">
       <div className="pointer-events-none absolute -right-4 top-10 hidden w-24 rotate-[20deg] md:block lg:right-[4%]">
         <PeacockFeather className="home-sway-slow w-full opacity-90" />
       </div>
@@ -25,12 +25,12 @@ export function GuestWords({ items }: { items: Testimonial[] }) {
                     <Star key={s} className={s < t.rating ? "h-4 w-4 fill-gold text-gold" : "h-4 w-4 text-gold/40"} aria-hidden="true" />
                   ))}
                 </div>
-                <blockquote className="mt-4 flex-1 font-serif text-xl italic leading-[1.45] text-ink/90">
+                <blockquote className="mt-4 flex-1 text-[1.05rem] font-medium leading-7 text-ink">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-5 border-t border-dashed border-gold/35 pt-4">
                   <span className="block font-semibold text-emerald">{t.author}</span>
-                  <span className="text-sm text-ink/70">{t.location}</span>
+                  <span className="text-sm font-medium text-ink/80">{t.location}</span>
                 </figcaption>
               </figure>
             </Reveal>

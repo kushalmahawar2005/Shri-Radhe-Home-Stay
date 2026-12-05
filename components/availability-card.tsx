@@ -1,15 +1,27 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { OtaCompare } from "@/components/ota-compare";
+import { useState, useTransition, type PointerEvent } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CalendarCheck, CheckCircle2, ChevronDown, Loader2, MessageCircle, Users, XCircle } from "lucide-react";
-import { siteConfig, guestOptions, type Room } from "@/lib/site-config";
-import { Button } from "@/components/ui/button";
+import {
+  ArrowRight,
+  BadgeIndianRupee,
+  CheckCircle2,
+  Coffee,
+  Loader2,
+  MessageCircle,
+  ShieldCheck,
+  XCircle,
+} from "lucide-react";
+import { siteConfig, guestOptions } from "@/lib/site-config";
 import {
   DateRangePicker,
   type BlockedRange,
 } from "@/components/ui/date-range-picker";
+import { GuestSelect } from "@/components/ui/guest-select";
 import { checkRoomAvailability, type AvailabilityResult } from "@/app/(site)/booking/actions";
+
+type CardRoom = { slug: string; name: string; priceNight: string; guests: string };
 
 function overlaps(from: string, to: string, blocked: BlockedRange[]) {
   return Boolean(from && to) && blocked.some((b) => b.from < to && b.to > from);
@@ -25,43 +37,65 @@ function fmt(d: string) {
   return new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
 }
 
+const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+/** "3 Adults + 1 Child" → { adults: 3, children: 1 } */
+function party(label: string) {
+  const adults = Number(/(\d+)\s*adult/i.exec(label)?.[1] ?? 0);
+  const children = Number(/(\d+)\s*child/i.exec(label)?.[1] ?? 0);
+  return { adults, children };
+}
+
+/** Guest choices that fit the room: no more adults, and no more people, than it sleeps. */
+function optionsFor(capacity: string) {
+  const cap = party(capacity);
+  if (!cap.adults) return [...guestOptions];
+  return guestOptions.filter((o) => {
+    const p = party(o);
+    return p.adults <= cap.adults && p.adults + p.children <= cap.adults + cap.children;
+  });
+}
+
+/** The brand button: a soft highlight follows the pointer across it. */
+function glow(e: PointerEvent<HTMLButtonElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+}
+
 /**
- * "Check Availability" widget for the room detail sidebar. Checks the dates
- * live against the database and shows the answer right here; only when the
- * room is free does it offer to continue to /booking, landing the guest
- * directly on the details form.
+ * Booking card for the room page: nightly rate (or the total once dates are
+ * picked), dates, guests, then a live availability check. Only when the room
+ * is free does it offer to continue to /booking, landing the guest directly
+ * on the details form.
  */
 export function AvailabilityCard({
-  roomSlug,
-  rooms = siteConfig.rooms,
+  room,
   blockedRanges = {},
   brandName = siteConfig.name,
   whatsappNumber = siteConfig.phones.e164Primary.replace("+", ""),
 }: {
-  roomSlug: string;
-  rooms?: Room[];
+  room: CardRoom;
   blockedRanges?: Record<string, BlockedRange[]>;
   brandName?: string;
   /** Bare e164 digits (no +) for the WhatsApp deep link. */
   whatsappNumber?: string;
 }) {
   const router = useRouter();
+  const options = optionsFor(room.guests);
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [guests, setGuests] = useState<string>("2 Adults");
-  const [selected, setSelected] = useState(roomSlug);
+  const [guests, setGuests] = useState<string>(
+    options.includes("2 Adults" as (typeof options)[number]) ? "2 Adults" : options[0] ?? "2 Adults"
+  );
   const [result, setResult] = useState<AvailabilityResult | null>(null);
   const [error, setError] = useState("");
   const [checking, startCheck] = useTransition();
 
-  const room = rooms.find((r) => r.slug === selected) ?? rooms[0];
-  const blockedForRoom = blockedRanges[selected] ?? [];
+  const blockedForRoom = blockedRanges[room.slug] ?? [];
   const nights = nightsBetween(checkIn, checkOut);
-  const rate = Number(room?.priceNight.replace(/[^0-9]/g, "")) || 0;
+  const rate = Number(room.priceNight.replace(/[^0-9]/g, "")) || 0;
   const total = nights * rate;
-
-  const inputCls =
-    "h-11 w-full min-w-0 appearance-none rounded-[0.75rem] border border-gold/40 bg-[#fffdf7] pl-3 pr-10 text-base font-medium text-ink transition-colors hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
 
   function reset() {
     setResult(null);
@@ -70,7 +104,7 @@ export function AvailabilityCard({
 
   function check() {
     if (!checkIn || !checkOut) {
-      setError("Please choose your check-in and check-out dates first.");
+      setError("Choose your check-in and checkout dates first.");
       return;
     }
     setError("");
@@ -79,166 +113,195 @@ export function AvailabilityCard({
       setResult({ status: "booked", alternatives: [] });
     }
     startCheck(async () => {
-      setResult(await checkRoomAvailability({ roomSlug: selected, checkIn, checkOut }));
+      setResult(await checkRoomAvailability({ roomSlug: room.slug, checkIn, checkOut }));
     });
   }
 
-  function continueBooking(slug = selected) {
+  function continueBooking(slug = room.slug) {
     const params = new URLSearchParams({ room: slug, checkin: checkIn, checkout: checkOut, guests });
     router.push(`/booking?${params.toString()}#your-details`);
   }
 
-  const waMessage = `Jai Shri Krishna! I'd like to check availability for the ${
-    room?.name ?? "room"
-  } at ${brandName}.${checkIn ? `\nCheck-in: ${checkIn}` : ""}${
-    checkOut ? `\nCheck-out: ${checkOut}` : ""
-  }\nGuests: ${guests}`;
+  const waMessage = `Jai Shri Krishna! I'd like to check availability for the ${room.name} at ${brandName}.${
+    checkIn ? `\nCheck-in: ${checkIn}` : ""
+  }${checkOut ? `\nCheck-out: ${checkOut}` : ""}\nGuests: ${guests}`;
+
+  const ready = result?.status === "available" || result?.status === "unknown";
 
   return (
-    <div className="rounded-xl border border-gold/30 bg-cream-light p-4 shadow-card sm:rounded-2xl sm:p-6">
-      <div className="flex items-center justify-between">
-        <h3 className="font-serif text-xl font-semibold text-emerald">
-          Check Availability
-        </h3>
-        <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-medium text-gold-dark">
-          Best Price
-        </span>
-      </div>
-
-      <div className="mt-3 sm:mt-5">
-        <DateRangePicker
-          checkIn={checkIn}
-          checkOut={checkOut}
-          blocked={blockedForRoom}
-          onChange={(ci, co) => {
-            setCheckIn(ci);
-            setCheckOut(co);
-            reset();
-          }}
-        />
-      </div>
-
-      <div className="mt-3 grid min-w-0 gap-3">
-        <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-ink/70">
-          Guests
-          <span className="relative block min-w-0">
-            <select value={guests} onChange={(e) => setGuests(e.target.value)} className={inputCls}>
-              {guestOptions.map((g) => <option key={g}>{g}</option>)}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald" aria-hidden="true" />
-          </span>
-        </label>
-        <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-ink/70">
-          Room
-          <span className="relative block min-w-0">
-            <select
-              value={selected}
-              onChange={(e) => {
-                setSelected(e.target.value);
-                reset();
-              }}
-              className={inputCls}
+    <div className="flex flex-col gap-6 text-ui">
+      {/* Perks */}
+      {/* Phones and tablets: the perks side by side in a row that swipes, like an app's offer cards.
+          Desktop sidebar: one card with the perks listed. */}
+      <div className="lg:rounded-[16px] lg:border lg:border-ui-line lg:bg-cream-light lg:px-5 lg:pb-1 lg:pt-4 lg:shadow-float">
+        <p className="font-serif text-[22px] font-bold leading-none">
+          Offers <em className="ui-text-sheen font-semibold text-gold-dark">for you</em>
+        </p>
+        <div className="-mx-5 mt-3 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:mt-0 lg:block lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
+          {PERKS.map((p, i) => (
+            <div
+              key={p.title}
+              className={`flex w-[68%] shrink-0 snap-start flex-col gap-2 rounded-[14px] border border-ui-line bg-cream-light p-3.5 shadow-soft sm:w-[42%] lg:w-auto lg:flex-row lg:items-center lg:gap-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-0 lg:py-4 lg:shadow-none ${i ? "lg:border-t lg:border-ui-hair" : ""}`}
             >
-              {rooms.map((r) => (
-                <option key={r.slug} value={r.slug}>
-                  {r.name}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-emerald" aria-hidden="true" />
-          </span>
-        </label>
+              <p.icon className="h-7 w-7 shrink-0 text-emerald" strokeWidth={1.5} aria-hidden="true" />
+              <p className="text-[15px] leading-snug">
+                <span className="font-serif text-lg font-bold leading-tight">{p.title}</span>
+                <span className="block text-[13px] text-ui-muted">{p.body}</span>
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
-      {room?.guests ? (
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald/80">
-          <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-          Room capacity: {room.guests}
+
+      <div className="rounded-[16px] border border-ui-line bg-cream-light p-6 shadow-float">
+        {/* Price */}
+        <OtaCompare slug={room.slug} priceNight={room.priceNight} className="mb-2" />
+        <p className="flex flex-wrap items-baseline gap-x-1.5">
+          {nights ? (
+            <>
+              <span className="font-serif text-[30px] font-bold leading-none text-emerald underline decoration-gold/60 underline-offset-4">{rupees(total)}</span>
+              <span className="text-base">for {nights} night{nights === 1 ? "" : "s"}</span>
+            </>
+          ) : (
+            <>
+              <span className="ui-text-sheen font-serif text-[30px] font-bold leading-none text-emerald">{room.priceNight}</span>
+              <span className="text-base">night</span>
+            </>
+          )}
         </p>
-      ) : null}
 
-      {error ? (
-        <p role="alert" className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700">{error}</p>
-      ) : null}
+        {/* Dates + guests, one bordered block */}
+        <div className="mt-6">
+          <DateRangePicker
+            appearance="clean"
+            checkIn={checkIn}
+            checkOut={checkOut}
+            blocked={blockedForRoom}
+            onChange={(ci, co) => {
+              setCheckIn(ci);
+              setCheckOut(co);
+              reset();
+            }}
+          />
+          <GuestSelect value={guests} options={options} onChange={setGuests} />
+        </div>
 
-      {/* Result */}
-      <div aria-live="polite">
-        {checking && !result ? (
-          <p className="mt-4 flex items-center gap-2 text-sm text-ink/60"><Loader2 className="h-4 w-4 animate-spin" /> Checking live availability…</p>
+        <p className="mt-4 rounded-[8px] bg-ui-soft px-3 py-2 text-center text-[13px]">
+          Free cancellation up to <span className="font-semibold">24 hours</span> before check-in
+        </p>
+
+        {error ? (
+          <p role="alert" className="mt-4 text-sm font-medium text-[#C13515]">{error}</p>
         ) : null}
 
-        {result?.status === "available" ? (
-          <div className="mt-4 rounded-xl border border-emerald/40 bg-emerald/5 p-4">
-            <p className="flex items-center gap-2 font-semibold text-emerald"><CheckCircle2 className="h-5 w-5" /> Available!</p>
-            <p className="mt-1 text-sm text-ink/75">
-              {room?.name} is free from {fmt(checkIn)} to {fmt(checkOut)} · {nights} night{nights === 1 ? "" : "s"}
-              {total ? <> · <strong className="text-ink">₹{total.toLocaleString("en-IN")}</strong> total</> : null}
+        {/* Result */}
+        <div aria-live="polite">
+          {checking && !result ? (
+            <p className="mt-4 flex items-center gap-2 text-sm text-ui-muted"><Loader2 className="h-4 w-4 animate-spin" /> Checking live availability…</p>
+          ) : null}
+
+          {result?.status === "available" ? (
+            <p className="mt-4 flex items-start gap-2 text-sm">
+              <CheckCircle2 className="mt-px h-5 w-5 shrink-0 text-[#008A05]" aria-hidden="true" />
+              <span><span className="font-semibold text-[#008A05]">Available.</span> {room.name} is free {fmt(checkIn)} – {fmt(checkOut)}.</span>
             </p>
-            <Button type="button" variant="primary" className="mt-3 w-full" onClick={() => continueBooking()}>
-              Continue Booking <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
+          ) : null}
+
+          {result?.status === "booked" ? (
+            <div className="mt-4">
+              <p className="flex items-start gap-2 text-sm">
+                <XCircle className="mt-px h-5 w-5 shrink-0 text-[#C13515]" aria-hidden="true" />
+                <span>
+                  <span className="font-semibold text-[#C13515]">Not available.</span> {room.name} is booked on some of these
+                  dates. Try other dates{result.alternatives.length ? " or one of these rooms" : ""}.
+                </span>
+              </p>
+              {checking ? (
+                <p className="mt-2 flex items-center gap-2 text-xs text-ui-muted"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Looking for other free rooms…</p>
+              ) : null}
+              {result.alternatives.length ? (
+                <ul className="mt-3 divide-y divide-ui-hair rounded-[10px] border border-ui-line">
+                  {result.alternatives.map((alt) => (
+                    <li key={alt.slug}>
+                      <button
+                        type="button"
+                        onClick={() => continueBooking(alt.slug)}
+                        className="flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm transition hover:bg-ui-soft"
+                      >
+                        <span><span className="font-semibold">{alt.name}</span> <span className="text-ui-muted">· {alt.priceNight} night</span></span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          ) : null}
+
+          {result?.status === "unknown" ? (
+            <p className="mt-4 text-sm text-ui-muted">
+              We couldn&apos;t confirm these dates automatically. Send a booking request and we&apos;ll confirm on call or WhatsApp.
+            </p>
+          ) : null}
+        </div>
+
+        <button
+          type="button"
+          onPointerMove={glow}
+          onClick={ready ? () => continueBooking() : check}
+          disabled={checking}
+          className="mt-4 flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-[radial-gradient(circle_at_var(--x,50%)_var(--y,50%),#2F7A62_0%,#1E4A3C_55%,#163528_100%)] text-base font-semibold text-white transition-[transform,filter] active:scale-[0.98] disabled:opacity-70"
+        >
+          {checking ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : null}
+          {ready ? "Reserve" : checking ? "Checking…" : "Check availability"}
+        </button>
+        <p className="mt-3 text-center text-sm">You won&apos;t be charged yet</p>
+
+        {nights && rate ? (
+          <dl className="mt-6 space-y-3 text-base">
+            <div className="flex justify-between">
+              <dt className="underline underline-offset-2">{room.priceNight} x {nights} night{nights === 1 ? "" : "s"}</dt>
+              <dd>{rupees(total)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="underline underline-offset-2">Tea, coffee &amp; milk</dt>
+              <dd>₹0</dd>
+            </div>
+            <div className="flex justify-between border-t border-ui-hair pt-5 font-semibold">
+              <dt className="font-serif text-xl font-bold">Total</dt>
+              <dd className="font-serif text-xl font-bold text-emerald">{rupees(total)}</dd>
+            </div>
+          </dl>
         ) : null}
 
-        {result?.status === "booked" ? (
-          <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4">
-            <p className="flex items-center gap-2 font-semibold text-red-700"><XCircle className="h-5 w-5" /> Not available</p>
-            <p className="mt-1 text-sm text-ink/75">{room?.name} is already booked for some of these dates. Try other dates{result.alternatives.length ? " or one of these rooms" : ""}:</p>
-            {checking ? (
-              <p className="mt-2 flex items-center gap-2 text-xs text-ink/55"><Loader2 className="h-3.5 w-3.5 animate-spin" /> Looking for other free rooms…</p>
-            ) : null}
-            {result.alternatives.length ? (
-              <ul className="mt-3 flex flex-col gap-2">
-                {result.alternatives.map((alt) => (
-                  <li key={alt.slug}>
-                    <button
-                      type="button"
-                      onClick={() => continueBooking(alt.slug)}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-emerald/30 bg-white px-3 py-2 text-left text-sm transition hover:border-emerald"
-                    >
-                      <span className="font-medium text-ink">{alt.name} <span className="text-ink/55">· {alt.priceNight}/night</span></span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald">Book <ArrowRight className="h-3.5 w-3.5" /></span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        ) : null}
-
-        {result?.status === "unknown" ? (
-          <div className="mt-4 rounded-xl border border-gold/40 bg-cream p-4">
-            <p className="text-sm text-ink/75">We couldn&apos;t confirm these dates automatically. You can still send a booking request and we&apos;ll confirm on call or WhatsApp.</p>
-            <Button type="button" variant="primary" className="mt-3 w-full" onClick={() => continueBooking()}>
-              Continue Booking <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
-        ) : null}
-      </div>
-
-      {result?.status !== "available" ? (
-        <Button type="button" variant="gold" className="mt-5 w-full" onClick={check} disabled={checking}>
-          {checking ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck className="h-4 w-4" />}
-          {checking ? "Checking…" : "Check Availability"}
-        </Button>
-      ) : null}
-
-      <div className="mt-4 rounded-xl border border-gold/30 bg-cream p-4">
-        <p className="text-sm font-semibold text-emerald">
-          Quick Booking on WhatsApp
-        </p>
-        <p className="mt-0.5 text-xs text-ink/60">
-          Get instant confirmation
-        </p>
-        <Button asChild variant="primary" size="sm" className="mt-3 w-full">
-          <a
-            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="h-4 w-4" /> Book on WhatsApp
-          </a>
-        </Button>
+        <a
+          href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(waMessage)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 flex h-12 items-center justify-center gap-2 rounded-[10px] border border-gold text-[15px] font-semibold text-emerald transition hover:bg-gold/10"
+        >
+          <MessageCircle className="h-[18px] w-[18px] text-[#25D366]" aria-hidden="true" /> Ask on WhatsApp
+        </a>
       </div>
     </div>
   );
 }
+
+/** Real perks of booking here — no invented discounts. */
+const PERKS = [
+  {
+    icon: BadgeIndianRupee,
+    title: `Confirm with just ₹${siteConfig.advanceAmount}`,
+    body: "Pay the rest at check-in, or pay at the villa.",
+  },
+  {
+    icon: Coffee,
+    title: "Tea, coffee & milk included",
+    body: "In every room, with mineral water and WiFi.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Best price guarantee",
+    body: "Honest, transparent rates when you book with us.",
+  },
+];

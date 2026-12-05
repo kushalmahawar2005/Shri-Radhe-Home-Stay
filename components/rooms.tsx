@@ -58,8 +58,8 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
           <h3 className="font-serif text-[20px] font-semibold leading-5 text-[#33291e] sm:text-[1.7rem] sm:leading-tight">
             {room.name}
           </h3>
-          <p className="mt-1 line-clamp-2 text-xs font-medium leading-4 text-[#9b7938] sm:text-sm sm:leading-5">{room.tagline}</p>
-          <p className="mt-3 hidden text-sm leading-6 text-ink/70 sm:line-clamp-2">{room.blurb}</p>
+          <p className="mt-1 line-clamp-2 text-xs font-medium leading-4 text-gold-dark sm:text-sm sm:leading-5">{room.tagline}</p>
+          <p className="mt-3 hidden text-sm leading-6 text-ink/80 sm:line-clamp-2">{room.blurb}</p>
         </div>
 
         <p className="mt-2 text-xs leading-4 text-[#526257] sm:hidden">
@@ -82,7 +82,7 @@ function RoomCard({ room, index }: { room: Room; index: number }) {
 
         <div className="mb-2 mt-2 flex flex-wrap items-baseline gap-x-1 text-emerald sm:hidden">
           <strong className="font-serif text-xl font-semibold leading-6">{room.priceNight}</strong>
-          <span className="text-[11px] text-ink/60">/ night</span>
+          <span className="text-[11px] text-ink/75">/ night</span>
         </div>
 
         <div className="mt-auto flex items-center gap-3 border-t border-[#eee7d8] pt-2 sm:pt-5">

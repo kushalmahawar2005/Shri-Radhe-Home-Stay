@@ -1,67 +1,67 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import { Loader2, Plus } from "lucide-react";
 import {
   addGalleryAction,
   type GalleryState,
 } from "@/app/admin/(panel)/gallery/actions";
-import { ImageField } from "@/components/admin/uploader";
+import { GalleryField } from "@/components/admin/uploader";
 
-function SubmitBtn() {
+function SubmitBtn({ count }: { count: number }) {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
-      disabled={pending}
-      className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-emerald px-4 text-sm font-semibold text-white transition hover:bg-emerald-dark disabled:opacity-60"
+      disabled={pending || count === 0}
+      className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald px-4 text-sm font-semibold text-white transition hover:bg-emerald-dark disabled:opacity-60 sm:w-fit"
     >
       {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
-      Add photo to website
+      {count > 1 ? `Add ${count} photos to website` : "Add photo to website"}
     </button>
   );
 }
 
-export function GalleryAddForm({ categories }: { categories: string[] }) {
+export function GalleryAddForm({
+  rooms,
+}: {
+  rooms: { id: number; name: string; published: boolean }[];
+}) {
   const [state, formAction] = useFormState<GalleryState, FormData>(
     addGalleryAction,
     {}
   );
-  const [src, setSrc] = useState("");
-  const formRef = useRef<HTMLFormElement>(null);
+  const [srcs, setSrcs] = useState<string[]>([]);
 
   useEffect(() => {
-    if (state.ok) {
-      formRef.current?.reset();
-      setSrc("");
-    }
-  }, [state.ok]);
+    if (state.ok) setSrcs([]);
+  }, [state]);
 
   const field =
     "w-full rounded-xl border border-gold/40 bg-white px-3 py-3 text-base text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm";
 
-  return (
-    <form ref={formRef} action={formAction} className="flex flex-col gap-4">
-      <input type="hidden" name="src" value={src} />
-      <ImageField value={src} onChange={setSrc} label="Choose a photo" />
+  if (!rooms.length) {
+    return <p className="text-sm text-ink/75">Add a room first; photos are shown under their room.</p>;
+  }
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <label className="text-sm font-medium text-ink/80">
-          Photo description
-          <input name="alt" className={`mt-1 ${field}`} placeholder="Deluxe AC room" />
-        </label>
-        <label className="text-sm font-medium text-ink/80">
-          Show this photo in
-          <select name="category" className={`mt-1 ${field}`}>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
+  return (
+    <form action={formAction} className="flex flex-col gap-4">
+      <input type="hidden" name="srcs" value={JSON.stringify(srcs)} />
+
+      <label className="text-sm font-medium text-ink/80 sm:max-w-sm">
+        Room
+        <select name="roomId" className={`mt-1 ${field}`} defaultValue={rooms[0].id}>
+          {rooms.map((room) => (
+            <option key={room.id} value={room.id}>
+              {room.name}
+              {room.published ? "" : " (hidden)"}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <GalleryField value={srcs} onChange={setSrcs} label="Photos (you can pick several at once)" />
 
       {state.error ? (
         <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
@@ -70,9 +70,13 @@ export function GalleryAddForm({ categories }: { categories: string[] }) {
       ) : null}
 
       <div>
-        <SubmitBtn />
+        <SubmitBtn count={srcs.length} />
       </div>
-      {state.ok ? <p role="status" className="rounded-xl bg-emerald/10 px-3 py-2 text-sm font-medium text-emerald">Photo added to the website.</p> : null}
+      {state.ok ? (
+        <p role="status" className="rounded-xl bg-emerald/10 px-3 py-2 text-sm font-medium text-emerald">
+          {state.added === 1 ? "Photo added" : `${state.added} photos added`} to the room page and the gallery.
+        </p>
+      ) : null}
     </form>
   );
 }

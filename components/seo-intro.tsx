@@ -1,18 +1,27 @@
+import { Fragment } from "react";
 import Link from "next/link";
-import { getBrand, getRooms } from "@/lib/content-store";
-import { siteConfig } from "@/lib/site-config";
+import { getBrand, getContact, getRooms } from "@/lib/content-store";
 import { priceNumber } from "@/lib/seo";
 import { HomeHeading } from "@/components/home/home-heading";
 import { Reveal } from "@/components/reveal";
 
+const LINK = "font-semibold text-emerald underline decoration-gold/60 decoration-2 underline-offset-4 hover:decoration-emerald";
+
+const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+const inWords = (n: number) => NUMBER_WORDS[n] ?? String(n);
+const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const plural = (n: number, word: string) => `${word}${n === 1 ? "" : "s"}`;
+
 /**
- * Long-form copy block on the home page. Two jobs: answer what a first-time
- * visitor actually wants to know (where it is, what it costs, how far the
- * temple is), and give Google real text — plus internal links — to rank the
- * home page for "home stay in Nathdwara" and its variants.
+ * Short copy block on the home page: where it is, what it costs, how far the
+ * temple is, plus the internal links that help the home page rank for
+ * "home stay in Nathdwara".
  */
 export async function SeoIntro() {
-  const [brand, rooms] = await Promise.all([getBrand(), getRooms()]);
+  const [brand, contact, rooms] = await Promise.all([getBrand(), getContact(), getRooms()]);
+  // Room names and counts come from the live rooms, so a rename or a new room shows here too.
+  const acRooms = rooms.filter((r) => r.features.some((f) => /^ac$/i.test(f.trim())));
+  const nonAc = rooms.length - acRooms.length;
   // Quote the real lowest rate rather than a number baked into the copy.
   const fromRate = rooms.length
     ? rooms.reduce((min, r) =>
@@ -30,96 +39,45 @@ export async function SeoIntro() {
           title="A home stay in Nathdwara, near Shrinathji Temple"
         />
 
-        <div className="mx-auto mt-10 flex max-w-[42rem] flex-col gap-5 text-[1.02rem] leading-8 text-ink/80">
+        <div className="mx-auto mt-8 flex max-w-[40rem] flex-col gap-4 text-center text-[1.05rem] leading-8 text-ink/85">
           <Reveal>
             <p>
-              {brand.name} is a family-run home stay in Nathdwara, the temple
-              town in Rajasthan&apos;s Rajsamand district that draws lakhs of
-              devotees to Shrinathji every year. We are on {" "}
-              {siteConfig.address.street}, about 1.2 km from the temple — an{" "}
-              <strong className="font-semibold text-ink">
-                {brand.templeWalkTime}
-              </strong>
-              . For guests that means walking to Mangla darshan before sunrise
-              instead of hunting for an auto, and coming back to rest between
-              darshan slots.
+              {brand.name} is a family-run home stay on {contact.address.street},
+              Nathdwara —{" "}
+              <strong className="font-bold text-ink">1.2 km, {brand.templeWalkTime}</strong>{" "}
+              from Shrinathji Temple.
             </p>
           </Reveal>
 
           <Reveal>
             <p>
-              We keep seven rooms, each named after Shri Krishna and Radha
-              Rani. Three are air-conditioned —{" "}
-              <Link
-                href="/rooms/radha-rani"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                Radha Rani
-              </Link>{" "}
-              for groups of five,{" "}
-              <Link
-                href="/rooms/makhan-chor"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                Makhan Chor
-              </Link>{" "}
-              for four and{" "}
-              <Link
-                href="/rooms/bal-gopal"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                Bal Gopal
-              </Link>{" "}
-              for families with a child — and four non-AC rooms for three to
-              four guests. Every room has an attached bathroom with geyser, 24x7
-              hot and cold water, free WiFi, mineral water and complimentary
-              tea, coffee and milk. Parking is private and on-site, and we can
-              arrange a taxi for Haldighati, Eklingji, Kumbhalgarh or Udaipur.
+              {capitalise(inWords(rooms.length))} {plural(rooms.length, "room")}
+              {acRooms.length ? (
+                <>
+                  : {plural(acRooms.length, "AC room")}{" "}
+                  {acRooms.map((r, i) => (
+                    <Fragment key={r.slug}>
+                      {i === 0 ? null : i === acRooms.length - 1 ? " and " : ", "}
+                      <Link href={`/rooms/${r.slug}`} className={LINK}>{r.name}</Link>
+                    </Fragment>
+                  ))}
+                  {nonAc ? `, plus ${inWords(nonAc)} non-AC ${plural(nonAc, "room")}` : null}
+                </>
+              ) : null}
+              .{" "}
+              {fromRate ? (
+                <strong className="font-bold text-ink">From {fromRate} a night.</strong>
+              ) : null}{" "}
+              Book direct by <Link href="/contact" className={LINK}>call or WhatsApp</Link>{" "}
+              or <Link href="/booking" className={LINK}>online</Link> — no commission.
             </p>
           </Reveal>
 
           <Reveal>
-            <p>
-              {fromRate ? `Rates start at ${fromRate} a night. ` : ""}Booking
-              direct — over a{" "}
-              <Link
-                href="/contact"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                call or WhatsApp
-              </Link>{" "}
-              or through our{" "}
-              <Link
-                href="/booking"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                online booking form
-              </Link>{" "}
-              — usually costs less than the travel sites, because there is no
-              commission in between. Check-in is from {siteConfig.checkInTime}{" "}
-              and check-out is by {siteConfig.checkOutTime}.
-            </p>
-          </Reveal>
-
-          <Reveal>
-            <p>
-              First visit to Nathdwara? Our{" "}
-              <Link
-                href="/nathdwara-guide"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                Nathdwara travel guide
-              </Link>{" "}
-              covers Shrinathji darshan timings, how to reach by air, train and
-              road, the best months to visit and the places worth seeing nearby.
-              If you are specifically comparing options close to the temple, the{" "}
-              <Link
-                href="/stay-near-shrinathji-temple"
-                className="font-medium text-emerald underline underline-offset-4"
-              >
-                stay near Shrinathji Temple
-              </Link>{" "}
-              page has distances, rates and what is included.
+            <p className="text-base text-ink/80">
+              First visit? Read our{" "}
+              <Link href="/nathdwara-guide" className={LINK}>Nathdwara travel guide</Link> or
+              compare <Link href="/stay-near-shrinathji-temple" className={LINK}>stays near Shrinathji Temple</Link>.
             </p>
           </Reveal>
         </div>

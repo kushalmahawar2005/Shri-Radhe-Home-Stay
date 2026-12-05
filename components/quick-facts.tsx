@@ -13,8 +13,8 @@ export function QuickFacts() {
                 key={fact.label}
                 className="flex flex-col items-center gap-2 px-2 text-center lg:px-4"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-emerald/10">
-                  <Icon name={fact.icon} className="h-5 w-5 text-emerald" />
+                <span className="flex h-9 w-9 items-center justify-center">
+                  <Icon name={fact.icon} className="h-7 w-7 text-emerald" />
                 </span>
                 <span className="text-sm font-medium leading-tight text-ink/80">
                   {fact.label}

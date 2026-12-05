@@ -264,7 +264,7 @@ export function DarshanWalk() {
   });
 
   return (
-    <section aria-labelledby="walk-heading" className="relative overflow-x-clip bg-cream-alt pb-10 pt-16 sm:pb-16 sm:pt-24">
+    <section aria-labelledby="walk-heading" className="relative overflow-x-clip bg-cream-alt pb-10 pt-16 lg:pb-16 lg:pt-24">
       <div className="container">
         <HomeHeading
           id="walk-heading"
@@ -274,7 +274,7 @@ export function DarshanWalk() {
         />
 
         {/* Block layout on phones (a grid cell would cage the sticky painting), two columns from md. */}
-        <div className="mt-10 md:mt-14 md:grid md:grid-cols-[1fr_1.05fr] md:gap-x-14">
+        <div className="mt-10 lg:mt-14 md:grid md:grid-cols-[1fr_1.05fr] md:gap-x-14">
           {/* The painting: pinned while the chapters pass. */}
           <div className="z-10 -mx-5 bg-cream-alt max-md:[@media(min-height:620px)]:sticky max-md:[@media(min-height:620px)]:top-[73px] px-5 pb-3 pt-3 md:order-2 md:mx-0 md:h-[calc(100svh-112px)] md:max-h-[680px] md:self-start md:sticky md:top-[96px] md:bg-transparent md:px-0 md:pb-0 md:pt-0">
             {/*
@@ -313,7 +313,7 @@ export function DarshanWalk() {
               >
                 <div
                   className={cn(
-                    "max-w-md transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    "max-w-md transition-transform duration-700 [transition-timing-function:cubic-bezier(0.16,1,0.3,1)]",
                     i === active ? "translate-x-0" : "md:-translate-x-2"
                   )}
                 >

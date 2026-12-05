@@ -4,100 +4,89 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import {
-  galleryImages as defaultGalleryImages,
-  galleryCategories,
-  type GalleryImage,
-} from "@/lib/site-config";
-import { BLUR_DATA_URL, cn } from "@/lib/utils";
+import { galleryImages as defaultGalleryImages, type GalleryImage } from "@/lib/site-config";
+import { CreeperDivider } from "@/components/home/ornaments";
+import { BLUR_DATA_URL } from "@/lib/utils";
+
+/** "Radhika Rajkunj" → "radhika-rajkunj", for section anchors. */
+const anchor = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function GalleryGrid({
   images: allImages = defaultGalleryImages,
 }: {
   images?: GalleryImage[];
 }) {
-  const [active, setActive] = useState<string>("All");
   const [lightbox, setLightbox] = useState<GalleryImage | null>(null);
 
-  // One filter per room (in room order), plus any other group the admin added.
-  const present = Array.from(new Set(allImages.map((img) => img.category)));
-  const categories = [
-    "All",
-    ...galleryCategories.filter((cat) => cat !== "All" && present.includes(cat)),
-    ...present.filter((cat) => !galleryCategories.includes(cat)),
-  ];
+  // One section per group, in the order the photos arrive: the server sends
+  // rooms in room order (with their current names), then any other group.
+  const groups: { name: string; images: GalleryImage[] }[] = [];
+  for (const img of allImages) {
+    const group = groups.find((g) => g.name === img.category);
+    if (group) group.images.push(img);
+    else groups.push({ name: img.category, images: [img] });
+  }
 
-  const images =
-    active === "All"
-      ? allImages
-      : allImages.filter((img) => img.category === active);
+  // The first row on the page loads eagerly; everything below waits for scroll.
+  let shown = 0;
 
   return (
     <div className="min-w-0">
-      {/* filter tabs */}
-      <div role="group" aria-label="Filter photos by room" className="flex max-w-full gap-2 overflow-x-auto py-1 sm:flex-wrap sm:justify-center sm:overflow-visible">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            onClick={() => setActive(cat)}
-            aria-pressed={active === cat}
-            className={cn(
-              "min-h-10 shrink-0 rounded-full border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 sm:px-4 sm:text-sm",
-              active === cat
-                ? "border-emerald bg-emerald text-cream-light"
-                : "border-gold/40 bg-cream-light text-ink/70 hover:border-emerald hover:text-emerald"
-            )}
-          >
-            {cat === "All" ? "All Photos" : cat}
-          </button>
-        ))}
-      </div>
+      {groups.map((group, g) => (
+        <section
+          key={group.name}
+          id={anchor(group.name)}
+          aria-labelledby={`gallery-${anchor(group.name)}`}
+          className={g === 0 ? "scroll-mt-28" : "mt-9 scroll-mt-28 sm:mt-10"}
+        >
+          {/* Room name, with the creeper border drawn just under it as its underline. */}
+          <div className="text-center">
+            <div className="inline-flex flex-col items-center">
+              <h2
+                id={`gallery-${anchor(group.name)}`}
+                className="font-serif text-[2.25rem] font-semibold leading-tight tracking-[-0.01em] text-emerald sm:text-[2.75rem] lg:text-[3.1rem]"
+              >
+                {group.name}
+              </h2>
+              <CreeperDivider className="mt-0.5 w-0 min-w-full" />
+            </div>
+            <p className="mt-1 text-sm font-medium text-ink/70">
+              {group.images.length} photo{group.images.length === 1 ? "" : "s"}
+            </p>
+          </div>
 
-      <p aria-live="polite" className="mt-2 text-xs text-ink/55 sm:mt-4 sm:text-center sm:text-sm">
-        {images.length} photo{images.length === 1 ? "" : "s"}
-      </p>
-
-      {/* Uniform tiles: every slot has a fixed shape, so nothing jumps or
-          shows as an empty block while photos load. */}
-      <motion.div
-        layout
-        className="mt-3 grid grid-cols-2 gap-2 sm:mt-6 sm:gap-4 md:grid-cols-3 lg:grid-cols-4"
-      >
-        <AnimatePresence mode="popLayout">
-          {images.map((img, index) => (
-            <motion.button
-              key={img.src}
-              type="button"
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.3 }}
-              onClick={() => setLightbox(img)}
-              aria-label={`Open photo: ${img.alt}`}
-              className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[0.75rem] border border-gold/30 bg-cream-alt shadow-soft sm:rounded-2xl"
-            >
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                priority={index < 4}
-                loading={index < 4 ? undefined : "lazy"}
-                quality={70}
-                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                placeholder="blur"
-                blurDataURL={BLUR_DATA_URL}
-                className="object-cover object-[center_65%] transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-dark/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <span className="pointer-events-none absolute bottom-2 left-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-cream-light/90 px-2 py-1 text-[10px] font-medium text-emerald opacity-100 transition-opacity duration-300 sm:bottom-3 sm:left-3 sm:px-3 sm:text-xs sm:opacity-0 sm:group-hover:opacity-100">
-                {img.category}
-              </span>
-            </motion.button>
-          ))}
-        </AnimatePresence>
-      </motion.div>
+          {/* Uniform tiles: every slot has a fixed shape, so nothing jumps or
+              shows as an empty block while photos load. */}
+          <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {group.images.map((img) => {
+              const eager = shown++ < 4;
+              return (
+                <button
+                  key={img.src}
+                  type="button"
+                  onClick={() => setLightbox(img)}
+                  aria-label={`Open photo: ${img.alt}`}
+                  className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[0.75rem] border border-gold/30 bg-cream-alt shadow-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald focus-visible:ring-offset-2 sm:rounded-2xl"
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    priority={eager}
+                    loading={eager ? undefined : "lazy"}
+                    quality={70}
+                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                    placeholder="blur"
+                    blurDataURL={BLUR_DATA_URL}
+                    className="object-cover object-[center_65%] transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-emerald-dark/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
 
       {/* lightbox */}
       <AnimatePresence>

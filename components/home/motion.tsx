@@ -1,6 +1,6 @@
 "use client";
 
-import { createElement, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, createElement, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
@@ -69,6 +69,51 @@ function watch(el: Element, onEnter: Listener) {
       observer?.unobserve(el);
     }
   };
+}
+
+/** Splits a line into words that rise one after another (see .home-word). */
+export function RiseWords({ text }: { text: string }) {
+  const words = text.split(" ");
+  return words.map((word, i) => (
+    <Fragment key={i}>
+      <span className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
+        <span className="home-word" style={{ "--i": i } as React.CSSProperties}>
+          {word}
+        </span>
+      </span>
+      {i < words.length - 1 ? " " : null}
+    </Fragment>
+  ));
+}
+
+/**
+ * Sets data-inview="false" on its element while it waits below the fold, then
+ * "true" once it scrolls in, so CSS keyed on that attribute can animate its
+ * children. Like Reveal, anything on screen at load or under reduced motion
+ * never gets the attribute and renders as-is.
+ */
+export function InView({
+  children,
+  as = "div",
+  className,
+}: {
+  children?: React.ReactNode;
+  as?: keyof JSX.IntrinsicElements;
+  className?: string;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const [state, setState] = useState<"static" | "hidden" | "shown">("static");
+
+  useIsoLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    setState("hidden");
+    return watch(el, () => setState("shown"));
+  }, []);
+
+  const inview = state === "static" ? undefined : String(state === "shown");
+  return createElement(as, { ref, className, "data-inview": inview }, children);
 }
 
 export function prefersReducedMotion() {

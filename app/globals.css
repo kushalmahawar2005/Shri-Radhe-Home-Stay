@@ -8,9 +8,24 @@
   }
 
   html {
+    /* App-like touch: no grey flash on tap, no double-tap-zoom delay, no sideways rubber-banding. */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    overscroll-behavior-x: none;
     scroll-behavior: smooth;
     /* offset anchored sections below the sticky 72px navbar */
     scroll-padding-top: 84px;
+  }
+
+  /* Room pages: land anchored sections below the site header and the section tabs. */
+  html:has(#room-tabs) {
+    scroll-padding-top: 136px;
+  }
+  @media (max-width: 767px) {
+    /* Phones hide the site header on room pages, leaving only the tabs. */
+    html:has(#room-tabs) {
+      scroll-padding-top: 64px;
+    }
   }
 
   body {
@@ -33,6 +48,16 @@
   h4 {
     @apply font-serif;
     text-wrap: balance;
+  }
+
+  /* Cormorant's default old-style figures drop below the line ("₹4,000", "7 rooms");
+     lining figures sit level with the capitals. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif {
+    font-variant-numeric: lining-nums;
   }
 }
 
@@ -61,4 +86,63 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Touch screens: every link and button gives under the finger like an app control.
+   Uses the separate `scale` property so it stacks on top of any Tailwind transform. */
+@media (hover: none) and (pointer: coarse) {
+  :where(a, button, summary, [role="button"], label[for]) {
+    transition: scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  :where(a, button, summary, [role="button"], label[for]):not(:disabled):not([data-no-press]):active {
+    scale: 0.97;
+  }
+}
+
+/* Page change: the new page fades up into place (opacity only, so fixed bars inside it stay put). */
+@keyframes page-enter { from { opacity: 0; } to { opacity: 1; } }
+.page-enter { animation: page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Small shared UI motion: header entrance, button shine, icon wiggle. */
+@keyframes ui-drop-in { from { opacity: 0; transform: translate3d(0, -14px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ui-rise-in { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes ui-shine { 0%, 70% { transform: translateX(0) skewX(-12deg); } 100% { transform: translateX(450%) skewX(-12deg); } }
+@keyframes ui-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg) scale(1.12); } 50% { transform: rotate(10deg) scale(1.12); } 75% { transform: rotate(-6deg) scale(1.06); } }
+@keyframes ui-soft-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(199, 162, 74, 0); } 50% { box-shadow: 0 0 0 6px rgba(199, 162, 74, 0.18); } }
+.ui-drop-in { animation: ui-drop-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+@keyframes m-rise-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+/* Phones and tablets: the header itself stays still and its logo and menu button rise up into place. */
+@media (max-width: 1023px) {
+  .ui-drop-in.header-bar { animation: none; }
+  .m-rise-in { animation: m-rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+}
+.ui-rise-in { animation: ui-rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.ui-shine { animation: ui-shine 4.5s ease-in-out 1.8s infinite; }
+@media (hover: hover) {
+  .ui-wiggle-on-hover:hover .ui-wiggle, .group:hover > .ui-wiggle { animation: ui-wiggle 0.6s ease-in-out; }
+}
+.ui-soft-pulse { animation: ui-soft-pulse 2.8s ease-in-out 2s infinite; }
+
+/* Header logo: a gold sheen that crosses the name now and then. */
+@keyframes ui-text-sheen { 0%, 62% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+.ui-text-sheen {
+  background-image: linear-gradient(110deg, currentColor 42%, #e0c77e 50%, currentColor 58%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: ui-text-sheen 7s ease-in-out 2.5s infinite;
+}
+/* Offers strip: perks glide past slowly and pause under the pointer; a sparkle twinkles beside the label. */
+@keyframes offer-marquee { to { transform: translateX(-50%); } }
+@keyframes offer-twinkle { 0%, 100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(0.7) rotate(20deg); opacity: 0.6; } }
+.offer-marquee { animation: offer-marquee 38s linear infinite; }
+@media (hover: hover) {
+  .offer-strip:hover .offer-marquee { animation-play-state: paused; }
+}
+.offer-twinkle { animation: offer-twinkle 2.4s ease-in-out infinite; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-drop-in, .ui-rise-in, .ui-shine, .ui-wiggle, .ui-soft-pulse, .ui-text-sheen, .offer-marquee, .offer-twinkle, .page-enter, .m-rise-in { animation: none !important; }
+  .ui-shine { display: none; }
 }

@@ -6,6 +6,7 @@ import { attractions } from "@/lib/site-config";
 import { breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import { Schema } from "@/components/json-ld";
 import { Button } from "@/components/ui/button";
+import { InvitationBand } from "@/components/heritage";
 import { AttractionsList } from "@/components/attractions-list";
 
 export const revalidate = 3600;
@@ -65,17 +66,21 @@ export default async function AttractionsPage() {
       />
 
       <section className="bg-cream-gradient pb-3 pt-5 sm:pb-6 sm:pt-10 md:pt-12">
-        <div className="container">
-          <h1 className="font-serif text-3xl font-bold leading-tight text-emerald sm:text-4xl">Places to Visit</h1>
-          <p className="mt-1 text-sm leading-5 text-ink/65 sm:mt-2 sm:text-base">Temples, heritage and day trips near Nathdwara.</p>
+        <div className="container text-center">
+          <h1 className="font-serif text-[2.5rem] font-bold leading-[1.05] tracking-[-0.01em] text-emerald sm:text-[3.25rem] lg:text-[3.75rem]">Places to Visit</h1>
+          <p className="mt-2 text-base leading-6 text-ink/75 sm:mt-3 sm:text-lg">Temples, heritage and day trips near Nathdwara.</p>
         </div>
       </section>
 
       <section className="bg-cream pb-10 pt-1 sm:pb-14 sm:pt-4 md:pb-20">
         <div className="container">
           <AttractionsList />
-          <p className="mt-5 text-xs leading-5 text-ink/55">
+          <p className="mt-5 text-xs leading-5 text-ink/75">
             Photo credits: <a href="https://commons.wikimedia.org/wiki/File:Gateway_To_Temple,_Nathdwara.jpg" className="underline" target="_blank" rel="noopener noreferrer">Shrinathji entrance — Papertree, public domain</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Statue_of_Belief.jpg" className="underline" target="_blank" rel="noopener noreferrer">Statue of Belief — WikiAnchor10</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Entry_to_Haldi_Ghati_(2).jpg" className="underline" target="_blank" rel="noopener noreferrer">Haldighati — Hemant Shesh</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/3.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>;{' '}
             <a href="https://commons.wikimedia.org/wiki/File:EklingJi_Temple.jpg" className="underline" target="_blank" rel="noopener noreferrer">Eklingji — Karora23</a>,{' '}
             <a href="https://creativecommons.org/licenses/by-sa/4.0/" className="underline" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>;{' '}
             <a href="https://commons.wikimedia.org/wiki/File:Lake_Pichola,_Udaipur.jpg" className="underline" target="_blank" rel="noopener noreferrer">Udaipur — Clément Bardot</a>,{' '}
@@ -85,31 +90,24 @@ export default async function AttractionsPage() {
       </section>
 
       {/* trip-planning CTA */}
-      <section className="bg-cream-alt py-5 sm:py-12 md:py-16">
-        <div className="container flex flex-col items-center justify-between gap-6 rounded-2xl border border-gold/30 bg-cream-light px-8 py-8 text-center shadow-card md:flex-row md:text-left">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-ink">
-              Make your stay even more memorable
-            </h2>
-            <p className="mt-1 text-ink/70">
-              We&apos;ll be happy to help you plan darshan, local taxis and
-              nearby sightseeing.
-            </p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button asChild variant="primary" size="sm">
-              <Link href="/booking">Plan Your Trip</Link>
-            </Button>
-            <Button asChild variant="gold" size="sm">
-              <a
-                href={contact.links.whatsappPrimary}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle className="h-4 w-4" /> WhatsApp
-              </a>
-            </Button>
-          </div>
+      <section className="bg-cream-alt py-10 sm:py-14 md:py-16">
+        <div className="container">
+          <InvitationBand
+            title="Make your stay even more memorable"
+            text="We'll be happy to help you plan darshan, local taxis and nearby sightseeing."
+            actions={
+              <>
+                <Button asChild variant="white">
+                  <Link href="/booking">Plan Your Trip</Link>
+                </Button>
+                <Button asChild variant="gold">
+                  <a href={contact.links.whatsappPrimary} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle className="h-4 w-4" /> WhatsApp
+                  </a>
+                </Button>
+              </>
+            }
+          />
         </div>
       </section>
     </>

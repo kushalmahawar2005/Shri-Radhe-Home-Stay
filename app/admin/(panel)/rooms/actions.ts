@@ -7,8 +7,13 @@ import {
   createRoom,
   updateRoom,
   deleteRoom,
+  getRoomById,
   getNextRoomSortOrder,
+  listGallery,
+  renameGalleryCategory,
+  deleteGalleryCategories,
 } from "@/lib/db/queries";
+import { slugOf } from "@/lib/content-store";
 
 export type RoomFormState = { error?: string };
 
@@ -40,15 +45,9 @@ function jsonArray(v: FormDataEntryValue | null): string[] {
 }
 
 function revalidatePublic() {
-  revalidatePath("/");
-  revalidatePath("/rooms");
-  revalidatePath("/booking");
-  revalidatePath("/gallery");
-  revalidatePath("/stay-near-shrinathji-temple");
-  // Room detail pages are statically generated; refresh all of them so a
-  // renamed, edited or deleted room shows up straight away.
-  revalidatePath("/rooms/[slug]", "page");
-  revalidatePath("/admin/rooms");
+  // Room names, photos and prices appear on nearly every page (the footer
+  // lists every room), so refresh the whole site, not a hand-picked list.
+  revalidatePath("/", "layout");
 }
 
 export async function saveRoomAction(
@@ -88,7 +87,13 @@ export async function saveRoomAction(
 
   try {
     if (id) {
+      const before = await getRoomById(id);
+      const renamed = before && before.name !== data.name ? before.name : null;
+      // The photo description usually names the room; follow the new name.
+      if (renamed && data.alt.includes(renamed)) data.alt = data.alt.split(renamed).join(data.name);
       await updateRoom(id, data);
+      // Gallery photos are filed under the room's name; move them to the new one.
+      if (renamed) await renameGalleryCategory(renamed, data.name);
     } else {
       const sortOrder = await getNextRoomSortOrder();
       await createRoom({ ...data, sortOrder });
@@ -107,8 +112,17 @@ export async function saveRoomAction(
 
 export async function deleteRoomAction(formData: FormData) {
   const id = Number(formData.get("id"));
-  if (id) {
-    await deleteRoom(id);
-    revalidatePublic();
+  if (!id) return;
+  const room = await getRoomById(id);
+  await deleteRoom(id);
+  if (room) {
+    // Drop the gallery photos filed under this room, so they don't linger as
+    // a section of their own on the gallery page.
+    const keys = new Set([room.slug, slugOf(room.name)]);
+    const rows = await listGallery();
+    await deleteGalleryCategories(
+      Array.from(new Set(rows.map((r) => r.category).filter((c) => keys.has(slugOf(c)))))
+    );
   }
+  revalidatePublic();
 }
